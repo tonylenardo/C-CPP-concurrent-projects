@@ -4,9 +4,9 @@
 # Project related configuration options
 #---------------------------------------------------------------------------
 DOXYFILE_ENCODING      = UTF-8
-PROJECT_NAME           = "Tarea01_zippass_serial"
+PROJECT_NAME           = "My Project"
 PROJECT_NUMBER         = 1.0.0
-PROJECT_BRIEF          = "program that decrypts encrypted zip files and print their passwords"
+PROJECT_BRIEF          = "My Project description"
 PROJECT_LOGO           =
 OUTPUT_DIRECTORY       = doc
 CREATE_SUBDIRS         = YES
