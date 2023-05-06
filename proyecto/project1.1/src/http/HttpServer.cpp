@@ -12,7 +12,7 @@
 #include "NetworkAddress.hpp"
 #include "Socket.hpp"
 
-// TODO(you): Implement connection handlers argument
+// (you): Implement connection handlers argument
 const char* const usage =
   "Usage: webserv [port] [handlers]\n"
   "\n"
@@ -24,6 +24,9 @@ HttpServer::HttpServer() {
 }
 
 HttpServer::~HttpServer() {
+  for (int index = 0; index < this->max_connection; ++index) {
+    delete this->handlers[index];
+  }
 }
 
 void HttpServer::listenForever(const char* port) {
@@ -39,6 +42,15 @@ int HttpServer::run(int argc, char* argv[]) {
   bool stopApps = false;
   try {
     if (this->analyzeArguments(argc, argv)) {
+      for (int index = 0; index < this->max_connection; ++index) {
+        this->handlers[index] = new HttpConnectionHandler();
+        this->handlers[index]->createOwnQueue();
+        this->handlers[index]->setConsumingQueue(this->serverQueue);
+      }
+      for (int index = 0; index < this->max_connection; ++index) {
+        this->handlers[index]->startThread();
+      }
+
       // Start the log service
       Log::getInstance().start();
 
@@ -105,53 +117,20 @@ bool HttpServer::analyzeArguments(int argc, char* argv[]) {
     }
   }
 
-  if (argc >= 2) {
+  if (argc >= 3) {
     this->port = argv[1];
+    this->max_connection = std::stoi(argv[2]);
   }
 
   return true;
 }
 
 void HttpServer::handleClientConnection(Socket& client) {
-  // TODO(you): Make this method concurrent. Store client connections (sockets)
-  // into a collection (e.g thread-safe queue) and stop in web server
-
-  // TODO(you): Move following loop to a consumer HttpConnectionHandler class
-
-  // While the same client asks for HTTP requests in the same connection
-  while (true) {
-    // Create an object that parses the HTTP request from the socket
-    HttpRequest httpRequest(client);
-
-    // If the request is not valid or an error happened
-    if (!httpRequest.parse()) {
-      // Non-valid requests are normal after a previous valid request. Do not
-      // close the connection yet, because the valid request may take time to
-      // be processed. Just stop waiting for more requests
-      break;
-    }
-
-    // A complete HTTP client request was received. Create an object for the
-    // server responds to that client's request
-    HttpResponse httpResponse(client);
-
-    // Give subclass a chance to respond the HTTP request
-    const bool handled = this->handleHttpRequest(httpRequest, httpResponse);
-
-    // If subclass did not handle the request or the client used HTTP/1.0
-    if (!handled || httpRequest.getHttpVersion() == "HTTP/1.0") {
-      // The socket will not be more used, close the connection
-      client.close();
-      break;
-    }
-
-    // This version handles just one client request per connection
-    // TODO(you): Remove this break after parallelizing this method
-    break;
-  }
+  this->serverQueue->enqueue(client);
 }
 
-// TODO(you): Move the following methods to your HttpConnectionHandler
+#if 0
+// (you): Move the following methods to your HttpConnectionHandler
 
 bool HttpServer::handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse) {
@@ -169,7 +148,7 @@ bool HttpServer::handleHttpRequest(HttpRequest& httpRequest,
   return this->route(httpRequest, httpResponse);
 }
 
-// TODO(you): Provide HttpConnectionHandler access to the array of web apps
+// (you): Provide HttpConnectionHandler access to the array of web apps
 
 bool HttpServer::route(HttpRequest& httpRequest, HttpResponse& httpResponse) {
   // Traverse the chain of applications
@@ -184,6 +163,7 @@ bool HttpServer::route(HttpRequest& httpRequest, HttpResponse& httpResponse) {
   // Unrecognized request
   return this->serveNotFound(httpRequest, httpResponse);
 }
+
 
 bool HttpServer::serveNotFound(HttpRequest& httpRequest
   , HttpResponse& httpResponse) {
@@ -209,3 +189,4 @@ bool HttpServer::serveNotFound(HttpRequest& httpRequest
   // Send the response to the client (user agent)
   return httpResponse.send();
 }
+#endif

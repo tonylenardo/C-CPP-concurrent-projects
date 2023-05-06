@@ -8,10 +8,14 @@
 #include "TcpServer.hpp"
 #include "HttpRequest.hpp"
 #include "HttpResponse.hpp"
+#include "Queue.hpp"
+#include "HttpConnectionHandler.hpp"
 
 #define DEFAULT_PORT "8080"
 
 class HttpApp;
+class HttpRequest;
+class HttpConnectionHandler;
 
 /**
 @brief Implements a minimalist web server.
@@ -69,6 +73,10 @@ class HttpServer : public TcpServer {
   /// the request, the not found page will be served.
   std::vector<HttpApp*> applications;
 
+  int64_t max_connection;
+
+  Queue<Socket>* serverQueue;
+  std::vector <HttpConnectionHandler*> handlers;
  public:
   /// Constructor
   HttpServer();
