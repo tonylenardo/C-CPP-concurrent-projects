@@ -10,7 +10,6 @@
 
 /// Start the web server
 int main(int argc, char* argv[]) {
-  HttpConnectionHandler httpConnectionHandler;
   // Create the web server
   HttpServer httpServer;
   // Create a factorization web application, and other apps if you want
@@ -18,7 +17,6 @@ int main(int argc, char* argv[]) {
   // Register the web application(s) with the web server
   httpServer.chainWebApp(&factWebApp);
 
-  httpConnectionHandler.chainWebApp(&factWebApp);
   // Run the web server
   return httpServer.run(argc, argv);
 }

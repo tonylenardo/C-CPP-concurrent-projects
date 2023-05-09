@@ -18,7 +18,9 @@ protected:
   std::vector<HttpApp*> applications;
 
 public:
-  HttpConnectionHandler(){}
+  HttpConnectionHandler(std::vector<HttpApp*> applications){
+    this->applications = applications;
+  }
   ~HttpConnectionHandler(){}
 
   int run() override;

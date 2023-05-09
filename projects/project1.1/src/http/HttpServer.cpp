@@ -48,7 +48,7 @@ int HttpServer::run(int argc, char* argv[]) {
 
       this->handlers.resize(this->max_connection);
       for (int index = 0; index < this->max_connection; ++index) {
-        this->handlers[index] = new HttpConnectionHandler();
+        this->handlers[index] = new HttpConnectionHandler(this->applications);
         this->handlers[index]->createOwnQueue();
         this->handlers[index]->setConsumingQueue(this->serverQueue);
       }
