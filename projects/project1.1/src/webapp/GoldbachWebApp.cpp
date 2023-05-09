@@ -1,0 +1,136 @@
+// Copyright 2023 Adrián Murillo <adrian.rivas@ucr.ac.cr>
+// Copyright 2023 Dario Murillo <dario.murillo@ucr.ac.cr>
+// Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
+// Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
+
+#include <algorithm>
+#include <cassert>
+#include <iostream>
+#include <regex>
+#include <stdexcept>
+#include <string>
+
+#include "GoldbachWebApp.hpp"
+#include "HttpRequest.hpp"
+#include "HttpResponse.hpp"
+
+GoldbachWebApp::GoldbachWebApp() {
+}
+
+GoldbachWebApp::~GoldbachWebApp() {
+}
+
+void GoldbachWebApp::start() {
+  // TODO(you): Start producers, consumers, assemblers...
+}
+
+void GoldbachWebApp::stop() {
+  // TODO(you): Stop producers, consumers, assemblers...
+}
+
+bool GoldbachWebApp::handleHttpRequest(HttpRequest& httpRequest,
+    HttpResponse& httpResponse) {
+  // If the home page was asked
+  if (httpRequest.getMethod() == "GET" && httpRequest.getURI() == "/") {
+    return this->serveHomepage(httpRequest, httpResponse);
+  }
+
+  // If the request starts with "goldbach/" is for this web app
+  if (httpRequest.getURI().rfind("/goldbach", 0) == 0) {
+    return this->serveGoldbach(httpRequest, httpResponse);
+  }
+
+  // Unrecognized request
+  return false;
+}
+
+// TODO(you): Fix code redundancy in the following methods
+
+bool GoldbachWebApp::serveHomepage(HttpRequest& httpRequest
+  , HttpResponse& httpResponse) {
+  (void)httpRequest;
+
+    // Set HTTP response metadata (headers)
+    httpResponse.setHeader("Server", "AttoServer v1.1");
+    httpResponse.setHeader("Content-type", "text/html; charset=ascii");
+
+    // Build the body of the response
+    std::string title = "Goldbach";
+    httpResponse.body() << "<!DOCTYPE html>\n"
+      << "<html lang=\"en\">\n"
+      << "  <meta charset=\"ascii\"/>\n"
+    << "  <title>" << title << "</title>\n"
+    << "  <style>body {font-family: monospace}</style>\n"
+    << "  <h1>" << title << "</h1>\n"
+    << "  <form method=\"get\" action=\"/fact\">\n"
+    << "    <label for=\"number\">Number</label>\n"
+    << "    <input type=\"number\" name=\"number\" required/>\n"
+    << "    <button type=\"submit\">Goldbach sums</button>\n"
+    << "  </form>\n"
+    << "</html>\n";
+
+  // Send the response to the client (user agent)
+  return httpResponse.send();
+}
+
+bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
+  , HttpResponse& httpResponse) {
+  (void)httpRequest;
+
+  // Set HTTP response metadata (headers)
+  httpResponse.setHeader("Server", "AttoServer v1.0");
+  httpResponse.setHeader("Content-type", "text/html; charset=ascii");
+
+  if (this->serveGoldbachGetURI(httpRequest)) {
+    // goldabach(numbers);
+
+    // TODO(you): Factorization must not be done by factorization threads
+    // Build the body of the response
+    std::string title = "Goldbach Sums of " + std::to_string(*this->numbers[0]);
+    httpResponse.body() << "<!DOCTYPE html>\n"
+      << "<html lang=\"en\">\n"
+      << "  <meta charset=\"ascii\"/>\n"
+      << "  <title>" << title << "</title>\n"
+      << "  <style>body {font-family: monospace} .err {color: red}</style>\n"
+      << "  <h1>" << title << "</h1>\n"
+      << "  <h2>" << this->numbers[0] << "</h2>\n"
+      << "  <p>" << this->numbers[0] << "<= 2<sup>3</sup> 5<sup>2</sup></p>\n" // change when results are ready
+      << "  <hr><p><a href=\"/\">Back</a></p>\n"
+      << "</html>\n";
+  } else {
+    // Build the body for an invalid request
+    this->printError(httpResponse);
+  }
+
+  // Send the response to the client (user agent)
+  return httpResponse.send();
+}
+
+bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest) {
+  // If a number was asked in the form "/fact/1223"
+  // or "/fact?number=1223"
+  // TODO(you): URI can be a multi-value list, e.g: 100,2784,-53,200771728
+  // TODO(you): Use arbitrary precision for numbers larger than int64_t
+  // TODO(you): Modularize this method
+  std::smatch matches;
+  std::regex inQuery("^/goldbach(/|\\?number=)(\\d+)$");
+  if (std::regex_search(httpRequest.getURI(), matches, inQuery)) {
+    assert(matches.length() >= 3);
+    // this->numbers.push_back(std::stoll(matches[2]));
+    return true;
+  }
+  return false;
+}
+
+void GoldbachWebApp::printError(HttpResponse& httpResponse) {
+  std::string title = "Invalid request";
+    httpResponse.body() << "<!DOCTYPE html>\n"
+      << "<html lang=\"en\">\n"
+      << "  <meta charset=\"ascii\"/>\n"
+      << "  <title>" << title << "</title>\n"
+      << "  <style>body {font-family: monospace} .err {color: red}</style>\n"
+      << "  <h1 class=\"err\">" << title << "</h1>\n"
+      << "  <p>Invalid request for goldbach sum</p>\n"
+      << "  <hr><p><a href=\"/\">Back</a></p>\n"
+      << "</html>\n";
+}
