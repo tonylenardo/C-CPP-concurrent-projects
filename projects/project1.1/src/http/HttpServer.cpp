@@ -10,6 +10,7 @@
 #include "HttpResponse.hpp"
 #include "Log.hpp"
 #include "NetworkAddress.hpp"
+#include "Queue.hpp"
 #include "Socket.hpp"
 
 // (you): Implement connection handlers argument
@@ -27,6 +28,7 @@ HttpServer::~HttpServer() {
   for (int index = 0; index < this->max_connection; ++index) {
     delete this->handlers[index];
   }
+  delete this->serverQueue;
 }
 
 void HttpServer::listenForever(const char* port) {
@@ -42,7 +44,9 @@ int HttpServer::run(int argc, char* argv[]) {
   bool stopApps = false;
   try {
     if (this->analyzeArguments(argc, argv)) {
-    this->handlers.resize(this->max_connection);
+      this->serverQueue = new Queue<Socket>();
+
+      this->handlers.resize(this->max_connection);
       for (int index = 0; index < this->max_connection; ++index) {
         this->handlers[index] = new HttpConnectionHandler();
         this->handlers[index]->createOwnQueue();
@@ -69,11 +73,12 @@ int HttpServer::run(int argc, char* argv[]) {
       // that stops the acceptAllConnections() invocation and enters in the
       // catch below. Then, the main thread can continue stopping apps,
       /// finishing the server and any further cleaning it requires.
-      this->acceptAllConnections();
       
       for (int index = 0; index < this->max_connection; ++index) {
         this->handlers[index]->startThread();
       }
+
+      this->acceptAllConnections();
     }
   } catch (const std::runtime_error& error) {
     std::cerr << "error: " << error.what() << std::endl;
@@ -86,6 +91,10 @@ int HttpServer::run(int argc, char* argv[]) {
 
   // Stop the log service
   Log::getInstance().stop();
+
+  for (int index = 0; index < this->max_connection; ++index) {
+    this->handlers[index]->waitToFinish();
+  }
   return EXIT_SUCCESS;
 }
 

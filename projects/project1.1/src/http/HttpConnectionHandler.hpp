@@ -1,7 +1,7 @@
+// Copyright 2023 Adrián Murillo <adrian.rivas@ucr.ac.cr>
 // Copyright 2023 Dario Murillo <dario.murillo@ucr.ac.cr>
-// Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
-// Copyright 2023 Adrián Muriilo <adrian.rivas@ucr.ac.cr>
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
+// Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
 #ifndef HTTPSCONNECTIONHANDLER_HPP
 #define HTTPSCONNECTIONHANDLER_HPP
