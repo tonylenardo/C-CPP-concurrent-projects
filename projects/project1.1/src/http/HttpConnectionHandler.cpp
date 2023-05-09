@@ -3,6 +3,8 @@
 // Copyright 2023 Adrián Muriilo <adrian.rivas@ucr.ac.cr>
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 
+#include <stdio.h>
+
 #include "HttpConnectionHandler.hpp"
 #include "Log.hpp"
 #include "NetworkAddress.hpp"
@@ -10,6 +12,7 @@
 
 int HttpConnectionHandler::run() {
   this->consumeForever();
+  return EXIT_SUCCESS;
 }
 
 void HttpConnectionHandler::consume(Socket data) {
@@ -43,7 +46,8 @@ bool HttpConnectionHandler::handleHttpRequest(HttpRequest& httpRequest,
   return this->route(httpRequest, httpResponse);
 }
 
-bool HttpServer::route(HttpRequest& httpRequest, HttpResponse& httpResponse) {
+bool HttpConnectionHandler::route(HttpRequest& httpRequest
+    , HttpResponse& httpResponse) {
   // Traverse the chain of applications
   for (size_t index = 0; index < this->applications.size(); ++index) {
     // If this application handles the request
@@ -57,7 +61,7 @@ bool HttpServer::route(HttpRequest& httpRequest, HttpResponse& httpResponse) {
   return this->serveNotFound(httpRequest, httpResponse);
 }
 
-bool HttpServer::serveNotFound(HttpRequest& httpRequest
+bool HttpConnectionHandler::serveNotFound(HttpRequest& httpRequest
   , HttpResponse& httpResponse) {
   (void)httpRequest;
 
@@ -80,3 +84,23 @@ bool HttpServer::serveNotFound(HttpRequest& httpRequest
 
   // Send the response to the client (user agent)
   return httpResponse.send();
+}
+
+void HttpConnectionHandler::chainWebApp(HttpApp* application) {
+  assert(application);
+  this->applications.push_back(application);
+}
+
+
+void HttpConnectionHandler::startApps() {
+  for (size_t index = 0; index < this->applications.size(); ++index) {
+    this->applications[index]->start();
+  }
+}
+
+void HttpConnectionHandler::stopApps() {
+  // Stop web applications. Give them an opportunity to clean up
+  for (size_t index = 0; index < this->applications.size(); ++index) {
+    this->applications[index]->stop();
+  }
+}

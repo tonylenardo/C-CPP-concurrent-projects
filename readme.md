@@ -1,16 +1,21 @@
-# Proyecto Programación Paralela y Concurrente
 
-## Acerca de
+En este repositorio se alojarán 2 proyectos distintos ambos enfocados en la concurrencia y distribución de tareas.
 
-Este repositorio consiste en almacenar nuestro proyecto (divido en avances) del curso "Programación Paralela y Concurrente"
+# Servidor web1.1
+El própocito de este proyecto es el desarrollar un servidor web concurrente que permita el cálculo de Factorización de números primos y el cálculo de sumas de Goldbach.
 
-## Proyecto (Avances)
+Enlace documento de análisis:[ servidor_web1.1](/proyecto/project1.1/readme)
 
-[Proyecto 1.1](/proyecto/project1.1/readme)
 
-## Creditos (Estudiante, Carnet, Correo Institucional)
+# Simulación de transferencia de calor1.1
 
-Adrián Rivas Campos, C16457, adrian.rivas@ucr.ac.cr
-Antony Leonardo Picado Alvarado, C15939, antony.picado@ucr.ac.cr
-Dario Murillo Chaverri, C154096, dario.murillo@ucr.ac.cr
-Sebastián Venegas Brenes, C18440, sebastian.venegas@ucr.ac.cr
+
+# Creditos 
+
+Adrián Rivas Campos <adrian.rivas@ucr.ac.cr>
+
+Antony Leonardo Picado Alvarado <antony.picado@ucr.ac.cr>
+
+Dario Murillo Chaverri <dario.murillo@ucr.ac.cr>
+
+Sebastián Venegas Brenes <sebastian.venegas@ucr.ac.cr>
