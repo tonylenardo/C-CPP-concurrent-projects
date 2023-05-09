@@ -2,7 +2,7 @@
 // Serial web server's initial code for parallelization
 
 #include "HttpServer.hpp"
-#include "FactWebApp.hpp"
+#include "GoldbachWebApp.hpp"
 #include "HttpConnectionHandler.hpp"
 
 // TODO(you): Register a signal handler for Ctrl+C and kill, and stop the server
@@ -13,9 +13,9 @@ int main(int argc, char* argv[]) {
   // Create the web server
   HttpServer httpServer;
   // Create a factorization web application, and other apps if you want
-  FactWebApp factWebApp;
+  GoldbachWebApp goldbachWebApp;
   // Register the web application(s) with the web server
-  httpServer.chainWebApp(&factWebApp);
+  httpServer.chainWebApp(&goldbachWebApp);
 
   // Run the web server
   return httpServer.run(argc, argv);

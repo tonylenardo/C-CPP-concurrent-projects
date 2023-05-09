@@ -12,19 +12,25 @@
 #include <HttpServer.hpp>
 #include <HttpApp.hpp>
 
+// TODO: Comentar
 class HttpConnectionHandler : public Consumer<Socket> {
   DISABLE_COPY(HttpConnectionHandler);
 protected:
+// TODO: Comentar
   std::vector<HttpApp*> applications;
 
 public:
+  // TODO: Comentar
   HttpConnectionHandler(std::vector<HttpApp*> applications){
     this->applications = applications;
   }
+  // TODO: Comentar
   ~HttpConnectionHandler(){}
 
+  // TODO: Comentar
   int run() override;
- 
+
+  // TODO: Comentar
   void consume(Socket data) override;
   /// Route, that provide an answer according to the URI value
   /// For example, home page is handled different than a number
@@ -43,10 +49,11 @@ public:
   virtual bool handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse);
 
+// TODO: Eliminar
   void chainWebApp(HttpApp* application);
-
+// TODO: Comentar
   void startApps();
-
+// TODO: Comentar
   void stopApps();
 };
 

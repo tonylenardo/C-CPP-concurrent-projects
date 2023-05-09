@@ -36,6 +36,9 @@ void HttpConnectionHandler::consume(Socket data) {
     const bool handled = this->handleHttpRequest(httpRequest, httpResponse);
 
     // If subclass did not handle the request or the client used HTTP/1.0
+
+    // "HTTP/1.1 para navegador, preferiblemente Mozilla"
+    // "HTTP/1.0 para las pruebas httperf"
     if (!handled || httpRequest.getHttpVersion() == "HTTP/1.0") {
       // The socket will not be more used, close the connection
       data.close();

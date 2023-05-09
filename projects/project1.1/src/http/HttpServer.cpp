@@ -46,10 +46,11 @@ int HttpServer::run(int argc, char* argv[]) {
     if (this->analyzeArguments(argc, argv)) {
       this->serverQueue = new Queue<Socket>();
 
+      // TODO: Comentar
       this->handlers.resize(this->max_connection);
       for (int index = 0; index < this->max_connection; ++index) {
         this->handlers[index] = new HttpConnectionHandler(this->applications);
-        this->handlers[index]->createOwnQueue();
+        // this->handlers[index]->createOwnQueue(); // TODO: Eliminar
         this->handlers[index]->setConsumingQueue(this->serverQueue);
       }
 
@@ -82,6 +83,7 @@ int HttpServer::run(int argc, char* argv[]) {
     }
   } catch (const std::runtime_error& error) {
     std::cerr << "error: " << error.what() << std::endl;
+    // TODO: todo lo que tiene que ver con detener el server y los consumidores
   }
 
   // If applications were started
@@ -132,7 +134,7 @@ bool HttpServer::analyzeArguments(int argc, char* argv[]) {
     this->port = argv[1];
     this->max_connection = std::stoi(argv[2]);
   } else {
-    this->max_connection = 5;
+    this->max_connection = 5; // TODO: numero de CPUs
   }
   return true;
 }

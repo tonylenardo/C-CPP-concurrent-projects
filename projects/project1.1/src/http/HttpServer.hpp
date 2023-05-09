@@ -73,9 +73,13 @@ class HttpServer : public TcpServer {
   /// the request, the not found page will be served.
   std::vector<HttpApp*> applications;
 
+  // TODO: Comentar
   int64_t max_connection;
 
+  // TODO: Comentar
   Queue<Socket>* serverQueue;
+  
+  // TODO: Comentar
   std::vector <HttpConnectionHandler*> handlers;
  public:
   /// Constructor
