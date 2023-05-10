@@ -12,25 +12,32 @@
 #include <HttpServer.hpp>
 #include <HttpApp.hpp>
 
-// TODO: Comentar
+/// Class used to manage the connections of the server
 class HttpConnectionHandler : public Consumer<Socket> {
   DISABLE_COPY(HttpConnectionHandler);
 protected:
-// TODO: Comentar
+  /// Array of web applications
   std::vector<HttpApp*> applications;
 
 public:
-  // TODO: Comentar
+  /// Class constructor, initialize vector of web apps
   HttpConnectionHandler(std::vector<HttpApp*> applications){
     this->applications = applications;
   }
-  // TODO: Comentar
+  /// Class destructor
   ~HttpConnectionHandler(){}
 
-  // TODO: Comentar
+  /// @brief main subrutine that will be done by the threads responsible
+  /// of handling the sockets, meaning, client requests
+  /// @return 1 on succesful execution
   int run() override;
 
-  // TODO: Comentar
+  /// @brief Subrutine called after a request is consumed from the 
+  /// main server queue it assembles both the httpRequest and httResponse 
+  /// and then it delegates the job to handle request, in case of an
+  /// valid request process it until the request
+  /// is closed by protocol HTTP/1.0
+  /// @param data variable of Socket type that is taken from serve's queue
   void consume(Socket data) override;
   /// Route, that provide an answer according to the URI value
   /// For example, home page is handled different than a number
@@ -49,12 +56,6 @@ public:
   virtual bool handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse);
 
-// TODO: Eliminar
-  void chainWebApp(HttpApp* application);
-// TODO: Comentar
-  void startApps();
-// TODO: Comentar
-  void stopApps();
 };
 
 #endif  // HTTPSCONNECTIONHANDLER_HPP

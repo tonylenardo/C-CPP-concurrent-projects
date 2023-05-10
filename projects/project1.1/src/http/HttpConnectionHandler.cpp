@@ -47,8 +47,6 @@ void HttpConnectionHandler::consume(Socket data) {
   }
 }
 
-// TODO(you): Move the following methods to your HttpConnectionHandler
-
 bool HttpConnectionHandler::handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse) {
   // Print IP and port from client
@@ -105,21 +103,3 @@ bool HttpConnectionHandler::serveNotFound(HttpRequest& httpRequest
   return httpResponse.send();
 }
 
-void HttpConnectionHandler::chainWebApp(HttpApp* application) {
-  assert(application);
-  this->applications.push_back(application);
-}
-
-
-void HttpConnectionHandler::startApps() {
-  for (size_t index = 0; index < this->applications.size(); ++index) {
-    this->applications[index]->start();
-  }
-}
-
-void HttpConnectionHandler::stopApps() {
-  // Stop web applications. Give them an opportunity to clean up
-  for (size_t index = 0; index < this->applications.size(); ++index) {
-    this->applications[index]->stop();
-  }
-}
