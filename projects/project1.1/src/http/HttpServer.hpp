@@ -73,13 +73,17 @@ class HttpServer : public TcpServer {
   /// the request, the not found page will be served.
   std::vector<HttpApp*> applications;
 
-  // TODO: Comentar
+  /// Maximum number of connections allowed simultaneously
+  /// is provided by the user in the arguments otherwise
+  /// maximum number of nucleus in the machine are used
   int64_t max_connection;
 
-  // TODO: Comentar
+  /// Generic queue used to store the sockets generated
   Queue<Socket>* serverQueue;
   
-  // TODO: Comentar
+  /// Array that stores objects of type HttpConnectionHandler
+  /// these objects will later consume objects sockets from
+  /// server's queue and do the job requiered to process them
   std::vector <HttpConnectionHandler*> handlers;
  public:
   /// Constructor
