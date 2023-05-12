@@ -9,10 +9,7 @@
 #include <vector>
 
 class GoldbachCalculator{
-protected:
-  /// Total of sums
-  int sums;
-public:
+ public:
   GoldbachCalculator();
   ~GoldbachCalculator();
   /// @brief indicates if a numbers is in an array
@@ -24,7 +21,7 @@ public:
   /// an array
   /// @param input given array of numbers to calculate
   /// @param arreglo given array to store the results
-  void calculateSums(std::vector<size_t> input, std::vector<size_t> results);
+  void calculateSums(std::vector<size_t> input, std::vector<size_t>& results, std::vector<size_t>& sums);
 };
 
 #endif  // GOLDBACHCALCULATOR_HPP

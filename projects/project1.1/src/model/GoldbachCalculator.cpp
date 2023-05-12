@@ -21,16 +21,15 @@ bool GoldbachCalculator::findNumber(std::vector<size_t> array, size_t number) {
   return false;
 }
 
-
 void GoldbachCalculator::calculateSums(std::vector<size_t> input
-  , std::vector<size_t> results) {
+  , std::vector<size_t>& results, std::vector<size_t>& sums) {
   for (size_t i = 0; i < input.size(); i++) {
     int numero = input[i];
+    size_t totalSums = 0;
     if (numero <= 5) {
       // invalid number.
       results.push_back(0);
     } else {
-
       /// Get all primes from < numero.
       std::vector<bool> isPrime(numero, true);
       std::vector<size_t> primes;
@@ -54,7 +53,7 @@ void GoldbachCalculator::calculateSums(std::vector<size_t> input
           if (findNumber(primes, resultado) && resultado >= primes[i]) {
             results.push_back(primes[i]);
             results.push_back(resultado);
-            this->sums++;
+            totalSums++;
           }
         }   
       } else {
@@ -67,12 +66,13 @@ void GoldbachCalculator::calculateSums(std::vector<size_t> input
                 results.push_back(primes[i]);
                 results.push_back(primes[j]);
                 results.push_back(resultado);
-                this->sums++;
+                totalSums++;
               }
             }
           }  // end for size odd numbers.
         }  // end for size odd numbers.
       }  // end if number odd.
     }  // end if number > 5.
+    sums.push_back(totalSums);
   }  // end for total numbers.
 }  // end subrutine.

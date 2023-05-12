@@ -37,6 +37,10 @@ class GoldbachWebApp : public HttpApp {
  protected:
   /// Vector of numbers to calculate
   std::vector<size_t> numbers;
+  /// Vector of results received from calculator
+  std::vector<size_t> results;
+  /// Vector of total goldbach sums
+  std::vector<size_t> sums;
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
   /// @return true If this application handled the request, false otherwise
   /// Sends the homepage as HTTP response
@@ -58,7 +62,7 @@ class GoldbachWebApp : public HttpApp {
   /// @author Dario Murillo <dario.murrillo@ucr.ac.cr>
   /// @author Antony Picado <antony.picado@ucr.ac.cr>
   /// @author Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
-  void split(std::string str, char del, std::vector<size_t> &numbers);
+  void split(std::string str, char del);
 };
 
 #endif  // FACTWEBAPP_HPP

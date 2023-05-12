@@ -15,8 +15,6 @@
 /// @param signalNum 
 void signalHandler(int signalNum) {
   (void)signalNum;
-  // Log?
-  // Preguntar al profe thread id?
   std::cout << "\nInterrupt signal from " << getpid() << std::endl;
   HttpServer::getInstance().stop();
 }

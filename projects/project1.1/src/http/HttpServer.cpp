@@ -61,7 +61,6 @@ int HttpServer::run(int argc, char* argv[]) {
       stopApps = true;
 
       // Start waiting for connections
-      // TODO(you): Log the main thread id
       this->listenForConnections(this->port);
       const NetworkAddress& address = this->getNetworkAddress();
       Log::append(Log::INFO, "webserver", "Listening on " + address.getIP()
@@ -97,7 +96,6 @@ int HttpServer::run(int argc, char* argv[]) {
     // Delete memory reserved for serverQueue (Queue)
     delete this->serverQueue;
 
-    // Preguntar profe
     // If applications were started, stops them
     if (stopApps) {
       this->stopApps();
