@@ -22,13 +22,14 @@ bool GoldbachCalculator::findNumber(std::vector<size_t> array, size_t number) {
 }
 
 
-void GoldbachCalculator::calculateSums(std::vector<size_t> input, std::vector<size_t> results) {
+void GoldbachCalculator::calculateSums(std::vector<size_t> input
+  , std::vector<size_t> results) {
   for (size_t i = 0; i < input.size(); i++) {
     int numero = input[i];
     if (numero <= 5) {
       // Si es menor o igual a 5 no hay respuesta
     }
-    
+
     /// Get all primes from < numero
     std::vector<bool> isPrime(numero, true);
     std::vector<size_t> primes;
@@ -40,11 +41,10 @@ void GoldbachCalculator::calculateSums(std::vector<size_t> input, std::vector<si
       if (isPrime[i]) {
         primes.push_back(i);
         for (int j = 2; j * i < numero; j++) {
-            isPrime[j * i] = 0;
+          isPrime[j * i] = 0;
         }
       }
     }
-
 
     /// Goldbach starts here
     if (numero % 2 == 0) {
@@ -57,16 +57,16 @@ void GoldbachCalculator::calculateSums(std::vector<size_t> input, std::vector<si
         }
       }   
     } else {
-        for (size_t i = 0; i < primes.size(); i++) {
-          for (size_t j = i; j < primes.size(); j++) {
-            size_t suma = primes[i] + primes[j];
-            if (suma % 2 == 0) {
-              size_t resultado = numero - suma;
-              if (findNumber(primes, resultado) && resultado >= primes[j]) {
-                results.push_back(primes[i]);
-                results.push_back(primes[j]);
-                results.push_back(resultado);
-                this->sums++;
+      for (size_t i = 0; i < primes.size(); i++) {
+        for (size_t j = i; j < primes.size(); j++) {
+          size_t suma = primes[i] + primes[j];
+          if (suma % 2 == 0) {
+            size_t resultado = numero - suma;
+            if (findNumber(primes, resultado) && resultado >= primes[j]) {
+              results.push_back(primes[i]);
+              results.push_back(primes[j]);
+              results.push_back(resultado);
+              this->sums++;
             }
           }
         }

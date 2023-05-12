@@ -86,7 +86,7 @@ bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
 
     // TODO(you): Factorization must not be done by factorization threads
     // Build the body of the response
-    std::string title = "Goldbach Sums of " + std::to_string(*this->numbers[0]);
+    std::string title = "Goldbach Sums of " + std::to_string(this->numbers[0]);
     httpResponse.body() << "<!DOCTYPE html>\n"
       << "<html lang=\"en\">\n"
       << "  <meta charset=\"ascii\"/>\n"
@@ -116,6 +116,8 @@ bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest) {
   std::regex inQuery("^/goldbach(/|\\?number=)(\\d+)$");
   if (std::regex_search(httpRequest.getURI(), matches, inQuery)) {
     assert(matches.length() >= 3);
+    char del = ',';
+    this->split(matches[2], del, this->numbers);
     // this->numbers.push_back(std::stoll(matches[2]));
     return true;
   }
@@ -133,4 +135,22 @@ void GoldbachWebApp::printError(HttpResponse& httpResponse) {
       << "  <p>Invalid request for goldbach sum</p>\n"
       << "  <hr><p><a href=\"/\">Back</a></p>\n"
       << "</html>\n";
+}
+
+void GoldbachWebApp::split(std::string str, char del, std::vector<size_t> &numbers) {
+	std::string number;
+	int index = 0;
+	for (int number_char = 0; number_char < str.size(); ++number_char) {
+		if (str[number_char] != del) {
+			number += str[number_char];
+		}
+		else {
+			numbers.push_back(std::stoi(number));
+			std::cout << numbers[index] << std::endl;
+			number = "";
+			++index;
+		}
+	}
+	numbers.push_back(std::stoi(number));
+	std::cout << numbers[index] << std::endl;
 }

@@ -36,7 +36,7 @@ class GoldbachWebApp : public HttpApp {
 
  protected:
   /// Vector of numbers to calculate
-  std::vector<size_t*> numbers;
+  std::vector<size_t> numbers;
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
   /// @return true If this application handled the request, false otherwise
   /// Sends the homepage as HTTP response
@@ -53,6 +53,8 @@ class GoldbachWebApp : public HttpApp {
   bool serveGoldbachGetURI(HttpRequest& httpRequest);
   /// Prints error message in HTML if number was invalid
   void printError(HttpResponse& httpResponse);
+  /// Separates the numbers and save them in the vector numbers.
+  void split(std::string str, char del, std::vector<size_t> &numbers);
 };
 
 #endif  // FACTWEBAPP_HPP
