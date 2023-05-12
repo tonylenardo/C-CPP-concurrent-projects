@@ -1,4 +1,4 @@
-// Copyright 2023 Adrián Murillo <adrian.rivas@ucr.ac.cr>
+// Copyright 2023 Adrián Rivas <adrian.rivas@ucr.ac.cr>
 // Copyright 2023 Dario Murillo <dario.murillo@ucr.ac.cr>
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
@@ -54,6 +54,10 @@ class GoldbachWebApp : public HttpApp {
   /// Prints error message in HTML if number was invalid
   void printError(HttpResponse& httpResponse);
   /// Separates the numbers and save them in the vector numbers.
+  /// @author Adrián Rivas <adrian.rivas@ucr.ac.cr>
+  /// @author Dario Murillo <dario.murrillo@ucr.ac.cr>
+  /// @author Antony Picado <antony.picado@ucr.ac.cr>
+  /// @author Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
   void split(std::string str, char del, std::vector<size_t> &numbers);
 };
 

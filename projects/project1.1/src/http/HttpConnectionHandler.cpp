@@ -1,4 +1,4 @@
-// Copyright 2023 Adrián Murillo <adrian.rivas@ucr.ac.cr>
+// Copyright 2023 Adrián Rivas <adrian.rivas@ucr.ac.cr>
 // Copyright 2023 Dario Murillo <dario.murillo@ucr.ac.cr>
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
@@ -39,7 +39,7 @@ void HttpConnectionHandler::consume(Socket data) {
 
     // "HTTP/1.1 para navegador, preferiblemente Mozilla"
     // "HTTP/1.0 para las pruebas httperf"
-    if (!handled || httpRequest.getHttpVersion() == "HTTP/1.0") {
+    if (!handled || httpRequest.getHttpVersion() == "HTTP/1.1") {
       // The socket will not be more used, close the connection
       data.close();
       break;

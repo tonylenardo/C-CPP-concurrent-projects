@@ -1,5 +1,8 @@
-// Copyright 2021 Jeisson Hidalgo-Cespedes. Universidad de Costa Rica. CC BY 4.0
-// Serial web server's initial code for parallelization
+// Copyright 2023 Adrián Rivas <adrian.rivas@ucr.ac.cr>
+// Copyright 2023 Dario Murillo <dario.murillo@ucr.ac.cr>
+// Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
+// Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
+// concurrent web server's
 
 #include <csignal>
 #include <iostream>
@@ -14,7 +17,7 @@ void signalHandler(int signalNum) {
   (void)signalNum;
   // Log?
   // Preguntar al profe thread id?
-  std::cout << "Interrupt signal from " << getpid() << std::endl;
+  std::cout << "\nInterrupt signal from " << getpid() << std::endl;
   HttpServer::getInstance().stop();
 }
 

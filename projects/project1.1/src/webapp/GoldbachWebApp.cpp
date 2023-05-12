@@ -1,4 +1,4 @@
-// Copyright 2023 Adrián Murillo <adrian.rivas@ucr.ac.cr>
+// Copyright 2023 Adrián Rivas <adrian.rivas@ucr.ac.cr>
 // Copyright 2023 Dario Murillo <dario.murillo@ucr.ac.cr>
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
@@ -13,6 +13,7 @@
 #include "GoldbachWebApp.hpp"
 #include "HttpRequest.hpp"
 #include "HttpResponse.hpp"
+#include "GoldbachCalculator.hpp"
 
 GoldbachWebApp::GoldbachWebApp() {
 }
@@ -62,9 +63,9 @@ bool GoldbachWebApp::serveHomepage(HttpRequest& httpRequest
     << "  <title>" << title << "</title>\n"
     << "  <style>body {font-family: monospace}</style>\n"
     << "  <h1>" << title << "</h1>\n"
-    << "  <form method=\"get\" action=\"/fact\">\n"
-    << "    <label for=\"number\">Number</label>\n"
-    << "    <input type=\"number\" name=\"number\" required/>\n"
+    << "  <form method=\"get\" action=\"/goldbach\">\n"
+    << "    <label for=\"numbers\">Numbers</label>\n"
+    << "    <input type=\"text\" name=\"numbers\" required/>\n"
     << "    <button type=\"submit\">Goldbach sums</button>\n"
     << "  </form>\n"
     << "</html>\n";
@@ -83,6 +84,7 @@ bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
 
   if (this->serveGoldbachGetURI(httpRequest)) {
     // goldabach(numbers);
+    std::cout << "tests1\n";
 
     // TODO(you): Factorization must not be done by factorization threads
     // Build the body of the response
@@ -113,8 +115,10 @@ bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest) {
   // TODO(you): Use arbitrary precision for numbers larger than int64_t
   // TODO(you): Modularize this method
   std::smatch matches;
-  std::regex inQuery("^/fact(/|\\?number=)([-?\\d+,?]*)$");
+  // cambiar las %C2 por , en el URI
+  std::regex inQuery("^/goldbach(/|\\?numbers=)([-?\\d+,?]*)$");
   if (std::regex_search(httpRequest.getURI(), matches, inQuery)) {
+    std::cout << "tests3\n";
     assert(matches.length() >= 3);
     char del = ',';
     this->split(matches[2], del, this->numbers);
@@ -141,10 +145,11 @@ void GoldbachWebApp::split(std::string str, char del
   , std::vector<size_t> &numbers) {
 	std::string number;
 	for (size_t number_char = 0; number_char < str.size(); ++number_char) {
+    // if not found the delimitator, next number is concatenated to number.
 		if (str[number_char] != del) {
 			number += str[number_char];
 		}
-		else {
+		else { // the number is push towards numbers and clean the number.
 			numbers.push_back(std::stoi(number));
 			number = "";
 		}
