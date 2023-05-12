@@ -25,7 +25,9 @@ int main(int argc, char* argv[]) {
   // Register the web application(s) with the web server
   HttpServer::getInstance().chainWebApp(&goldbachWebApp);
   // signal to kill or interrupt program
-  signal(SIGINT || SIGTERM, signalHandler);
+  signal(SIGINT, signalHandler);
+  signal(SIGTERM, signalHandler);
   // Run the web server
-  return HttpServer::getInstance().run(argc, argv);
+  HttpServer::getInstance().run(argc, argv);
+  return 0;
 }
