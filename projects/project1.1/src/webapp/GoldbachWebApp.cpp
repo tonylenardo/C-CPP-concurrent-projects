@@ -121,8 +121,15 @@ bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest) {
   this->results.clear();
   this->sums.clear();
   // cambiar las %C2 por , en el URI
+  std::string uri;
+  
+
+  uri = httpRequest.getURI();
+  std::cout << "Antes" << uri << std::endl;
+  this->replaceString(uri);
+  std::cout << "Despues" << uri << std::endl;
   std::regex inQuery("^/goldbach(/|\\?numbers=)([-?\\d+,?]*)$");
-  if (std::regex_search(httpRequest.getURI(), matches, inQuery)) {
+  if (std::regex_search(uri, matches, inQuery)) {
     assert(matches.length() >= 3);
     char del = ',';
     this->split(matches[2], del);
@@ -160,4 +167,12 @@ void GoldbachWebApp::split(std::string str, char del) {
   
 	this->numbers.push_back(std::stoi(number));
   std::cout << this->numbers.back() << std::endl;
+}
+
+void GoldbachWebApp::replaceString(std::string& uri) {
+  for (size_t i = 0; i < uri.size(); ++i) {
+    if (uri[i] == '%') {
+      uri.replace(i,3, ",");
+    }
+  }
 }

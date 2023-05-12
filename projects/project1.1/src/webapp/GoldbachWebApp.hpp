@@ -63,6 +63,7 @@ class GoldbachWebApp : public HttpApp {
   /// @author Antony Picado <antony.picado@ucr.ac.cr>
   /// @author Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
   void split(std::string str, char del);
+  void replaceString(std::string& uri);
 };
 
 #endif  // FACTWEBAPP_HPP

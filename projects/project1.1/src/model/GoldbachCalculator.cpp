@@ -24,7 +24,7 @@ bool GoldbachCalculator::findNumber(std::vector<size_t> array, size_t number) {
 void GoldbachCalculator::calculateSums(std::vector<size_t> input
   , std::vector<size_t>& results, std::vector<size_t>& sums) {
   for (size_t i = 0; i < input.size(); i++) {
-    int numero = input[i];
+    unsigned int numero = input[i];
     size_t totalSums = 0;
     if (numero <= 5) {
       // invalid number.
