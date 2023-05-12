@@ -94,7 +94,7 @@ bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
       << "  <style>body {font-family: monospace} .err {color: red}</style>\n"
       << "  <h1>" << title << "</h1>\n"
       << "  <h2>" << this->numbers[0] << "</h2>\n"
-      << "  <p>" << this->numbers[0] << "<= 2<sup>3</sup> 5<sup>2</sup></p>\n" // change when results are ready
+      << "  <p>" << this->numbers[0] << "<= 2<sup>3</sup> 5<sup>2</sup></p>\n"
       << "  <hr><p><a href=\"/\">Back</a></p>\n"
       << "</html>\n";
   } else {

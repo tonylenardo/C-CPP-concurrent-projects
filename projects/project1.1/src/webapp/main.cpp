@@ -18,10 +18,8 @@ void signalHandler(int signalNum) {
   HttpServer::getInstance().stop();
 }
 
-
 /// Start the web server
 int main(int argc, char* argv[]) {
-
   // Create a factorization web application, and other apps if you want
   GoldbachWebApp goldbachWebApp;
   // Register the web application(s) with the web server

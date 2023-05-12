@@ -96,14 +96,15 @@ int HttpServer::run(int argc, char* argv[]) {
     }
     // Delete memory reserved for serverQueue (Queue)
     delete this->serverQueue;
+
+    // Preguntar profe
     // If applications were started, stops them
-    if (stopApps) { // Preguntar profe
+    if (stopApps) {
       this->stopApps();
     }
+    // Stop the log service
+    Log::getInstance().stop();
   }
-
-  // Stop the log service
-  Log::getInstance().stop();
 
   return EXIT_SUCCESS;
 }
@@ -142,7 +143,7 @@ bool HttpServer::analyzeArguments(int argc, char* argv[]) {
     this->port = argv[1];
     this->max_connection = std::stoi(argv[2]);
   }
-  
+
   return true;
 }
 
