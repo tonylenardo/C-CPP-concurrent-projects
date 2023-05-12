@@ -140,7 +140,7 @@ void GoldbachWebApp::printError(HttpResponse& httpResponse) {
 void GoldbachWebApp::split(std::string str, char del
   , std::vector<size_t> &numbers) {
 	std::string number;
-	for (int number_char = 0; number_char < str.size(); ++number_char) {
+	for (size_t number_char = 0; number_char < str.size(); ++number_char) {
 		if (str[number_char] != del) {
 			number += str[number_char];
 		}

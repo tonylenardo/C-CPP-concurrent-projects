@@ -13,7 +13,6 @@
 #include "Queue.hpp"
 #include "Socket.hpp"
 
-// (you): Implement connection handlers argument
 const char* const usage =
   "Usage: webserv [port] [handlers]\n"
   "\n"
@@ -21,14 +20,15 @@ const char* const usage =
     DEFAULT_PORT "\n"
   "  handlers     Number of connection handler theads\n";
 
+HttpServer& HttpServer::getInstance() {
+  static HttpServer server;
+  return server;
+}
+
 HttpServer::HttpServer() {
 }
 
 HttpServer::~HttpServer() {
-  for (int index = 0; index < this->max_connection; ++index) {
-    delete this->handlers[index];
-  }
-  delete this->serverQueue;
 }
 
 void HttpServer::listenForever(const char* port) {
@@ -82,20 +82,29 @@ int HttpServer::run(int argc, char* argv[]) {
     }
   } catch (const std::runtime_error& error) {
     std::cerr << "error: " << error.what() << std::endl;
-    // TODO: todo lo que tiene que ver con detener el server y los consumidores
-  }
-
-  // If applications were started
-  if (stopApps) {
-    this->stopApps();
+    // Send stop condition to serverQueue to be read from every handler
+    for (int index = 0; index < this->max_connection; ++index) {
+      this->serverQueue->enqueue(Socket());
+    }
+    // Waits to every handler to finish its job (read stop condition)
+    for (int index = 0; index < this->max_connection; ++index) {
+      this->handlers[index]->waitToFinish();
+    }
+    // Delete memory reserved for every handler (thread)
+    for (int index = 0; index < this->max_connection; ++index) {
+      delete this->handlers[index];
+    }
+    // Delete memory reserved for serverQueue (Queue)
+    delete this->serverQueue;
+    // If applications were started, stops them
+    if (stopApps) { // Preguntar profe
+      this->stopApps();
+    }
   }
 
   // Stop the log service
   Log::getInstance().stop();
 
-  for (int index = 0; index < this->max_connection; ++index) {
-    this->handlers[index]->waitToFinish();
-  }
   return EXIT_SUCCESS;
 }
 
@@ -132,9 +141,8 @@ bool HttpServer::analyzeArguments(int argc, char* argv[]) {
   if (argc >= 3) {
     this->port = argv[1];
     this->max_connection = std::stoi(argv[2]);
-  } else {
-    this->max_connection = std::thread::hardware_concurrency();
   }
+  
   return true;
 }
 

@@ -76,7 +76,7 @@ class HttpServer : public TcpServer {
   /// Maximum number of connections allowed simultaneously
   /// is provided by the user in the arguments otherwise
   /// maximum number of nucleus in the machine are used
-  int64_t max_connection;
+  int64_t max_connection = std::thread::hardware_concurrency();
 
   /// Generic queue used to store the sockets generated
   Queue<Socket>* serverQueue;
@@ -86,10 +86,8 @@ class HttpServer : public TcpServer {
   /// server's queue and do the job requiered to process them
   std::vector <HttpConnectionHandler*> handlers;
  public:
-  /// Constructor
-  HttpServer();
-  /// Destructor
-  ~HttpServer();
+  /// Get access to the unique instance of this Singleton class.
+  static HttpServer& getInstance();
   /// Registers a web application to the chain
   void chainWebApp(HttpApp* application);
   /// Start the web server for listening client connections and HTTP requests
@@ -115,6 +113,12 @@ class HttpServer : public TcpServer {
   void stopApps();
   /// This method is called each time a client connection request is accepted.
   void handleClientConnection(Socket& client) override;
+
+ private:
+  /// Constructor
+  HttpServer();
+  /// Destructor
+  ~HttpServer();
 };
 
 #endif  // HTTPSERVER_H
