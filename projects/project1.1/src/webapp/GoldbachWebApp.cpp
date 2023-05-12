@@ -113,7 +113,7 @@ bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest) {
   // TODO(you): Use arbitrary precision for numbers larger than int64_t
   // TODO(you): Modularize this method
   std::smatch matches;
-  std::regex inQuery("^/goldbach(/|\\?number=)(\\d+)$");
+  std::regex inQuery("^/fact(/|\\?number=)([-?\\d+,?]*)$");
   if (std::regex_search(httpRequest.getURI(), matches, inQuery)) {
     assert(matches.length() >= 3);
     char del = ',';
@@ -137,20 +137,17 @@ void GoldbachWebApp::printError(HttpResponse& httpResponse) {
       << "</html>\n";
 }
 
-void GoldbachWebApp::split(std::string str, char del, std::vector<size_t> &numbers) {
+void GoldbachWebApp::split(std::string str, char del
+  , std::vector<size_t> &numbers) {
 	std::string number;
-	int index = 0;
 	for (int number_char = 0; number_char < str.size(); ++number_char) {
 		if (str[number_char] != del) {
 			number += str[number_char];
 		}
 		else {
 			numbers.push_back(std::stoi(number));
-			std::cout << numbers[index] << std::endl;
 			number = "";
-			++index;
 		}
 	}
 	numbers.push_back(std::stoi(number));
-	std::cout << numbers[index] << std::endl;
 }
