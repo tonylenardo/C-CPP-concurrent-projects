@@ -12,7 +12,7 @@
 #include "HttpConnectionHandler.hpp"
 
 /// @brief  Handles signal to kill or interrupt the program
-/// @param signalNum 
+/// @param signalNum
 void signalHandler(int signalNum) {
   (void)signalNum;
   std::cout << "\nInterrupt signal from " << getpid() << std::endl;

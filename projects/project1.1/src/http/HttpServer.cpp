@@ -72,7 +72,6 @@ int HttpServer::run(int argc, char* argv[]) {
       // that stops the acceptAllConnections() invocation and enters in the
       // catch below. Then, the main thread can continue stopping apps,
       /// finishing the server and any further cleaning it requires.
-      
       for (int index = 0; index < this->max_connection; ++index) {
         this->handlers[index]->startThread();
       }

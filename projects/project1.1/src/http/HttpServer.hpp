@@ -80,11 +80,12 @@ class HttpServer : public TcpServer {
 
   /// Generic queue used to store the sockets generated
   Queue<Socket>* serverQueue;
-  
+
   /// Array that stores objects of type HttpConnectionHandler
   /// these objects will later consume objects sockets from
   /// server's queue and do the job requiered to process them
   std::vector <HttpConnectionHandler*> handlers;
+
  public:
   /// Get access to the unique instance of this Singleton class.
   static HttpServer& getInstance();

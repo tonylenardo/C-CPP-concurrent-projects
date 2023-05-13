@@ -6,34 +6,38 @@
 #ifndef HTTPSCONNECTIONHANDLER_HPP
 #define HTTPSCONNECTIONHANDLER_HPP
 
+#include <vector>
+
 #include <Consumer.hpp>
 #include <Socket.hpp>
 #include <HttpRequest.hpp>
 #include <HttpServer.hpp>
 #include <HttpApp.hpp>
 
+
 /// Class used to manage the connections of the server
 class HttpConnectionHandler : public Consumer<Socket> {
   DISABLE_COPY(HttpConnectionHandler);
-protected:
+
+ protected:
   /// Array of web applications
   std::vector<HttpApp*> applications;
 
-public:
+ public:
   /// Class constructor, initialize vector of web apps
-  HttpConnectionHandler(std::vector<HttpApp*> applications){
+  explicit HttpConnectionHandler(std::vector<HttpApp*> applications) {
     this->applications = applications;
   }
   /// Class destructor
-  ~HttpConnectionHandler(){}
+  ~HttpConnectionHandler() {}
 
   /// @brief main subrutine that will be done by the threads responsible
   /// of handling the sockets, meaning, client requests
   /// @return 1 on succesful execution
   int run() override;
 
-  /// @brief Subrutine called after a request is consumed from the 
-  /// main server queue it assembles both the httpRequest and httResponse 
+  /// @brief Subrutine called after a request is consumed from the
+  /// main server queue it assembles both the httpRequest and httResponse
   /// and then it delegates the job to handle request, in case of an
   /// valid request process it until the request
   /// is closed by protocol HTTP/1.0
@@ -55,7 +59,6 @@ public:
   /// this client (e.g: HTTP/1.0)
   virtual bool handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse);
-
 };
 
 #endif  // HTTPSCONNECTIONHANDLER_HPP

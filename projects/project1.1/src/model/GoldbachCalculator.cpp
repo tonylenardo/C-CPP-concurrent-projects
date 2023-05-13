@@ -3,8 +3,9 @@
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
-#include <iostream>
 #include <stdlib.h>
+#include <iostream>
+
 #include "GoldbachCalculator.hpp"
 
 GoldbachCalculator::GoldbachCalculator() {
@@ -13,7 +14,8 @@ GoldbachCalculator::GoldbachCalculator() {
 GoldbachCalculator::~GoldbachCalculator() {
 }
 
-bool GoldbachCalculator::findNumber(std::vector<int64_t> array, int64_t number) {
+bool GoldbachCalculator::findNumber(std::vector<int64_t> array,
+  int64_t number) {
   for (size_t i = 0; i < array.size(); i++) {
     if (array[i] == number) {
       return true;
@@ -27,8 +29,7 @@ void GoldbachCalculator::calculateSums(std::vector<int64_t> input
   for (size_t i = 0; i < input.size(); i++) {
     int aux = input[i];
     int64_t totalSums = 0;
-    if (aux >= 0 && aux <= 5 ) {
-
+    if (aux >= 0 && aux <= 5) {
     } else {
       /// Get all primes from < numero.
       int numero = std::abs(aux);
@@ -56,7 +57,7 @@ void GoldbachCalculator::calculateSums(std::vector<int64_t> input
             results.push_back(resultado);
             totalSums++;
           }
-        }   
+        }
       } else {
         for (size_t i = 0; i < primes.size(); i++) {
           for (size_t j = i; j < primes.size(); j++) {

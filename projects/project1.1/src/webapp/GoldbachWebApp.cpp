@@ -188,7 +188,7 @@ void GoldbachWebApp::serveGoldbachResponse(HttpResponse& httpResponse) {
 }
 
 void GoldbachWebApp::responseNegativeNumber(HttpResponse& httpResponse
-    , size_t index) { 
+    , size_t index) {
   httpResponse.body()<< "  <p>" << "Total Sums: " << this->sums[index] << "\n";
   int numero = std::abs(this->numbers[index]);
   if (numero % 2 == 0) {

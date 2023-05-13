@@ -17,11 +17,12 @@ class GoldbachCalculator{
   /// @param numero  number to search
   /// @return true or false
   bool findNumber(std::vector<int64_t> array, int64_t number);
-  /// @brief calculates all goldbach sums of numbers and stores it into 
+  /// @brief calculates all goldbach sums of numbers and stores it into
   /// an array
   /// @param input given array of numbers to calculate
   /// @param arreglo given array to store the results
-  void calculateSums(std::vector<int64_t> input, std::vector<size_t>& results, std::vector<int64_t>& sums);
+  void calculateSums(std::vector<int64_t> input,
+    std::vector<size_t>& results, std::vector<int64_t>& sums);
 };
 
 #endif  // GOLDBACHCALCULATOR_HPP

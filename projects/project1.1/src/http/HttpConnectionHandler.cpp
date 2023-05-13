@@ -4,6 +4,7 @@
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
 #include <stdio.h>
+#include <string>
 
 #include "HttpConnectionHandler.hpp"
 #include "Log.hpp"
@@ -16,7 +17,7 @@ int HttpConnectionHandler::run() {
 }
 
 void HttpConnectionHandler::consume(Socket data) {
-   while (true) {
+  while (true) {
     // Create an object that parses the HTTP request from the socket
     HttpRequest httpRequest(data);
 
