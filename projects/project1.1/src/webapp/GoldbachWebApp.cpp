@@ -96,9 +96,7 @@ bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
       << "  <title>" << title << "</title>\n"
       << "  <style>body {font-family: monospace} .err {color: red}</style>\n"
       << "  <h1>" << title << "</h1>\n"
-      << "  <h2>" << this->numbers[0] << "</h2>\n"
-      << "  <p>" << this->numbers[0] << " = \n" << this->results[0] << " + " << this->results[1] << " + " << this->results[2] << "\n"
-      << "  <p>" << "Total Sums: " << this->sums[0] << "\n"
+
       << "  <hr><p><a href=\"/\">Back</a></p>\n"
       << "</html>\n";
   } else {
@@ -125,9 +123,7 @@ bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest) {
   
 
   uri = httpRequest.getURI();
-  std::cout << "Antes" << uri << std::endl;
   this->replaceString(uri);
-  std::cout << "Despues" << uri << std::endl;
   std::regex inQuery("^/goldbach(/|\\?numbers=)([-?\\d+,?]*)$");
   if (std::regex_search(uri, matches, inQuery)) {
     assert(matches.length() >= 3);
@@ -173,6 +169,44 @@ void GoldbachWebApp::replaceString(std::string& uri) {
   for (size_t i = 0; i < uri.size(); ++i) {
     if (uri[i] == '%') {
       uri.replace(i,3, ",");
+    }
+  }
+}
+
+void GoldbachWebApp::serveGoldbachResponse() {
+  for (size_t i = 0; i < this->numbers.size(); i++) {
+    << "  <h2>" << this->numbers[i] << "</h2>\n"
+    if (this->numbers[i] > 0 && this->numbers[i] < 5) {
+      << "  <p>" << "NA\n"
+    }
+    if (this->numbers[i] > 5) {
+      << "  <p>" << "Total Sums: " << this->sums[i] << "\n"
+    }
+    if (this->numbers[i] < 0) {
+      responseNegativeNumber(i);
+    }
+  }
+}
+
+void GoldbachWebApp::responseNegativeNumber(size_t i) {
+  if(this->numbers[i] % 2) {
+    << "  <p>" << this->numbers[i] << " = " << this->sums[i] << " : "
+    for (this->position; this->position < this->sums[i]; this->position += 2) {
+      if (this->position == sums[i]-1) {
+        << "  <p>" << results[position] << " + " << results[position + 1]
+      } else {
+        << "  <p>" << results[position] << " + " << results[position + 1] << ", "
+      }
+    }
+  } else {
+    for (this->position; this->position < this->sums[i]; this->position += 3) {
+      if (this->position == sums[i]-1) {
+        << "  <p>" << results[position] << " + " << results[position + 1] << " + "
+        << results[position + 2]
+      } else {
+        << "  <p>" << results[position] << " + " << results[position + 1] << " + "
+        << results[position + 2] << ", "
+      }
     }
   }
 }

@@ -51,6 +51,8 @@ class GoldbachWebApp : public HttpApp {
   bool serveGoldbach(HttpRequest& httpRequest, HttpResponse& httpResponse);
 
  private:
+  /// Stores current vector position
+  size_t position = 0;
   /// Handle a HTTP request that starts with "/fact"
   /// @return true if the factorization was handled, false if it must be
   /// handled by another application
@@ -63,7 +65,12 @@ class GoldbachWebApp : public HttpApp {
   /// @author Antony Picado <antony.picado@ucr.ac.cr>
   /// @author Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
   void split(std::string str, char del);
+  /// Replace %2C (URI comma code) with commas
   void replaceString(std::string& uri);
+  /// Give response
+  void serveGoldbachResponse();
+  /// Give response, special case
+  void responseNegativeNumber(size_t i);
 };
 
 #endif  // FACTWEBAPP_HPP
