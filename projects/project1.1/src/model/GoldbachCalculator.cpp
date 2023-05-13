@@ -31,7 +31,7 @@ void GoldbachCalculator::calculateSums(std::vector<int64_t> input
 
     } else {
       /// Get all primes from < numero.
-      int numero = abs(aux);
+      int numero = std::abs(aux);
       std::vector<bool> isPrime(numero, true);
       std::vector<int64_t> primes;
 

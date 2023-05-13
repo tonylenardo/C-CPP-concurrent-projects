@@ -89,7 +89,8 @@ bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
 
     // TODO(you): Factorization must not be done by factorization threads
     // Build the body of the response
-    std::string title = "Goldbach Sums of " + std::to_string(this->numbers[0]);
+    std::string title = "Goldbach Sums";
+
     httpResponse.body() << "<!DOCTYPE html>\n"
       << "<html lang=\"en\">\n"
       << "  <meta charset=\"ascii\"/>\n"
@@ -189,7 +190,7 @@ void GoldbachWebApp::serveGoldbachResponse(HttpResponse& httpResponse) {
 void GoldbachWebApp::responseNegativeNumber(HttpResponse& httpResponse
     , size_t index) { 
   httpResponse.body()<< "  <p>" << "Total Sums: " << this->sums[index] << "\n";
-  int numero = abs(this->numbers[index]);
+  int numero = std::abs(this->numbers[index]);
   if (numero % 2 == 0) {
     for (int i = 0; i < this->sums[index]; i++) {
       httpResponse.body()<< "  <p>" << results[position]
