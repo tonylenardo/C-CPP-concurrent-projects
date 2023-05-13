@@ -4,6 +4,7 @@
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
 #include <iostream>
+#include <stdlib.h>
 #include "GoldbachCalculator.hpp"
 
 GoldbachCalculator::GoldbachCalculator() {
@@ -12,7 +13,7 @@ GoldbachCalculator::GoldbachCalculator() {
 GoldbachCalculator::~GoldbachCalculator() {
 }
 
-bool GoldbachCalculator::findNumber(std::vector<size_t> array, size_t number) {
+bool GoldbachCalculator::findNumber(std::vector<int64_t> array, int64_t number) {
   for (size_t i = 0; i < array.size(); i++) {
     if (array[i] == number) {
       return true;
@@ -21,18 +22,18 @@ bool GoldbachCalculator::findNumber(std::vector<size_t> array, size_t number) {
   return false;
 }
 
-void GoldbachCalculator::calculateSums(std::vector<size_t> input
-  , std::vector<size_t>& results, std::vector<size_t>& sums) {
+void GoldbachCalculator::calculateSums(std::vector<int64_t> input
+  , std::vector<size_t>& results, std::vector<int64_t>& sums) {
   for (size_t i = 0; i < input.size(); i++) {
-    unsigned int numero = input[i];
-    size_t totalSums = 0;
-    if (numero <= 5) {
-      // invalid number.
-      results.push_back(0);
+    int aux = input[i];
+    int64_t totalSums = 0;
+    if (aux >= 0 && aux <= 5 ) {
+
     } else {
       /// Get all primes from < numero.
+      int numero = abs(aux);
       std::vector<bool> isPrime(numero, true);
-      std::vector<size_t> primes;
+      std::vector<int64_t> primes;
 
       isPrime[0] = false;
       isPrime[1] = false;
@@ -49,7 +50,7 @@ void GoldbachCalculator::calculateSums(std::vector<size_t> input
       /// Goldbach starts here.
       if (numero % 2 == 0) {
         for (size_t i = 0; i < primes.size(); i++) {
-          size_t resultado = numero - primes[i];
+          int64_t resultado = numero - primes[i];
           if (findNumber(primes, resultado) && resultado >= primes[i]) {
             results.push_back(primes[i]);
             results.push_back(resultado);
@@ -59,9 +60,9 @@ void GoldbachCalculator::calculateSums(std::vector<size_t> input
       } else {
         for (size_t i = 0; i < primes.size(); i++) {
           for (size_t j = i; j < primes.size(); j++) {
-            size_t suma = primes[i] + primes[j];
+            int64_t suma = primes[i] + primes[j];
             if (suma % 2 == 0) {
-              size_t resultado = numero - suma;
+              int64_t resultado = numero - suma;
               if (findNumber(primes, resultado) && resultado >= primes[j]) {
                 results.push_back(primes[i]);
                 results.push_back(primes[j]);

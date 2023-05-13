@@ -7,6 +7,7 @@
 #define FACTWEBAPP_HPP
 
 #include <inttypes.h>
+#include <string>
 #include <vector>
 
 #include "HttpApp.hpp"
@@ -36,11 +37,11 @@ class GoldbachWebApp : public HttpApp {
 
  protected:
   /// Vector of numbers to calculate
-  std::vector<size_t> numbers;
+  std::vector<int64_t> numbers;
   /// Vector of results received from calculator
   std::vector<size_t> results;
   /// Vector of total goldbach sums
-  std::vector<size_t> sums;
+  std::vector<int64_t> sums;
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
   /// @return true If this application handled the request, false otherwise
   /// Sends the homepage as HTTP response
@@ -52,7 +53,7 @@ class GoldbachWebApp : public HttpApp {
 
  private:
   /// Stores current vector position
-  size_t position = 0;
+  int64_t position = 0;
   /// Handle a HTTP request that starts with "/fact"
   /// @return true if the factorization was handled, false if it must be
   /// handled by another application
@@ -68,9 +69,9 @@ class GoldbachWebApp : public HttpApp {
   /// Replace %2C (URI comma code) with commas
   void replaceString(std::string& uri);
   /// Give response
-  void serveGoldbachResponse();
+  void serveGoldbachResponse(HttpResponse& httpResponse);
   /// Give response, special case
-  void responseNegativeNumber(size_t i);
+  void responseNegativeNumber(HttpResponse& httpResponse, size_t i);
 };
 
 #endif  // FACTWEBAPP_HPP
