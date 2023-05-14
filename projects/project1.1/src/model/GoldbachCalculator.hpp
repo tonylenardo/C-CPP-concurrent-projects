@@ -23,7 +23,7 @@ class GoldbachCalculator{
   /// @param results given array to store the results
   /// @param sums given array to store total possible sums
   void calculateSums(std::vector<int64_t> input,
-    std::vector<size_t>& results, std::vector<int64_t>& sums);
+    std::vector<int64_t>& results, std::vector<int64_t>& sums);
 };
 
 #endif  // GOLDBACHCALCULATOR_HPP

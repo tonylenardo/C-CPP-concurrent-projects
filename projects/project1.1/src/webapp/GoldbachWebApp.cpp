@@ -45,8 +45,6 @@ bool GoldbachWebApp::handleHttpRequest(HttpRequest& httpRequest,
   return false;
 }
 
-// TODO(you): Fix code redundancy in the following methods
-
 bool GoldbachWebApp::serveHomepage(HttpRequest& httpRequest
   , HttpResponse& httpResponse) {
   (void)httpRequest;
@@ -82,13 +80,18 @@ bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
   httpResponse.setHeader("Server", "AttoServer v1.0");
   httpResponse.setHeader("Content-type", "text/html; charset=ascii");
 
-  if (this->serveGoldbachGetURI(httpRequest)) {
+  /// Vector of numbers to calculate
+  std::vector<int64_t> numbers;
+  /// Vector of results received from calculator
+  std::vector<int64_t> results;
+  /// Vector of total goldbach sums
+  std::vector<int64_t> sums;
+
+  if (this->serveGoldbachGetURI(httpRequest, numbers)) {
     GoldbachCalculator calculator;
     // this->results.
-    calculator.calculateSums(this->numbers, this->results, this->sums);
+    calculator.calculateSums(numbers, results, sums);
 
-    // TODO(you): Factorization must not be done by factorization threads
-    // Build the body of the response
     std::string title = "Goldbach Sums";
 
     httpResponse.body() << "<!DOCTYPE html>\n"
@@ -97,7 +100,7 @@ bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
       << "  <title>" << title << "</title>\n"
       << "  <style>body {font-family: monospace} .err {color: red}</style>\n"
       << "  <h1>" << title << "</h1>\n";
-      this->serveGoldbachResponse(httpResponse);
+      this->serveGoldbachResponse(httpResponse, numbers, results, sums);
       httpResponse.body() << "  <hr><p><a href=\"/\">Back</a></p>\n"
       << "</html>\n";
   } else {
@@ -109,16 +112,11 @@ bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
   return httpResponse.send();
 }
 
-bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest) {
+bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest
+    , std::vector<int64_t> &numbers) {
   std::smatch matches;
-  this->numbers.clear();
-  this->results.clear();
-  this->sums.clear();
-  this->position = 0;
-
   // cambiar las %C2 por , en el URI
   std::string uri;
-
 
   uri = httpRequest.getURI();
   this->replaceString(uri);
@@ -126,7 +124,7 @@ bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest) {
   if (std::regex_search(uri, matches, inQuery)) {
     assert(matches.length() >= 3);
     char del = ',';
-    this->split(matches[2], del);
+    this->split(matches[2], del, numbers);
     return true;
   }
   return false;
@@ -145,18 +143,19 @@ void GoldbachWebApp::printError(HttpResponse& httpResponse) {
       << "</html>\n";
 }
 
-void GoldbachWebApp::split(std::string str, char del) {
+void GoldbachWebApp::split(std::string str, char del
+    , std::vector<int64_t> &numbers) {
   std::string number;
   for (size_t number_char = 0; number_char < str.size(); ++number_char) {
     // if not found the delimitator, next number is concatenated to number.
     if (str[number_char] != del) {
       number += str[number_char];
     } else {  // the number is push towards numbers and clean the number.
-      this->numbers.push_back(std::stoi(number));
+      numbers.push_back(std::stoi(number));
       number = "";
     }
   }
-  this->numbers.push_back(std::stoi(number));
+  numbers.push_back(std::stoi(number));
 }
 
 void GoldbachWebApp::replaceString(std::string& uri) {
@@ -167,42 +166,50 @@ void GoldbachWebApp::replaceString(std::string& uri) {
   }
 }
 
-void GoldbachWebApp::serveGoldbachResponse(HttpResponse& httpResponse) {
-  for (size_t i = 0; i < this->numbers.size(); i++) {
-    httpResponse.body() << "  <h2>" << this->numbers[i] << "</h2>\n";
-    if (this->numbers[i] >= 0 && this->numbers[i] <= 5) {
+void GoldbachWebApp::serveGoldbachResponse(HttpResponse& httpResponse
+    , std::vector<int64_t> numbers
+    , std::vector<int64_t> results
+    , std::vector<int64_t> sums) {
+  int position = 0;
+  for (size_t i = 0; i < numbers.size(); i++) {
+    httpResponse.body() << "  <h2>" << numbers[i] << "</h2>\n";
+    if (numbers[i] >= -5 && numbers[i] <= 5) {
       httpResponse.body()<< "  <p>" << "NA\n";
     }
-    if (this->numbers[i] > 5) {
-      httpResponse.body()<< "  <p>" << "Total Sums: " << this->sums[i] << "\n";
-      if (this->numbers[i] %  2 == 0) {
-        this->position += 2 * sums[i];
+    if (numbers[i] > 5) {
+      httpResponse.body()<< "  <p>" << "Total Sums: " << sums[i] << "\n";
+      if (numbers[i] %  2 == 0) {
+        position += 2 * sums[i];
       } else {
-        this->position += 3 * sums[i];
+        position += 3 * sums[i];
       }
     }
-    if (this->numbers[i] < 0) {
-      responseNegativeNumber(httpResponse, i);
+    if (numbers[i] < -5) {
+      responseNegativeNumber(httpResponse, i, numbers, results, sums, position);
     }
   }
 }
 
 void GoldbachWebApp::responseNegativeNumber(HttpResponse& httpResponse
-    , size_t index) {
-  httpResponse.body()<< "  <p>" << "Total Sums: " << this->sums[index] << "\n";
-  int numero = std::abs(this->numbers[index]);
+    , size_t index
+    , std::vector<int64_t> numbers
+    , std::vector<int64_t> results
+    , std::vector<int64_t> sums
+    , int &position) {
+  httpResponse.body()<< "  <p>" << "Total Sums: " << sums[index] << "\n";
+  int numero = std::abs(numbers[index]);
   if (numero % 2 == 0) {
-    for (int i = 0; i < this->sums[index]; i++) {
+    for (int i = 0; i < sums[index]; i++) {
       httpResponse.body()<< "  <p>" << results[position]
       << " + " << results[position + 1];
-      this->position += 2;
+      position += 2;
     }
   } else {
-    for (int i = 0; i < this->sums[index]; i++) {
+    for (int i = 0; i < sums[index]; i++) {
       httpResponse.body() << "  <p>" << results[position]
       << " + " << results[position + 1] << " + "
       << results[position + 2];
-      this->position += 3;
+      position += 3;
     }
   }
 }

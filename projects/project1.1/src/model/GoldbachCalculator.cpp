@@ -25,14 +25,18 @@ bool GoldbachCalculator::findNumber(std::vector<int64_t> array,
 }
 
 void GoldbachCalculator::calculateSums(std::vector<int64_t> input
-  , std::vector<size_t>& results, std::vector<int64_t>& sums) {
+  , std::vector<int64_t>& results, std::vector<int64_t>& sums) {
   for (size_t i = 0; i < input.size(); i++) {
     int aux = input[i];
     int64_t totalSums = 0;
-    if (aux >= 0 && aux <= 5) {
+    if (aux >= -5 && aux <= 5) {
     } else {
       /// Get all primes from < numero.
       int numero = std::abs(aux);
+
+      /// Adapted from:
+      /// https://www.lawebdelprogramador.com/foros/Dev-C/1534072
+      /// -Criba-de-Eratostenes.html
       std::vector<bool> isPrime(numero, true);
       std::vector<int64_t> primes;
 

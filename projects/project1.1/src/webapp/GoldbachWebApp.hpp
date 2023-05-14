@@ -36,12 +36,6 @@ class GoldbachWebApp : public HttpApp {
   void stop() override;
 
  protected:
-  /// Vector of numbers to calculate
-  std::vector<int64_t> numbers;
-  /// Vector of results received from calculator
-  std::vector<size_t> results;
-  /// Vector of total goldbach sums
-  std::vector<int64_t> sums;
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
   /// @return true If this application handled the request, false otherwise
   /// Sends the homepage as HTTP response
@@ -53,11 +47,11 @@ class GoldbachWebApp : public HttpApp {
 
  private:
   /// Stores current vector position
-  int64_t position = 0;
   /// Handle a HTTP request that starts with "/fact"
   /// @return true if the factorization was handled, false if it must be
   /// handled by another application
-  bool serveGoldbachGetURI(HttpRequest& httpRequest);
+  bool serveGoldbachGetURI(HttpRequest& httpRequest
+    , std::vector<int64_t> &numbers);
   /// Prints error message in HTML if number was invalid
   void printError(HttpResponse& httpResponse);
   /// Separates the numbers and save them in the vector numbers.
@@ -65,13 +59,21 @@ class GoldbachWebApp : public HttpApp {
   /// @author Dario Murillo <dario.murrillo@ucr.ac.cr>
   /// @author Antony Picado <antony.picado@ucr.ac.cr>
   /// @author Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
-  void split(std::string str, char del);
+  void split(std::string str, char del, std::vector<int64_t> &numbers);
   /// Replace %2C (URI comma code) with commas
   void replaceString(std::string& uri);
   /// Give response
-  void serveGoldbachResponse(HttpResponse& httpResponse);
+  void serveGoldbachResponse(HttpResponse& httpResponse
+    , std::vector<int64_t> numbers
+    , std::vector<int64_t> results
+    , std::vector<int64_t> sums);
   /// Give response, special case
-  void responseNegativeNumber(HttpResponse& httpResponse, size_t i);
+  void responseNegativeNumber(HttpResponse& httpResponse
+    , size_t i
+    , std::vector<int64_t> numbers
+    , std::vector<int64_t> results
+    , std::vector<int64_t> sums
+    , int &position);
 };
 
 #endif  // FACTWEBAPP_HPP
