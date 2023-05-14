@@ -1,4 +1,4 @@
 @INCLUDE = ../../common/Doxyfile
 
 PROJECT_BRIEF = "Convertir servidor web serial a concurrente junto una WebApp de Goldbach"
-PROEJCT_NAME = "Project1.1"
+PROJECT_NAME = "Project1.1"

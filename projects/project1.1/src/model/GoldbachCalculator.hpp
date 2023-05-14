@@ -13,14 +13,15 @@ class GoldbachCalculator{
   GoldbachCalculator();
   ~GoldbachCalculator();
   /// @brief indicates if a numbers is in an array
-  /// @param arreglo array to search
-  /// @param numero  number to search
+  /// @param array array to search
+  /// @param number  number to search
   /// @return true or false
   bool findNumber(std::vector<int64_t> array, int64_t number);
   /// @brief calculates all goldbach sums of numbers and stores it into
   /// an array
   /// @param input given array of numbers to calculate
-  /// @param arreglo given array to store the results
+  /// @param results given array to store the results
+  /// @param sums given array to store total possible sums
   void calculateSums(std::vector<int64_t> input,
     std::vector<size_t>& results, std::vector<int64_t>& sums);
 };
