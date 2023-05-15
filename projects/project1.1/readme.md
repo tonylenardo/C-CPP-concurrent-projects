@@ -24,7 +24,7 @@ A continuación, se mostrara un ejemplo de cómo funciona el servidor web.
 
 ![invalidRequest](./img/InvalidRequest.png)
 
-Enlace al documento de diseño [design](/design/design.md)
+Enlace al documento de diseño [design](design/design.md)
 ## 1.3 Manual de Usuario
 
 Para correr el servidor web primeramente, hay que crear un ejecutable utilizando la terminal de línea de comandos de Linux siguiendo las siguientes instrucciones:
