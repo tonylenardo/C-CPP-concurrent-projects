@@ -1,33 +1,61 @@
 # Proyecto 1.1
 
-## Descripción del problema
+## 1.1 Descripción del problema y requerimientos
 
-La primera parte del proyecto consiste en dos partes importantes, primero cambiar el codigo dado para el servidor web, que funciona de manera secuencial, en uno que funcione de forma concurrente, esto para tener la posibilidad de atender varias conexiones (clientes) al mismo tiempo. La segunda parte es que dentro de este servidor se debe implementar como unica WebApp (de momento) una función que realiza la conjetura de Goldbach.
+El problema consiste en el desarrollo de un servidor web concurrente, esto para tener la posibilidad de atender varias conexiones (clientes) al mismo tiempo y calcular sus respectivas sumas de Goldbach, en donde dicho servidor web ya viene dado de manera serial y el equipo modificara dicho servidor utilizando el patrón Singleton y haciéndolo concurrente, además creando una clase HttpConnectionHandler que permita utilizar el patrón Productor_Consumidor para consumir y enrutar los Sockets para poder ser manipulados por la clase GoldbachCalculator la cual se utilizara para cálcular las sumas de goldbach usando la Criba de Eratóstenes y utilizando la clase GoldbachWebApp para mostrar dichos resultados en la página web, esto utilizando el patrón Modelo_Vista_Controlador en donde GoldbachCalculator representara el modelo, GoldachWebApp representara la vista y el servidorWeb representa el controlador.
 
-## Manual de Usuario
+# 1.2 Ejecución del servidor
 
-Para crear e inicializar el servidor web, hay que crear el ejecutable en la terminal (Linux) dentro de la carpeta del proyecto usando el Makefile dado con el comando:
+A continuación, se mostrara un ejemplo de cómo funciona el servidor web.
 
->/concurrent23a-proyects/projects/project1.1$ make clean && make
+#### Pagina de inicio
 
-Para ejecutar el servidor, utilice el siguiente comando:
+![HomePage](./img/HomePage.png)
 
->/concurrent23a-proyects/projects/project1.1$ bin/project1.1
+#### Resultado de entrada de varios números
 
-Tambien se puede escribir como primer argumento el puerto al que quiere que se ubique su local host (el numero debe ser mayor a 1024), si no escribe un primer argumento el host seria el 8080. Y como segundo argumento, indica la cantidad máxima de conexiones que permite el servidor, si no se añade se toma por defecto tantas conexiones como cpus hay en la maquina:
+![results](./img/ResultsGoldbach.png)
 
->$ ./project1.1 1234 4
+#### Ingreso de números por URI
 
-Para acceder al servidor web, debe dirigirse a su buscador de preferencia y escribir localhost:"puerto". Por ejemplo si ingresó project1.1 1234 el local host deberia verse así:
+![inputUri](./img/SearchURI.png)
 
->localhost:1234
+#### Entrada invalida
 
-Mientras el servidor web local siga corriendo, se puede cerrar la conexion dentro de la terminal con el comando:
->CTRL+C
+![invalidRequest](./img/InvalidRequest.png)
 
-## Creditos (Estudiante, Carnet, Correo Institucional)
+Enlace al documento de diseño [design](/design/design.md)
+## 1.3 Manual de Usuario
 
-Adrián Rivas Campos, C16457, <adrian.rivas@ucr.ac.cr>
-Antony Leonardo Picado Alvarado, C15939, <antony.picado@ucr.ac.cr>
-Dario Murillo Chaverri, C154096, <dario.murillo@ucr.ac.cr>
-Sebastián Venegas Brenes, C18440, <sebastian.venegas@ucr.ac.cr>
+Para correr el servidor web primeramente, hay que crear un ejecutable utilizando la terminal de línea de comandos de Linux siguiendo las siguientes instrucciones:
+
+1.3.1 Abra la terminal en el repositorio `concurrent23a-proyects` e ingrese a la carpeta `project1.1` mediante el siguiente comando: `cd /projects/project1.1`
+
+1.3.2 Ahora cree un ejecutable con el siguiente comando: `make clean && make`.
+
+1.3.3 Para ejecutar el servidor web, utilice el siguiente comando: `bin/project1.1 (puerto) (número de conexiones)` en donde el primer argumento es el puerto al cual se desea que se asocie el servidor web, dicho número de puerto de red tiene que estar entre 1024 y 65535, el segundo argumento es el número máximo de conexiones de clientes que el servidor web debe permitir de manera concurrente.
+
+Ejemplo:`project1.1 1024 4`
+
+Por defecto si no se añaden argumentos se utiliza el puerto `8080` y se utiliza el número de CPUs de la maquina como máxima cantidad de conexiones.
+
+1.3.4 Para acceder al servidor web, debe dirigirse a su buscador de preferencia y escribir localhost:"puerto". Por ejemplo, si ingresó el puerto 1024 el local host debería verse así:
+```
+localhost:1024
+```
+1.3.5 Una vez que se ingresó al localhost en el navegador, se mostrará la página web en donde se puede ingresar uno o varios números separados por comas y se podrá ver sus respectivas sumas de Goldbach.
+
+1.3.6 Mientras el servidor web siga corriendo, se puede cerrar la conexión dentro de la terminal con el comando `kill` o con `CTRL+C`.
+
+## Créditos
+
+#### Proyecto
+Adrián Rivas Campos <adrian.rivas@ucr.ac.cr>
+
+Antony Leonardo Picado Alvarado <antony.picado@ucr.ac.cr>
+
+Dario Murillo Chaverri <dario.murillo@ucr.ac.cr>
+
+Sebastián Venegas Brenes  <sebastian.venegas@ucr.ac.cr>
+#### Aporte en la Criba de Eratóstenes
+Omar Gaxiola https://www.lawebdelprogramador.com/foros/usuario.php?id=193645
