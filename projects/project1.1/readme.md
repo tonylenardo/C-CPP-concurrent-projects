@@ -24,7 +24,7 @@ A continuación, se mostrara un ejemplo de cómo funciona el servidor web.
 
 ![invalidRequest](./img/InvalidRequest.png)
 
-Enlace al documento de diseño [design](design/design.md)
+Enlace al documento de diseño: [Design](design/design.md)
 ## 1.3 Manual de Usuario
 
 Para correr el servidor web primeramente, hay que crear un ejecutable utilizando la terminal de línea de comandos de Linux siguiendo las siguientes instrucciones:
@@ -35,7 +35,7 @@ Para correr el servidor web primeramente, hay que crear un ejecutable utilizando
 
 1.3.3 Para ejecutar el servidor web, utilice el siguiente comando: `bin/project1.1 (puerto) (número de conexiones)` en donde el primer argumento es el puerto al cual se desea que se asocie el servidor web, dicho número de puerto de red tiene que estar entre 1024 y 65535, el segundo argumento es el número máximo de conexiones de clientes que el servidor web debe permitir de manera concurrente.
 
-Ejemplo:`project1.1 1024 4`
+Ejemplo:`bin/project1.1 1024 4`
 
 Por defecto si no se añaden argumentos se utiliza el puerto `8080` y se utiliza el número de CPUs de la maquina como máxima cantidad de conexiones.
 
