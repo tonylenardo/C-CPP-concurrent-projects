@@ -1,0 +1,50 @@
+class GoldbachWebApp {
+  handleRequest(request, response):
+    if (request == "/") do
+      homePage(request, response);
+    end // if request is go to homepage
+    
+    if (request == "/goldbach") do
+      goldbach(request, response);
+    end // if request is to do goldbach sums
+  end // end of procedure
+
+  homePage(request, response):
+    print response;
+  end // end of procedure
+
+  goldbach(request, response):
+    array of numbers;
+    array of results;
+    array of sums;
+
+    getURI(request, numbers);
+    calculateSums(numbers, results, sums); // call to goldbach calculator
+    print response;
+    for (index = 0, until numbers.size()) do
+      if (numbers[i] > -5 && numbers[i] < 5) do // if number is invalid
+        print invalidResponse(response);
+      end else do
+        if (numbers[i] < -5) do
+          print negativeResponse(numbers, results, sums, response);
+        end else do
+          print positiveResponse(numbers, sums, response);
+        end
+      end // end if
+    end // end for
+  end // end of procedure
+
+  getURI(request, vector of numbers):
+    uri = request.httpGetURI();
+    replaceString(uri);
+  end // end of procedure
+
+  replaceString(string uri):
+    //search '%' in uri and replace it with ','
+    for (index = 0 until uri.size()) do
+      if (uri[i] == '%') do
+        uri[i] = ',';
+      end
+    end // end for
+  end // end of procedure
+} // end of class
