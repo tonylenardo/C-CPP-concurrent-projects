@@ -1,0 +1,41 @@
+class GoldbachWebApp {
+  run(int argc, char* argv[]):
+    try do
+      if (this->analyzeArguments(argc, argv)) do
+        serverQueue = create queue of Sockets
+
+        for (index = 0 until max_connection) do
+          handlers[index] = create HttpConnectionHandler(applications)
+          handlers[index]->setConsumingQueue(serverQueue)
+        end
+
+        // Start waiting for connections
+        listenForConnections(port);
+        for (index = 0 until max_connection) do
+          handlers[index]->startThread();
+        end
+
+        acceptAllConnections();
+      end
+    end  
+    catch do
+      // Waits to every handler to finish its job (read stop condition)
+      for (index = 0 until max_connection) do
+        handlers[index]->waitToFinish();
+      end
+    end
+  end procedure
+
+  bool analyzeArguments(int argc, char* argv[]):
+    // Read all arguments
+    if (argc >= 3) do // if using default value or not
+      port = argv[1]
+      max_connection = argv[2] as integer
+    end
+    return true
+  end procedure
+
+  handleClientConnection(Socket& client):
+    serverQueue->enqueue(client);
+  end procedure
+}

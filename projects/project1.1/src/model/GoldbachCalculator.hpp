@@ -8,9 +8,12 @@
 
 #include <vector>
 
+/// @brief  Class that calculates goldbach sums using "Criba de Eratostenes"
 class GoldbachCalculator{
  public:
+  /// Constructor
   GoldbachCalculator();
+  /// Destructor
   ~GoldbachCalculator();
   /// @brief indicates if a numbers is in an array
   /// @param array array to search

@@ -1,0 +1,23 @@
+class HttpConnectionHandler {
+  run():
+    consumeForever();
+  end procedure
+
+  consume(Socket data):
+    while (true) do
+      HttpRequest httpRequest(data)
+      
+      if (!httpRequest.parse()) do
+        break while
+      end
+
+      HttpResponse httpResponse(data)
+      handled = handleHttpRequest(httpRequest, httpResponse)
+
+      if (!handled || httpRequest.getHttpVersion() == "HTTP/1.1") do
+        data.close()
+        break while
+      end
+    end
+  end procedure
+}
