@@ -30,8 +30,7 @@ class GoldbachWebApp : public HttpApp {
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
   /// @return true If this application handled the request, false otherwise
   /// and another chained application should handle it
-  int handleHttpRequest(HttpRequest& httpRequest,
-    HttpResponse& httpResponse) override;
+  bool handleHttpRequest(HttpRequest& httpRequest,HttpResponse& httpResponse) override;
   /// Called when the web server stops, in order to allow the web application
   /// clean up and finish as well
   void stop() override;

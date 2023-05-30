@@ -19,8 +19,8 @@
  * @brief Struct that stores the requests and responses.
 */
 typedef struct reqRes {
-  HttpRequest* httpRequest;
-  HttpResponse* httpResponse;
+  const HttpRequest* httpRequest;
+  const HttpResponse* httpResponse;
 } reqRes_t;
 
 /// Class used to manage the connections of the server
@@ -29,7 +29,7 @@ class HttpConnectionHandler : public Assembler<Socket, reqRes_t> {
 
  protected:
   /// struct for requests and responses.
-  reqRes_t* httpData;
+  reqRes_t httpData;
  public:
   /// Class constructor, initialize vector of web apps
   HttpConnectionHandler() {}

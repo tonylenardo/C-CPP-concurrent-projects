@@ -10,22 +10,24 @@ int HttpDispatcher::run() {
     return EXIT_SUCCESS;
 }
 
-int HttpDispatcher::extractKey(reqRes_t* httpData) {
-    return this->route(httpData);
+int HttpDispatcher::extractKey(const reqRes_t& httpData) const {
+  return this->route(httpData);
 }
 
-int HttpDispatcher::route(reqRes_t* httpData) {
+int HttpDispatcher::route(const reqRes_t& httpData) const {
   // Traverse the chain of applications
   for (size_t index = 0; index < this->applications.size(); ++index) {
     // If this application handles the request
     HttpApp* app = this->applications[index];
-    int result = app->handleHttpRequest(httpRequest, httpResponse);
-    if (result == 1 || result == 2 || result == 3) {
-      return result;
+    
+    bool result = app->handleHttpRequest(httpData.httpRequest
+      , httpData.httpResponse);
+    if (result) {
+      return app->ID;
     }
   }
   // Unrecognized request
-  this->serveNotFound(httpRequest, httpResponse);
+  this->serveNotFound(httpData.httpRequest, httpData.httpResponse);
   return 0;
 }
 

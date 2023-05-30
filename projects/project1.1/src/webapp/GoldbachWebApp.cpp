@@ -33,18 +33,18 @@ bool GoldbachWebApp::handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse) {
   // If the home page was asked
   if (httpRequest.getMethod() == "GET" && httpRequest.getURI() == "/") {
-    this->serveHomepage(httpRequest, httpResponse);
-    return 3;
+    return this->serveHomepage(httpRequest, httpResponse);
   }
 
   // If the request starts with "goldbach/" is for this web app
   if (httpRequest.getURI().rfind("/goldbach", 0) == 0) {
-    return 1;
+    this->ID = 1;
+    return true;
     //return this->serveGoldbach(httpRequest, httpResponse);
   }
 
   // Unrecognized request
-  return 0;
+  return false;
 }
 
 bool GoldbachWebApp::serveHomepage(HttpRequest& httpRequest

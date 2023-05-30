@@ -52,8 +52,8 @@ void HttpConnectionHandler::consume(Socket data) {
 
 bool HttpConnectionHandler::handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse) {
-  this->httpData->httpRequest = httpRequest;
-  this->httpData->httpResponse = httpResponse;
+  this->httpData.httpRequest = &httpRequest;
+  this->httpData.httpResponse = &httpResponse;
   // Print IP and port from client
   const NetworkAddress& address = httpRequest.getNetworkAddress();
   Log::append(Log::INFO, "connection",
