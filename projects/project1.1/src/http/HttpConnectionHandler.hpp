@@ -8,26 +8,31 @@
 
 #include <vector>
 
-#include <Consumer.hpp>
+#include <Assembler.hpp>
 #include <Socket.hpp>
 #include <HttpRequest.hpp>
 #include <HttpServer.hpp>
 #include <HttpApp.hpp>
 
+/**
+ * @struct reqRes_t
+ * @brief Struct that stores the requests and responses.
+*/
+typedef struct reqRes {
+  HttpRequest* httpRequest;
+  HttpResponse* httpResponse;
+} reqRes_t;
 
 /// Class used to manage the connections of the server
-class HttpConnectionHandler : public Consumer<Socket> {
+class HttpConnectionHandler : public Assembler<Socket, reqRes_t> {
   DISABLE_COPY(HttpConnectionHandler);
 
  protected:
-  /// Array of web applications
-  std::vector<HttpApp*> applications;
-
+  /// struct for requests and responses.
+  reqRes_t* httpData;
  public:
   /// Class constructor, initialize vector of web apps
-  explicit HttpConnectionHandler(std::vector<HttpApp*> applications) {
-    this->applications = applications;
-  }
+  HttpConnectionHandler() {}
   /// Class destructor
   ~HttpConnectionHandler() {}
 
@@ -43,14 +48,6 @@ class HttpConnectionHandler : public Consumer<Socket> {
   /// is closed by protocol HTTP/1.0
   /// @param data variable of Socket type that is taken from serve's queue
   void consume(Socket data) override;
-  /// Route, that provide an answer according to the URI value
-  /// For example, home page is handled different than a number
-  bool route(HttpRequest& httpRequest, HttpResponse& httpResponse);
-  /// Sends a page for a non found resouce in this server. This method is called
-  /// if none of the registered web applications handled the request.
-  /// If you want to override this method, create a web app, e.g NotFoundWebApp
-  /// that reacts to all URIs, and chain it as the last web app
-  bool serveNotFound(HttpRequest& httpRequest, HttpResponse& httpResponse);
   /// Called each time an HTTP request is received. Web server should analyze
   /// the request object and assemble a response with the response object.
   /// Finally send the response calling the httpResponse.send() method.

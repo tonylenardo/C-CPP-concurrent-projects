@@ -6,17 +6,18 @@
 #include <vector>
 
 #include "TcpServer.hpp"
+#include "HttpConnectionHandler.hpp"
+#include "HttpDispatcher.hpp"
 #include "HttpRequest.hpp"
 #include "HttpResponse.hpp"
 #include "Queue.hpp"
-#include "HttpConnectionHandler.hpp"
 
 #define DEFAULT_PORT "8080"
 
 class HttpApp;
 class HttpRequest;
 class HttpConnectionHandler;
-
+class HttpDispatcher;
 /**
 @brief Implements a minimalist web server.
 
@@ -85,7 +86,8 @@ class HttpServer : public TcpServer {
   /// these objects will later consume objects sockets from
   /// server's queue and do the job requiered to process them
   std::vector <HttpConnectionHandler*> handlers;
-
+  /// Object dispatcher declared
+  Dispatcher* dispatcher;
  public:
   /// Get access to the unique instance of this Singleton class.
   static HttpServer& getInstance();

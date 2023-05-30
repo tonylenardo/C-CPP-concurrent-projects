@@ -45,12 +45,15 @@ int HttpServer::run(int argc, char* argv[]) {
   try {
     if (this->analyzeArguments(argc, argv)) {
       this->serverQueue = new Queue<Socket>();
-
+      this->dispatcher = new Dispatcher(this->applications);
+      this->dispatcher.createOwnQueue();
       /// Resizes the array to the number of max connections
       this->handlers.resize(this->max_connection);
       for (int index = 0; index < this->max_connection; ++index) {
-        this->handlers[index] = new HttpConnectionHandler(this->applications);
+        this->handlers[index] = new HttpConnectionHandler();
         this->handlers[index]->setConsumingQueue(this->serverQueue);
+        this->handlers[index]->setProducingQueue(this->
+          dispatcher.getConsumingQueue());
       }
 
       // Start the log service

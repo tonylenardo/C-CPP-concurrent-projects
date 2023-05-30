@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "HttpApp.hpp"
+#include "HttpDispatcher.hpp"
 
 /**
 @brief A web application that calculates prime factors
@@ -29,7 +30,7 @@ class GoldbachWebApp : public HttpApp {
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
   /// @return true If this application handled the request, false otherwise
   /// and another chained application should handle it
-  bool handleHttpRequest(HttpRequest& httpRequest,
+  int handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse) override;
   /// Called when the web server stops, in order to allow the web application
   /// clean up and finish as well
