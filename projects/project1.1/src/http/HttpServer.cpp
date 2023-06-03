@@ -52,7 +52,7 @@ int HttpServer::run(int argc, char* argv[]) {
       for (int index = 0; index < this->max_connection; ++index) {
         this->handlers[index] = new HttpConnectionHandler();
         this->handlers[index]->setConsumingQueue(this->serverQueue);
-        this->handlers[index]->setProducingQueue(this->dispatcher.getConsumingQueue());
+        this->handlers[index]->setProducingQueue(this->dispatcher->getConsumingQueue());
       }
 
       // Start the log service
@@ -77,6 +77,7 @@ int HttpServer::run(int argc, char* argv[]) {
       for (int index = 0; index < this->max_connection; ++index) {
         this->handlers[index]->startThread();
       }
+      this->dispatcher->startThread();
 
       this->acceptAllConnections();
     }
@@ -90,12 +91,16 @@ int HttpServer::run(int argc, char* argv[]) {
     for (int index = 0; index < this->max_connection; ++index) {
       this->handlers[index]->waitToFinish();
     }
+    // Waits for dispatcher
+    this->dispatcher->waitToFinish();
     // Delete memory reserved for every handler (thread)
     for (int index = 0; index < this->max_connection; ++index) {
       delete this->handlers[index];
     }
     // Delete memory reserved for serverQueue (Queue)
     delete this->serverQueue;
+    // Deletes server dispatcher
+    delete this->dispatcher;
 
     // If applications were started, stops them
     if (stopApps) {

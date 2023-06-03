@@ -22,15 +22,18 @@ class GoldbachWebApp : public HttpApp {
 
  public:
   /// Constructor
-  GoldbachWebApp();
+  GoldbachWebApp(std::string ID);
   /// Destructor
   ~GoldbachWebApp();
+  /// App ID
+
   /// Called by the web server when the web server is started
   void start() override;
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
   /// @return true If this application handled the request, false otherwise
   /// and another chained application should handle it
-  bool handleHttpRequest(HttpRequest& httpRequest,HttpResponse& httpResponse) override;
+  bool handleHttpRequest(HttpRequest& httpRequest,
+    HttpResponse& httpResponse) override;
   /// Called when the web server stops, in order to allow the web application
   /// clean up and finish as well
   void stop() override;

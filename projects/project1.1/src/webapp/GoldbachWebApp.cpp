@@ -15,7 +15,7 @@
 #include "HttpResponse.hpp"
 #include "GoldbachCalculator.hpp"
 
-GoldbachWebApp::GoldbachWebApp() {
+GoldbachWebApp::GoldbachWebApp(std::string ID):HttpApp(ID) {
 }
 
 GoldbachWebApp::~GoldbachWebApp() {
@@ -38,7 +38,6 @@ bool GoldbachWebApp::handleHttpRequest(HttpRequest& httpRequest,
 
   // If the request starts with "goldbach/" is for this web app
   if (httpRequest.getURI().rfind("/goldbach", 0) == 0) {
-    this->ID = 1;
     return true;
     //return this->serveGoldbach(httpRequest, httpResponse);
   }

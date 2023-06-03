@@ -7,29 +7,17 @@
 #define HTTPSCONNECTIONHANDLER_HPP
 
 #include <vector>
-
 #include <Assembler.hpp>
 #include <Socket.hpp>
 #include <HttpRequest.hpp>
 #include <HttpServer.hpp>
 #include <HttpApp.hpp>
-
-/**
- * @struct reqRes_t
- * @brief Struct that stores the requests and responses.
-*/
-typedef struct reqRes {
-  const HttpRequest* httpRequest;
-  const HttpResponse* httpResponse;
-} reqRes_t;
+#include "Reqrest.hpp"
 
 /// Class used to manage the connections of the server
 class HttpConnectionHandler : public Assembler<Socket, reqRes_t> {
   DISABLE_COPY(HttpConnectionHandler);
 
- protected:
-  /// struct for requests and responses.
-  reqRes_t httpData;
  public:
   /// Class constructor, initialize vector of web apps
   HttpConnectionHandler() {}

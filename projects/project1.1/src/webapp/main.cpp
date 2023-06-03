@@ -22,7 +22,7 @@ void signalHandler(int signalNum) {
 /// Start the web server
 int main(int argc, char* argv[]) {
   // Create a factorization web application, and other apps if you want
-  GoldbachWebApp goldbachWebApp;
+  GoldbachWebApp goldbachWebApp("/goldbach");
   // Register the web application(s) with the web server
   HttpServer::getInstance().chainWebApp(&goldbachWebApp);
   // signal to kill or interrupt program

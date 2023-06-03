@@ -10,12 +10,14 @@
 #include <vector>
 
 #include "Dispatcher.hpp"
-
+#include "HttpApp.hpp"
 #include "HttpResponse.hpp"
 #include "HttpRequest.hpp"
 #include "HttpConnectionHandler.hpp"
+#include "Reqrest.hpp"
 
-class HttpDispatcher : public Dispatcher<int, reqRes_t> {
+/// @brief Class that sends request and responses to each application
+class HttpDispatcher : public Dispatcher<std::string, reqRes_t> {
   DISABLE_COPY(HttpDispatcher);
 
  protected:
@@ -23,16 +25,19 @@ class HttpDispatcher : public Dispatcher<int, reqRes_t> {
   std::vector<HttpApp*> applications;
 
  public:
+  /// @brief constructor recieves vector of web applications
   explicit HttpDispatcher(std::vector<HttpApp*> applications) {
     this->applications = applications;
   }
-  ~HttpDispatcher();
+  /// @brief destructor
+  ~HttpDispatcher(){};
+  /// @brief main subrutine that will be done by the threads responsible
+  /// of handling the reqres data type, meaning, client requests
+  /// @return 1 on succesful execution
   int run() override;
-
-  int extractKey(const reqRes_t& data) const override;
-  /// Route, that provide an answer according to the URI value
-  /// For example, home page is handled different than a number
-  int route(reqRes_t& httpData);
+  /// @brief extracts key of each request
+  /// @return key or empty string
+  std::string extractKey(const reqRes_t& data) const override;
   /// Sends a page for a non found resouce in this server. This method is called
   /// if none of the registered web applications handled the request.
   /// If you want to override this method, create a web app, e.g NotFoundWebApp

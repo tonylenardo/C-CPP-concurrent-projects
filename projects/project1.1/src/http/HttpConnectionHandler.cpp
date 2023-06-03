@@ -13,6 +13,7 @@
 
 int HttpConnectionHandler::run() {
   this->consumeForever();
+  this->produce(reqRes());
   return EXIT_SUCCESS;
 }
 
@@ -40,20 +41,21 @@ void HttpConnectionHandler::consume(Socket data) {
 
     // "HTTP/1.1 para navegador, preferiblemente Mozilla"
     // "HTTP/1.0 para las pruebas httperf"
-    /*
+
     if (!handled || httpRequest.getHttpVersion() == "HTTP/1.1") {
       // The socket will not be more used, close the connection
       data.close();
       break;
     }
-    */
   }
 }
 
 bool HttpConnectionHandler::handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse) {
-  this->httpData.httpRequest = &httpRequest;
-  this->httpData.httpResponse = &httpResponse;
+
+  /// struct for requests and responses.
+  reqRes_t httpData(&httpRequest, &httpResponse);
+
   // Print IP and port from client
   const NetworkAddress& address = httpRequest.getNetworkAddress();
   Log::append(Log::INFO, "connection",
@@ -65,7 +67,7 @@ bool HttpConnectionHandler::handleHttpRequest(HttpRequest& httpRequest,
     + ' ' + httpRequest.getURI()
     + ' ' + httpRequest.getHttpVersion());
 
-  this->produce(this->httpData);
+  this->produce(httpData);
   return true;
 }
 

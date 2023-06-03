@@ -6,29 +6,18 @@
 #include "HttpDispatcher.hpp"
 
 int HttpDispatcher::run() {
-    this->consumeForever();
-    return EXIT_SUCCESS;
+  this->consumeForever();
+  // send stop condition
+  return EXIT_SUCCESS;
 }
 
-int HttpDispatcher::extractKey(const reqRes_t& httpData) const {
-  return this->route(httpData);
-}
-
-int HttpDispatcher::route(const reqRes_t& httpData) const {
-  // Traverse the chain of applications
-  for (size_t index = 0; index < this->applications.size(); ++index) {
-    // If this application handles the request
-    HttpApp* app = this->applications[index];
-    
-    bool result = app->handleHttpRequest(httpData.httpRequest
-      , httpData.httpResponse);
-    if (result) {
-      return app->ID;
+std::string HttpDispatcher::extractKey(const reqRes_t& httpData) const {
+  for (size_t i = 0; i < this->applications.size(); i++) {
+    if (httpData.httpRequest->getURI().rfind(this->applications[i]->ID, 0) == true) {
+      return this->applications[i]->ID;
     }
   }
-  // Unrecognized request
-  this->serveNotFound(httpData.httpRequest, httpData.httpResponse);
-  return 0;
+  return "";
 }
 
 bool HttpDispatcher::serveNotFound(HttpRequest& httpRequest
