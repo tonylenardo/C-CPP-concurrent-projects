@@ -20,10 +20,10 @@ int HttpConnectionHandler::run() {
 void HttpConnectionHandler::consume(Socket data) {
   while (true) {
     // Create an object that parses the HTTP request from the socket
-    HttpRequest httpRequest(data);
+    HttpRequest* httpRequest = new HttpRequest(data);
 
     // If the request is not valid or an error happened
-    if (!httpRequest.parse()) {
+    if (!httpRequest->parse()) {
       // Non-valid requests are normal after a previous valid request. Do not
       // close the connection yet, because the valid request may take time to
       // be processed. Just stop waiting for more requests
@@ -32,7 +32,7 @@ void HttpConnectionHandler::consume(Socket data) {
 
     // A complete HTTP client request was received. Create an object for the
     // server responds to that client's request
-    HttpResponse httpResponse(data);
+    HttpResponse* httpResponse = new HttpResponse(data);
 
     // Give subclass a chance to respond the HTTP request
     const bool handled = this->handleHttpRequest(httpRequest, httpResponse);
@@ -42,7 +42,7 @@ void HttpConnectionHandler::consume(Socket data) {
     // "HTTP/1.1 para navegador, preferiblemente Mozilla"
     // "HTTP/1.0 para las pruebas httperf"
 
-    if (!handled || httpRequest.getHttpVersion() == "HTTP/1.1") {
+    if (!handled || httpRequest->getHttpVersion() == "HTTP/1.1") {
       // The socket will not be more used, close the connection
       data.close();
       break;
@@ -50,24 +50,27 @@ void HttpConnectionHandler::consume(Socket data) {
   }
 }
 
-bool HttpConnectionHandler::handleHttpRequest(HttpRequest& httpRequest,
-    HttpResponse& httpResponse) {
+bool HttpConnectionHandler::handleHttpRequest(HttpRequest* httpRequest,
+    HttpResponse* httpResponse) {
 
   /// struct for requests and responses.
-  reqRes_t httpData(&httpRequest, &httpResponse);
+  reqRes_t* httpData = new reqRes_t();
+  httpData->httpRequest = httpRequest;
+  httpData->httpResponse = httpResponse;
+
 
   // Print IP and port from client
-  const NetworkAddress& address = httpRequest.getNetworkAddress();
+  const NetworkAddress& address = httpRequest->getNetworkAddress();
   Log::append(Log::INFO, "connection",
     std::string("connection established with client ") + address.getIP()
     + " port " + std::to_string(address.getPort()));
 
   // Print HTTP request
-  Log::append(Log::INFO, "request", httpRequest.getMethod()
-    + ' ' + httpRequest.getURI()
-    + ' ' + httpRequest.getHttpVersion());
+  Log::append(Log::INFO, "request", httpRequest->getMethod()
+    + ' ' + httpRequest->getURI()
+    + ' ' + httpRequest->getHttpVersion());
 
-  this->produce(httpData);
+  this->produce(*httpData);
   return true;
 }
 

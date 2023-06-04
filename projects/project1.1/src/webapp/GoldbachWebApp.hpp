@@ -12,6 +12,7 @@
 
 #include "HttpApp.hpp"
 #include "HttpDispatcher.hpp"
+#include "GoldbachCalculator.hpp"
 
 /**
 @brief A web application that calculates prime factors
@@ -25,8 +26,6 @@ class GoldbachWebApp : public HttpApp {
   GoldbachWebApp(std::string ID);
   /// Destructor
   ~GoldbachWebApp();
-  /// App ID
-
   /// Called by the web server when the web server is started
   void start() override;
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
@@ -37,6 +36,7 @@ class GoldbachWebApp : public HttpApp {
   /// Called when the web server stops, in order to allow the web application
   /// clean up and finish as well
   void stop() override;
+  std::vector<GoldbachCalculator*> solvers;
 
  protected:
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()

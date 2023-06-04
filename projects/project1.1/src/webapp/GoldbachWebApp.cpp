@@ -22,7 +22,14 @@ GoldbachWebApp::~GoldbachWebApp() {
 }
 
 void GoldbachWebApp::start() {
-  // TODO(you): Start producers, consumers, assemblers...
+  for (size_t i = 0; i < 3; i++) {
+    this->solvers[i] = new GoldbachCalculator();
+  }
+  for (size_t i = 0; i < 3; i++) {
+    this->solvers[i]->startThread();
+  }
+  
+  
 }
 
 void GoldbachWebApp::stop() {

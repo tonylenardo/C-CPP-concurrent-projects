@@ -4,7 +4,7 @@
 #define HTTPSERVER_H
 
 #include <vector>
-
+#include "GoldReqAnalizer.hpp"
 #include "TcpServer.hpp"
 #include "HttpConnectionHandler.hpp"
 #include "HttpDispatcher.hpp"
@@ -86,8 +86,13 @@ class HttpServer : public TcpServer {
   /// these objects will later consume objects sockets from
   /// server's queue and do the job requiered to process them
   std::vector <HttpConnectionHandler*> handlers;
-  
-  /// Object dispatcher declared
+
+  /// Object that will take the request of the dispatcher and 
+  /// will enqueue in the goldbach application 
+  GoldReqAnalizer* goldbachAnalizer;
+
+  /// Object that will dispatch requests and responses to each 
+  /// application analyzer request
   HttpDispatcher* dispatcher;
  public:
   /// Get access to the unique instance of this Singleton class.

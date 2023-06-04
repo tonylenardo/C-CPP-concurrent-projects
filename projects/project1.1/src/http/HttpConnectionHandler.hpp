@@ -12,7 +12,7 @@
 #include <HttpRequest.hpp>
 #include <HttpServer.hpp>
 #include <HttpApp.hpp>
-#include "Reqrest.hpp"
+#include "Structs.hpp"
 
 /// Class used to manage the connections of the server
 class HttpConnectionHandler : public Assembler<Socket, reqRes_t> {
@@ -28,7 +28,6 @@ class HttpConnectionHandler : public Assembler<Socket, reqRes_t> {
   /// of handling the sockets, meaning, client requests
   /// @return 1 on succesful execution
   int run() override;
-
   /// @brief Subrutine called after a request is consumed from the
   /// main server queue it assembles both the httpRequest and httResponse
   /// and then it delegates the job to handle request, in case of an
@@ -42,8 +41,8 @@ class HttpConnectionHandler : public Assembler<Socket, reqRes_t> {
   /// @return true on success and the server will continue handling further
   /// HTTP requests, or false if server should stop accepting requests from
   /// this client (e.g: HTTP/1.0)
-  virtual bool handleHttpRequest(HttpRequest& httpRequest,
-    HttpResponse& httpResponse);
+  virtual bool handleHttpRequest(HttpRequest* httpRequest,
+    HttpResponse* httpResponse);
 };
 
 #endif  // HTTPSCONNECTIONHANDLER_HPP

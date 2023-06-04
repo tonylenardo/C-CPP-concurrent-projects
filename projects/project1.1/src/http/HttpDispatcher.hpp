@@ -14,7 +14,7 @@
 #include "HttpResponse.hpp"
 #include "HttpRequest.hpp"
 #include "HttpConnectionHandler.hpp"
-#include "Reqrest.hpp"
+#include "Structs.hpp"
 
 /// @brief Class that sends request and responses to each application
 class HttpDispatcher : public Dispatcher<std::string, reqRes_t> {
