@@ -46,6 +46,8 @@ typedef struct reqProcessed {
   std::vector<int64_t> results;
   /// Total goldbach sums
   int64_t sums;
+
+ public:
   /// Constructor
   reqProcessed(HttpResponse* response = nullptr, int64_t totalNumbers = 0
     , int64_t pos = 0, int64_t id = 0, int64_t number = 0

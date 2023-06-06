@@ -19,6 +19,11 @@
 /// handle each individual number by a goldbach solver
 class GoldReqAnalizer:public Assembler<reqRes_t, reqProcessed_t> {
  public:
+  /// Counting variable that keeps track of the number of request it has
+  /// received
+  int64_t cont;
+
+ public:
   /// @brief constructor
   GoldReqAnalizer();
   /// @brief destructor
@@ -28,11 +33,10 @@ class GoldReqAnalizer:public Assembler<reqRes_t, reqProcessed_t> {
   /// @return 1 on succesful execution
   int run() override;
   /// @brief Subrutine called after a request is consumed from the
-  /// main server queue it assembles both the httpRequest and httResponse
-  /// and then it delegates the job to handle request, in case of an
-  /// valid request process it until the request
-  /// is closed by protocol HTTP/1.0
-  /// @param data variable of Socket type that is taken from serve's queue
+  /// dispatcher queue it assembles reqRes_t into reqProcessed_t
+  /// and then it delegates the job to goldbach calculator, in case of an
+  /// valid request process
+  /// @param data request to be processed
   void consume(reqRes_t data) override;
   /// Separates the numbers and save them in the vector numbers.
   /// @author Adrián Rivas <adrian.rivas@ucr.ac.cr>
@@ -42,13 +46,10 @@ class GoldReqAnalizer:public Assembler<reqRes_t, reqProcessed_t> {
   void split(std::string str, char del, std::vector<int64_t> &numbers);
   /// Replace %2C (URI comma code) with commas
   void replaceString(std::string& uri);
-  /// Counting variable that keeps track of the number of request it has received
-  int64_t cont;
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
   /// @return true If this application handled the request, false otherwise
   /// Sends the homepage as HTTP response
   void serveHomepage(HttpResponse& httpResponse);
 };
-
 
 #endif  // GOLDREQANALIZER_HPP

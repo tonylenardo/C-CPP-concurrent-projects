@@ -30,12 +30,8 @@ void GoldReqAnalizer::consume(reqRes_t data) {
     this->split(matches[2], del, numbers);
 
     for (int64_t i = 0; i < (int64_t)numbers.size(); i++) {
-      reqProcessed* datos = new reqProcessed(); // TODO(tony) hacer este trabajo en el contructor.
-      datos->pos = i;                           // hacer delete
-      datos->number = numbers[i];
-      datos->response = data.httpResponse;
-      datos->totalNumbers = numbers.size();
-      datos->id = this->cont;
+      reqProcessed* datos = new reqProcessed(data.httpResponse, numbers.size()
+      , i, this->cont, numbers[i]);  // hacer delete
       this->produce(*datos);
     }
   } else {
@@ -67,24 +63,24 @@ void GoldReqAnalizer::replaceString(std::string& uri) {
 
 void GoldReqAnalizer::serveHomepage(HttpResponse& httpResponse) {
 
-    // Set HTTP response metadata (headers)
-    httpResponse.setHeader("Server", "AttoServer v1.1");
-    httpResponse.setHeader("Content-type", "text/html; charset=ascii");
+  // Set HTTP response metadata (headers)
+  httpResponse.setHeader("Server", "AttoServer v1.1");
+  httpResponse.setHeader("Content-type", "text/html; charset=ascii");
 
-    // Build the body of the response
-    std::string title = "Goldbach";
-    httpResponse.body() << "<!DOCTYPE html>\n"
-      << "<html lang=\"en\">\n"
-      << "  <meta charset=\"ascii\"/>\n"
-    << "  <title>" << title << "</title>\n"
-    << "  <style>body {font-family: monospace}</style>\n"
-    << "  <h1>" << title << "</h1>\n"
-    << "  <form method=\"get\" action=\"/goldbach\">\n"
-    << "    <label for=\"numbers\">Numbers</label>\n"
-    << "    <input type=\"text\" name=\"numbers\" required/>\n"
-    << "    <button type=\"submit\">Goldbach sums</button>\n"
-    << "  </form>\n"
-    << "</html>\n";
+  // Build the body of the response
+  std::string title = "Goldbach";
+  httpResponse.body() << "<!DOCTYPE html>\n"
+    << "<html lang=\"en\">\n"
+    << "  <meta charset=\"ascii\"/>\n"
+  << "  <title>" << title << "</title>\n"
+  << "  <style>body {font-family: monospace}</style>\n"
+  << "  <h1>" << title << "</h1>\n"
+  << "  <form method=\"get\" action=\"/goldbach\">\n"
+  << "    <label for=\"numbers\">Numbers</label>\n"
+  << "    <input type=\"text\" name=\"numbers\" required/>\n"
+  << "    <button type=\"submit\">Goldbach sums</button>\n"
+  << "  </form>\n"
+  << "</html>\n";
 
   // Send the response to the client (user agent)
   httpResponse.send();

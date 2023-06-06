@@ -20,9 +20,8 @@ int GoldbachCalculator::run() {
 }
 
 void GoldbachCalculator::consume(reqProcessed_t data) {
-  int64_t input = data.number;
-  calculateSums(input, data.results, data.sums);
-  this->produce(data); // TODO(tony)  Verificar si funciona por ser copia y no puntero.
+  calculateSums(data.number, data.results, data.sums);
+  this->produce(data);
 }
 
 bool GoldbachCalculator::findNumber(std::vector<int64_t> array,
