@@ -45,7 +45,7 @@ int HttpServer::run(int argc, char* argv[]) {
   try {
     if (this->analyzeArguments(argc, argv)) {
       this->serverQueue = new Queue<Socket>();
-      this->dispatcher = new HttpDispatcher(this->applications);
+      this->dispatcher = new HttpDispatcher(this->applications, this->max_connection);
       this->goldbachAnalizer = new GoldReqAnalizer();
       this->dispatcher->createOwnQueue();
       this->goldbachAnalizer->createOwnQueue();

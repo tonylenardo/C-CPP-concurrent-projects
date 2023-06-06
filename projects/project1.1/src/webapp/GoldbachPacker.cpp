@@ -10,8 +10,12 @@ GoldbachPacker::GoldbachPacker() {}
 GoldbachPacker::~GoldbachPacker() {}
 
 int GoldbachPacker::run() {
-  this->consumeForever();
-  // stop condition
+  int counter = 0;
+  while (counter < 3) {
+    this->consumeForever();
+    counter++;
+  }
+  //this->produce(); // mandar condicion de parada 
   return EXIT_SUCCESS;
 }
 

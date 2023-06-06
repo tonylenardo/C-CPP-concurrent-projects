@@ -41,7 +41,7 @@ void HttpConnectionHandler::consume(Socket data) {
 
     // "HTTP/1.1 para navegador, preferiblemente Mozilla"
     // "HTTP/1.0 para las pruebas httperf"
-
+    
     if (!handled || httpRequest->getHttpVersion() == "HTTP/1.1") {
       // The socket will not be more used, close the connection
       data.close();

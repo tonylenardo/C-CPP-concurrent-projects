@@ -6,8 +6,15 @@
 #include "HttpDispatcher.hpp"
 
 int HttpDispatcher::run() {
-  this->consumeForever();
-  // send stop condition
+  int counter = 0;
+  while (counter < this->thread_count) {
+    this->consumeForever();
+    counter++;
+  }
+  
+  for(const auto& pair : this->toQueues) {
+    pair.second->enqueue(this->stopCondition);
+  }
   return EXIT_SUCCESS;
 }
 

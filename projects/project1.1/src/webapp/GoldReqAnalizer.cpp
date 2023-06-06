@@ -11,7 +11,9 @@ GoldReqAnalizer::~GoldReqAnalizer() {}
 
 int GoldReqAnalizer::run() {
   this->consumeForever();
-  // stop condition
+  for(int i = 0; i < 3; i++) {
+    this->produce(reqProcessed());
+  }
   return EXIT_SUCCESS;
 }
 

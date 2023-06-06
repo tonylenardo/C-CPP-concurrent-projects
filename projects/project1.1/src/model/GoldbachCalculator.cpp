@@ -16,6 +16,7 @@ GoldbachCalculator::~GoldbachCalculator() {
 
 int GoldbachCalculator::run() {
   this->consumeForever();
+  this->produce(reqProcessed());
   return EXIT_SUCCESS;
 }
 
