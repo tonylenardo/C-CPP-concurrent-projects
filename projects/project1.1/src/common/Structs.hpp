@@ -24,9 +24,9 @@ typedef struct reqRes {
     httpRequest(request), httpResponse(response){};
     /// @brief operator overload to check stop condition
     inline bool operator==(const reqRes& other) const {
-    return this->httpRequest == other.httpRequest
+      return this->httpRequest == other.httpRequest
       && this->httpResponse == other.httpResponse;
-  }
+    }
 } reqRes_t;
 
 /// @brief struc that stores data of a request that will be processed
@@ -47,8 +47,9 @@ typedef struct reqProcessed {
   /// Total goldbach sums
   int64_t sums;
   /// Constructor
-  reqProcessed(HttpResponse* response = nullptr, int64_t totalNumbers = 0, int64_t pos = 0, 
-    int64_t id = 0, int64_t number = 0, std::vector<int64_t> results = {0}, int64_t sums = 0)
+  reqProcessed(HttpResponse* response = nullptr, int64_t totalNumbers = 0
+    , int64_t pos = 0, int64_t id = 0, int64_t number = 0
+    , std::vector<int64_t> results = {0}, int64_t sums = 0)
     :response(response),
     totalNumbers(totalNumbers),
     pos(pos),

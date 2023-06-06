@@ -41,7 +41,7 @@ class HttpConnectionHandler : public Assembler<Socket, reqRes_t> {
   /// @return true on success and the server will continue handling further
   /// HTTP requests, or false if server should stop accepting requests from
   /// this client (e.g: HTTP/1.0)
-  virtual bool handleHttpRequest(HttpRequest* httpRequest,
+  virtual bool handleHttpRequest(HttpRequest*httpRequest,
     HttpResponse* httpResponse);
 };
 

@@ -22,14 +22,14 @@ GoldbachWebApp::~GoldbachWebApp() {
 }
 
 void GoldbachWebApp::start() {
+  #if 0
   for (size_t i = 0; i < 3; i++) {
     this->solvers[i] = new GoldbachCalculator();
   }
-  for (size_t i = 0; i < 3; i++) {
+  for (size_t i = 0; i < 3; i++) { // TODO(tony) esto se hace en un solo for
     this->solvers[i]->startThread();
   }
-  
-  
+  #endif
 }
 
 void GoldbachWebApp::stop() {
@@ -39,9 +39,10 @@ void GoldbachWebApp::stop() {
 bool GoldbachWebApp::handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse) {
   // If the home page was asked
-  if (httpRequest.getMethod() == "GET" && httpRequest.getURI() == "/") {
-    return this->serveHomepage(httpRequest, httpResponse);
-  }
+  
+  //if (httpRequest.getMethod() == "GET" && httpRequest.getURI() == "/") {
+  //  return this->serveHomepage(httpRequest, httpResponse);
+  //}
 
   // If the request starts with "goldbach/" is for this web app
   if (httpRequest.getURI().rfind("/goldbach", 0) == 0) {
@@ -53,6 +54,7 @@ bool GoldbachWebApp::handleHttpRequest(HttpRequest& httpRequest,
   return false;
 }
 
+#if 1
 bool GoldbachWebApp::serveHomepage(HttpRequest& httpRequest
   , HttpResponse& httpResponse) {
   (void)httpRequest;
@@ -81,6 +83,7 @@ bool GoldbachWebApp::serveHomepage(HttpRequest& httpRequest
   // 3 = homepage
   return 3;
 }
+#endif
 
 bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
   , HttpResponse& httpResponse) {
@@ -97,10 +100,12 @@ bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
   /// Vector of total goldbach sums
   std::vector<int64_t> sums;
 
-  if (this->serveGoldbachGetURI(httpRequest, numbers)) {
+  // TODO(tony) Este trabajo lo hace GoldbachAnalizer
+  //if (this->serveGoldbachGetURI(httpRequest, numbers)) { // TODO(tony)cambiar parametros de funcion.
     GoldbachCalculator calculator;
     // this->results.
-    calculator.calculateSums(numbers, results, sums);
+    //TODO(tony) ya se llama este metodo en goldbachCalculator
+    //calculator.calculateSums(numbers, results, sums);  // TODO(tony)cambiar los vectores por enteros.
 
     std::string title = "Goldbach Sums";
 
@@ -113,15 +118,17 @@ bool GoldbachWebApp::serveGoldbach(HttpRequest& httpRequest
       this->serveGoldbachResponse(httpResponse, numbers, results, sums);
       httpResponse.body() << "  <hr><p><a href=\"/\">Back</a></p>\n"
       << "</html>\n";
-  } else {
+  //} else {
     // Build the body for an invalid request
-    this->printError(httpResponse);
-  }
+  //  this->printError(httpResponse);
+  //}
 
   // Send the response to the client (user agent)
   return httpResponse.send();
 }
 
+#if 0
+// TODO(tony) Este tranajo lo hace GoldbachAnalizer
 bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest
     , std::vector<int64_t> &numbers) {
   std::smatch matches;
@@ -139,6 +146,7 @@ bool GoldbachWebApp::serveGoldbachGetURI(HttpRequest& httpRequest
   }
   return false;
 }
+#endif
 
 void GoldbachWebApp::printError(HttpResponse& httpResponse) {
   std::string title = "Invalid request";
@@ -176,6 +184,7 @@ void GoldbachWebApp::replaceString(std::string& uri) {
   }
 }
 
+// TODO(tony) cambiar  argumentos y for del metodo.
 void GoldbachWebApp::serveGoldbachResponse(HttpResponse& httpResponse
     , std::vector<int64_t> numbers
     , std::vector<int64_t> results
@@ -200,6 +209,7 @@ void GoldbachWebApp::serveGoldbachResponse(HttpResponse& httpResponse
   }
 }
 
+// TODO(tony) cambiar  argumentos y for del metodo.
 void GoldbachWebApp::responseNegativeNumber(HttpResponse& httpResponse
     , size_t index
     , std::vector<int64_t> numbers

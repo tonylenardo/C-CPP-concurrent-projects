@@ -25,23 +25,25 @@ void GoldReqAnalizer::consume(reqRes_t data) {
   this->replaceString(uri);
   std::regex inQuery("^/goldbach(/|\\?numbers=)([-?\\d+,?]*)$");
   std::regex_search(uri, matches, inQuery);
-  assert(matches.length() >= 3);
-  char del = ',';
-  this->split(matches[2], del, numbers);
+  if (matches.length() >= 3) {
+    char del = ',';
+    this->split(matches[2], del, numbers);
 
-  for (int64_t i = 0; i < (int64_t)numbers.size(); i++) {
-    reqProcessed* datos = new reqProcessed();
-    datos->pos = i;
-    datos->number = numbers[i];
-    datos->response = data.httpResponse;
-    datos->totalNumbers = numbers.size();
-    datos->id = this->cont;
-    this->produce(datos);
+    for (int64_t i = 0; i < (int64_t)numbers.size(); i++) {
+      reqProcessed* datos = new reqProcessed(); // TODO(tony) hacer este trabajo en el contructor.
+      datos->pos = i;                           // hacer delete
+      datos->number = numbers[i];
+      datos->response = data.httpResponse;
+      datos->totalNumbers = numbers.size();
+      datos->id = this->cont;
+      this->produce(*datos);
+    }
+  } else {
+    serveHomepage(*data.httpResponse);
   }
 }
 
-void GoldReqAnalizer::split(std::string str, char del
-    , std::vector<int64_t> &numbers) {
+void GoldReqAnalizer::split(std::string str, char del, std::vector<int64_t> &numbers) {
   std::string number;
   for (size_t number_char = 0; number_char < str.size(); ++number_char) {
     // if not found the delimitator, next number is concatenated to number.
@@ -61,4 +63,29 @@ void GoldReqAnalizer::replaceString(std::string& uri) {
       uri.replace(i, 3, ",");
     }
   }
+}
+
+void GoldReqAnalizer::serveHomepage(HttpResponse& httpResponse) {
+
+    // Set HTTP response metadata (headers)
+    httpResponse.setHeader("Server", "AttoServer v1.1");
+    httpResponse.setHeader("Content-type", "text/html; charset=ascii");
+
+    // Build the body of the response
+    std::string title = "Goldbach";
+    httpResponse.body() << "<!DOCTYPE html>\n"
+      << "<html lang=\"en\">\n"
+      << "  <meta charset=\"ascii\"/>\n"
+    << "  <title>" << title << "</title>\n"
+    << "  <style>body {font-family: monospace}</style>\n"
+    << "  <h1>" << title << "</h1>\n"
+    << "  <form method=\"get\" action=\"/goldbach\">\n"
+    << "    <label for=\"numbers\">Numbers</label>\n"
+    << "    <input type=\"text\" name=\"numbers\" required/>\n"
+    << "    <button type=\"submit\">Goldbach sums</button>\n"
+    << "  </form>\n"
+    << "</html>\n";
+
+  // Send the response to the client (user agent)
+  httpResponse.send();
 }

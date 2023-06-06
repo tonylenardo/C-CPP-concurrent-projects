@@ -18,7 +18,7 @@ int HttpConnectionHandler::run() {
 }
 
 void HttpConnectionHandler::consume(Socket data) {
-  while (true) {
+ // while (true) {
     // Create an object that parses the HTTP request from the socket
     HttpRequest* httpRequest = new HttpRequest(data);
 
@@ -27,7 +27,7 @@ void HttpConnectionHandler::consume(Socket data) {
       // Non-valid requests are normal after a previous valid request. Do not
       // close the connection yet, because the valid request may take time to
       // be processed. Just stop waiting for more requests
-      break;
+     // break;
     }
 
     // A complete HTTP client request was received. Create an object for the
@@ -45,18 +45,18 @@ void HttpConnectionHandler::consume(Socket data) {
     if (!handled || httpRequest->getHttpVersion() == "HTTP/1.1") {
       // The socket will not be more used, close the connection
       data.close();
-      break;
+     // break;
     }
-  }
+ // }
 }
 
 bool HttpConnectionHandler::handleHttpRequest(HttpRequest* httpRequest,
     HttpResponse* httpResponse) {
 
   /// struct for requests and responses.
-  reqRes_t* httpData = new reqRes_t();
-  httpData->httpRequest = httpRequest;
-  httpData->httpResponse = httpResponse;
+  reqRes_t httpData;
+  httpData.httpRequest = httpRequest;
+  httpData.httpResponse = httpResponse;
 
 
   // Print IP and port from client
@@ -70,7 +70,7 @@ bool HttpConnectionHandler::handleHttpRequest(HttpRequest* httpRequest,
     + ' ' + httpRequest->getURI()
     + ' ' + httpRequest->getHttpVersion());
 
-  this->produce(*httpData);
+  this->produce(httpData);
   return true;
 }
 

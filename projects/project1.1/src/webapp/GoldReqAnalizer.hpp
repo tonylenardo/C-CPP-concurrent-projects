@@ -44,6 +44,10 @@ class GoldReqAnalizer:public Assembler<reqRes_t, reqProcessed_t> {
   void replaceString(std::string& uri);
   /// Counting variable that keeps track of the number of request it has received
   int64_t cont;
+  /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
+  /// @return true If this application handled the request, false otherwise
+  /// Sends the homepage as HTTP response
+  void serveHomepage(HttpResponse& httpResponse);
 };
 
 
