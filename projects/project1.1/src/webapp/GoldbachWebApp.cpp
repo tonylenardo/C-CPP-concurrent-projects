@@ -11,6 +11,7 @@
 #include <string>
 
 #include "GoldbachWebApp.hpp"
+#include "GoldReqAnalizer.hpp"
 #include "HttpRequest.hpp"
 #include "HttpResponse.hpp"
 #include "GoldbachCalculator.hpp"
@@ -22,36 +23,44 @@ GoldbachWebApp::~GoldbachWebApp() {
 }
 
 void GoldbachWebApp::start() {
-  #if 0
-  for (size_t i = 0; i < 3; i++) {
-    this->solvers[i] = new GoldbachCalculator();
+  try {
+    this->appQueue = new Queue<reqProcessed_t>();
+    this->goldbachAnalizer = new GoldReqAnalizer();
+    this->goldbachAnalizer->setConsumingQueue(this->getQueue());
+    this->goldbachAnalizer->setProducingQueue(this->appQueue);
+    this->calculators.resize(this->calculator_count);
+    for (int64_t i = 0; i < this->calculator_count; i++) {
+      this->calculators[i] = new GoldbachCalculator();
+      this->calculators[i]->setConsumingQueue(this->goldbachAnalizer->getProducingQueue()); 
+    }
+
+    this->goldbachAnalizer->startThread();
+    for (int64_t i = 0; i < this->calculator_count; i++) {
+      this->calculators[i]->startThread();
+    }
+  } catch (const std::runtime_error& error) {
+    std::cerr << "error: " << error.what() << std::endl;
+    stop();
   }
-  for (size_t i = 0; i < 3; i++) { // TODO(tony) esto se hace en un solo for
-    this->solvers[i]->startThread();
-  }
-  #endif
 }
 
 void GoldbachWebApp::stop() {
-  // TODO(you): Stop producers, consumers, assemblers...
+  this->goldbachAnalizer->waitToFinish();
+  for (int index = 0; index < this->calculator_count; ++index) {
+    this->calculators[index]->waitToFinish();
+  }
+  delete this->appQueue;
+  delete this->goldbachAnalizer;
+  for (int index = 0; index < this->calculator_count; ++index) {
+    delete this->calculators[index];
+  }
 }
 
 bool GoldbachWebApp::handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse) {
-  // If the home page was asked
-  
-  //if (httpRequest.getMethod() == "GET" && httpRequest.getURI() == "/") {
-  //  return this->serveHomepage(httpRequest, httpResponse);
-  //}
-
-  // If the request starts with "goldbach/" is for this web app
-  if (httpRequest.getURI().rfind("/goldbach", 0) == 0) {
-    return true;
-    //return this->serveGoldbach(httpRequest, httpResponse);
-  }
-
-  // Unrecognized request
-  return false;
+  (void) httpRequest;
+  (void) httpResponse;
+  return true;
 }
 
 #if 1

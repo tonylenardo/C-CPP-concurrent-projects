@@ -87,9 +87,6 @@ class HttpServer : public TcpServer {
   /// server's queue and do the job requiered to process them
   std::vector <HttpConnectionHandler*> handlers;
 
-  /// Object that will take the request of the dispatcher and 
-  /// will enqueue in the goldbach application 
-  GoldReqAnalizer* goldbachAnalizer;
 
   /// Object that will dispatch requests and responses to each 
   /// application analyzer request

@@ -46,9 +46,7 @@ int HttpServer::run(int argc, char* argv[]) {
     if (this->analyzeArguments(argc, argv)) {
       this->serverQueue = new Queue<Socket>();
       this->dispatcher = new HttpDispatcher(this->applications, this->max_connection);
-      this->goldbachAnalizer = new GoldReqAnalizer();
       this->dispatcher->createOwnQueue();
-      this->goldbachAnalizer->createOwnQueue();
       /// Resizes the array to the number of max connections
       this->handlers.resize(this->max_connection);
       for (int index = 0; index < this->max_connection; ++index) {
@@ -63,8 +61,11 @@ int HttpServer::run(int argc, char* argv[]) {
       this->startApps();
       stopApps = true;
 
-      this->dispatcher->registerRedirect("/goldbach",
-        this->goldbachAnalizer->getConsumingQueue());
+      // Matches dispatcher with each application given it's ID
+      for (size_t i = 0; i < this->applications.size(); i++) {
+        this->dispatcher->registerRedirect(this->applications[i]->ID,
+        this->applications[i]->getQueue());
+      }
 
       // Start waiting for connections
       this->listenForConnections(this->port);
@@ -82,7 +83,6 @@ int HttpServer::run(int argc, char* argv[]) {
         this->handlers[index]->startThread();
       }
       this->dispatcher->startThread();
-      this->goldbachAnalizer->startThread();
       this->acceptAllConnections();
     }
   } catch (const std::runtime_error& error) {
@@ -97,8 +97,6 @@ int HttpServer::run(int argc, char* argv[]) {
     }
     // Waits for dispatcher
     this->dispatcher->waitToFinish();
-    // Waits for goldbach request analyzer
-    this->goldbachAnalizer->waitToFinish();
     // Delete memory reserved for every handler (thread)
     for (int index = 0; index < this->max_connection; ++index) {
       delete this->handlers[index];
@@ -107,8 +105,6 @@ int HttpServer::run(int argc, char* argv[]) {
     delete this->serverQueue;
     // Deletes server dispatcher
     delete this->dispatcher;
-    // Deletes goldbach analyzer
-    delete this->goldbachAnalizer;
 
     // If applications were started, stops them
     if (stopApps) {

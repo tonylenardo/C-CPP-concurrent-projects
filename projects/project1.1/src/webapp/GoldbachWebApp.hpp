@@ -7,6 +7,7 @@
 #define FACTWEBAPP_HPP
 
 #include <inttypes.h>
+#include <thread>
 #include <string>
 #include <vector>
 
@@ -28,15 +29,18 @@ class GoldbachWebApp : public HttpApp {
   ~GoldbachWebApp();
   /// Called by the web server when the web server is started
   void start() override;
-  /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
-  /// @return true If this application handled the request, false otherwise
-  /// and another chained application should handle it
-  bool handleHttpRequest(HttpRequest& httpRequest,
-    HttpResponse& httpResponse) override;
   /// Called when the web server stops, in order to allow the web application
   /// clean up and finish as well
   void stop() override;
-  std::vector<GoldbachCalculator*> solvers;
+  /// Thread team of goldbach calculators
+  int64_t calculator_count = std::thread::hardware_concurrency();
+  std::vector<GoldbachCalculator*> calculators;
+  /// Object that will take the request of the dispatcher and 
+  /// will enqueue in the goldbach application 
+  GoldReqAnalizer* goldbachAnalizer;
+  
+  Queue<reqProcessed_t>* appQueue;
+
 
  protected:
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
@@ -47,7 +51,9 @@ class GoldbachWebApp : public HttpApp {
   /// @return true if the factorization was handled, false if it must be
   /// handled by another application
   bool serveGoldbach(HttpRequest& httpRequest, HttpResponse& httpResponse);
-
+  /// handle request does nothing, it's declared because is a pure virtual method
+  bool handleHttpRequest(HttpRequest& httpRequest,
+    HttpResponse& httpResponse) override;
  private:
   /// Stores current vector position
   /// Handle a HTTP request that starts with "/fact"

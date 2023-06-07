@@ -39,6 +39,8 @@ class HttpApp {
   /// Called when the web server stops, in order to allow the web application
   /// clean up and finish as well
   virtual void stop();
+  /// Get app's queue
+  Queue<reqRes_t>* getQueue();
 };
 
 #endif  // HTTPAPP_H
