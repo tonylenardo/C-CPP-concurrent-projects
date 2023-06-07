@@ -5,6 +5,8 @@
 
 #include <string>
 #include "common.hpp"
+#include <Queue.hpp>
+#include <Structs.hpp>
 
 class HttpRequest;
 class HttpResponse;
@@ -17,7 +19,9 @@ class HttpApp {
   /// Web application objects are usually complex. This base class does not
   /// require child classes to allow copying
   DISABLE_COPY(HttpApp);
-
+ private:
+  /// @brief Queue that connects server and webApp.
+  Queue<reqRes_t>* queue;
  public:
   /// ID of apps
   std::string ID;

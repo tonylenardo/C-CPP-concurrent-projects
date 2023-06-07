@@ -45,6 +45,13 @@ class HttpDispatcher : public Dispatcher<std::string, reqRes_t> {
   /// If you want to override this method, create a web app, e.g NotFoundWebApp
   /// that reacts to all URIs, and chain it as the last web app
   bool serveNotFound(HttpRequest& httpRequest, HttpResponse& httpResponse);
+  /// @brief Subrutine called after a request is consumed from the
+  /// main server queue it assembles both the httpRequest and httResponse
+  /// and then it delegates the job to handle request, in case of an
+  /// valid request process it until the request
+  /// is closed by protocol HTTP/1.0
+  /// @param data variable of Socket type that is taken from serve's queue
+  void consume(reqRes_t data) override;
 };
 
 #endif  // HTTPDISPATCHER_HPP

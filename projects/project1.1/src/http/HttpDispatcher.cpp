@@ -27,6 +27,23 @@ std::string HttpDispatcher::extractKey(const reqRes_t& httpData) const {
   return "";
 }
 
+void HttpDispatcher::consume(reqRes_t data)  {
+  const std::string& key = this->extractKey(data);
+  if (key.compare("") != 0) {
+    const auto& itr = this->toQueues.find(key);
+    if ( itr == this->toQueues.end() ) {
+      throw std::runtime_error("dispatcher: queue's key not found");
+    }
+    itr->second->enqueue(data);
+  } else {
+    delete data.httpRequest;
+    delete data.httpResponse;
+    
+  }
+
+}
+
+// TODO(profe)No es trabajo del dispatcher.
 bool HttpDispatcher::serveNotFound(HttpRequest& httpRequest
   , HttpResponse& httpResponse) {
   (void)httpRequest;

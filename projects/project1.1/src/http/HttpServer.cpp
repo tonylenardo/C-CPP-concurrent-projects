@@ -56,15 +56,15 @@ int HttpServer::run(int argc, char* argv[]) {
         this->handlers[index]->setConsumingQueue(this->serverQueue);
         this->handlers[index]->setProducingQueue(this->dispatcher->getConsumingQueue());
       }
-      this->dispatcher->registerRedirect("/goldbach",
-        this->goldbachAnalizer->getConsumingQueue());
-
       // Start the log service
       Log::getInstance().start();
 
       // Start all web applications
       this->startApps();
       stopApps = true;
+
+      this->dispatcher->registerRedirect("/goldbach",
+        this->goldbachAnalizer->getConsumingQueue());
 
       // Start waiting for connections
       this->listenForConnections(this->port);

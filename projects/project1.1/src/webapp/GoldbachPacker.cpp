@@ -19,14 +19,25 @@ int GoldbachPacker::run() {
   return EXIT_SUCCESS;
 }
 
+
 void GoldbachPacker::consume(reqProcessed_t data) {
   int64_t cont = 0; // class member?
-  package.resize(data.totalNumbers);
-  std::vector<reqProcessed_t> package; package.insert(data, data.pos);
-
-  this->packages.pushback(package);
-
-  while (this->cont[data.id] < data.totalNumbers) {
-    // wait to complete package
+  
+  std::map<int64_t, std::vector<reqProcessed_t>>::iterator it =
+    this->packages.find(data.id);
+  if (it != this->packages.end()) {
+    this->packages[data.id][data.pos] = data;
+    ++this->counters[data.id];
+    if (this->counters[data.id] == data.totalNumbers) {
+      resPackage_t resData(data.response, this->packages[data.id]);
+      produce(resData);
+    }
+  } else {
+    // Vector that packs data received.
+    std::vector<reqProcessed_t>* package;
+    package->resize(data.totalNumbers);
+    package->insert(data, data.pos);
+    this->packages.emplace(data.id, package);
+    this->counters.emplace(data.id, 1);
   }
 }

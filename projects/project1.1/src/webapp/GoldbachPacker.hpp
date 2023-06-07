@@ -7,6 +7,7 @@
 #define GOLDBACHPACKER_HPP
 
 #include <vector>
+#include <map>
 
 #include "Assembler.hpp"
 #include "Structs.hpp"
@@ -15,16 +16,19 @@
 * @brief Class that will receive all numbers and check if package is ready
 * to send it to client.
 */
-class GoldbachPacker : public Assembler<reqProcessed_t
-		, std::vector<reqProcessed_t>> {
+class GoldbachPacker : public Assembler<reqProcessed_t, resPackage_t> {
   /// Objects of this class cannot be copied
   DISABLE_COPY(GoldbachPacker);
 
  protected:
-	/// vector that stores packages that arent complete
-	std::vector<std::vector<reqProcessed_t>> packages;
-	std::vector<int64_t> cont = 0;
+	/// map that stores packages that arent complete.
+  std::map<int64_t, std::vector<reqProcessed_t>> packages;
+  std::map<int64_t, int64_t> counters;
  public:
+  /// Constructor
+  GoldbachPacker();
+  /// Destructor
+  ~GoldbachPacker();
 	/// @brief main subrutine that will be done by the threads responsible
   /// of handling the sockets, meaning, client requests
   /// @return 1 on succesful execution
@@ -35,6 +39,6 @@ class GoldbachPacker : public Assembler<reqProcessed_t
   /// valid request process.
   /// @param data number already processed and its sums
   void consume(reqProcessed_t data) override;
-}
+};
 
 #endif // GOLDBACHPACKER_HPP

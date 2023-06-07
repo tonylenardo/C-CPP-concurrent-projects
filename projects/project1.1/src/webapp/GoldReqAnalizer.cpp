@@ -11,9 +11,11 @@ GoldReqAnalizer::~GoldReqAnalizer() {}
 
 int GoldReqAnalizer::run() {
   this->consumeForever();
+  #if 0
   for(int i = 0; i < 3; i++) {
     this->produce(reqProcessed());
   }
+  #endif
   return EXIT_SUCCESS;
 }
 
@@ -41,7 +43,8 @@ void GoldReqAnalizer::consume(reqRes_t data) {
   }
 }
 
-void GoldReqAnalizer::split(std::string str, char del, std::vector<int64_t> &numbers) {
+void GoldReqAnalizer::split(std::string str, char del
+  , std::vector<int64_t> &numbers) {
   std::string number;
   for (size_t number_char = 0; number_char < str.size(); ++number_char) {
     // if not found the delimitator, next number is concatenated to number.
