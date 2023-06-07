@@ -36,17 +36,11 @@ void HttpDispatcher::consume(reqRes_t data)  {
     }
     itr->second->enqueue(data);
   } else {
-    delete data.httpRequest;
-    delete data.httpResponse;
-    
+    this->serveNotFound(*data.httpResponse);
   }
-
 }
 
-// TODO(profe)No es trabajo del dispatcher.
-bool HttpDispatcher::serveNotFound(HttpRequest& httpRequest
-  , HttpResponse& httpResponse) {
-  (void)httpRequest;
+bool HttpDispatcher::serveNotFound(HttpResponse& httpResponse) {
 
   // Set HTTP response metadata (headers)
   httpResponse.setStatusCode(404);
@@ -68,3 +62,4 @@ bool HttpDispatcher::serveNotFound(HttpRequest& httpRequest
   // Send the response to the client (user agent)
   return httpResponse.send();
 }
+

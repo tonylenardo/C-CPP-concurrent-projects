@@ -36,7 +36,8 @@ void GoldbachPacker::consume(reqProcessed_t data) {
     // Vector that packs data received.
     std::vector<reqProcessed_t>* package;
     package->resize(data.totalNumbers);
-    package->insert(data, data.pos);
+    std::vector<reqProcessed_t>::iterator it = &package.begin();
+    package->insert(it + data.pos, data);
     this->packages.emplace(data.id, package);
     this->counters.emplace(data.id, 1);
   }

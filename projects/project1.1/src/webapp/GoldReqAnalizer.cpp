@@ -24,7 +24,6 @@ void GoldReqAnalizer::consume(reqRes_t data) {
   std::smatch matches;
   // cambiar las %C2 por , en el URI
   std::string uri;
-
   uri = data.httpRequest->getURI();
   this->replaceString(uri);
   std::regex inQuery("^/goldbach(/|\\?numbers=)([-?\\d+,?]*)$");

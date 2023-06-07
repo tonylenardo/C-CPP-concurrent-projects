@@ -44,7 +44,7 @@ class HttpDispatcher : public Dispatcher<std::string, reqRes_t> {
   /// if none of the registered web applications handled the request.
   /// If you want to override this method, create a web app, e.g NotFoundWebApp
   /// that reacts to all URIs, and chain it as the last web app
-  bool serveNotFound(HttpRequest& httpRequest, HttpResponse& httpResponse);
+  bool serveNotFound(HttpResponse& httpResponse);
   /// @brief Subrutine called after a request is consumed from the
   /// main server queue it assembles both the httpRequest and httResponse
   /// and then it delegates the job to handle request, in case of an
