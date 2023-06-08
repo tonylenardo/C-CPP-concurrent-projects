@@ -13,9 +13,12 @@
 
 #include "HttpApp.hpp"
 #include "HttpDispatcher.hpp"
+#include "HttpRequest.hpp"
+#include "HttpResponse.hpp"
+
 #include "GoldbachCalculator.hpp"
 #include "GoldbachPacker.hpp"
-#include "GoldbachWebApp.hpp"
+#include "GoldbachShowMsg.hpp"
 #include "GoldReqAnalizer.hpp"
 #include "Queue.hpp"
 
@@ -44,7 +47,10 @@ class GoldbachWebApp : public HttpApp {
   GoldReqAnalizer* goldbachAnalizer;
   /// Queue of consume of the Goldbach Analizer.
   Queue<reqProcessed_t>* appQueue;
+  /// Objects that packs all of results from numbers in request
   GoldbachPacker* goldbachPacker;
+  /// Objects that shows all of results from numbers in request
+  GoldbachShowMsg* goldbachMsg;
 
  protected:
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
@@ -54,39 +60,10 @@ class GoldbachWebApp : public HttpApp {
   /// Handle a HTTP request that starts with "/fact"
   /// @return true if the factorization was handled, false if it must be
   /// handled by another application
-  bool serveGoldbach(HttpRequest& httpRequest, HttpResponse& httpResponse);
+  // bool serveGoldbach(HttpRequest& httpRequest, HttpResponse& httpResponse);
   /// handle request does nothing, it's declared because is a pure virtual method
   bool handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse) override;
- private:
-  /// Stores current vector position
-  /// Handle a HTTP request that starts with "/fact"
-  /// @return true if the factorization was handled, false if it must be
-  /// handled by another application
-  bool serveGoldbachGetURI(HttpRequest& httpRequest
-    , std::vector<int64_t> &numbers);
-  /// Prints error message in HTML if number was invalid
-  void printError(HttpResponse& httpResponse);
-  /// Separates the numbers and save them in the vector numbers.
-  /// @author Adrián Rivas <adrian.rivas@ucr.ac.cr>
-  /// @author Dario Murillo <dario.murrillo@ucr.ac.cr>
-  /// @author Antony Picado <antony.picado@ucr.ac.cr>
-  /// @author Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
-  void split(std::string str, char del, std::vector<int64_t> &numbers);
-  /// Replace %2C (URI comma code) with commas
-  void replaceString(std::string& uri);
-  /// Give response
-  void serveGoldbachResponse(HttpResponse& httpResponse
-    , std::vector<int64_t> numbers
-    , std::vector<int64_t> results
-    , std::vector<int64_t> sums);
-  /// Give response, special case
-  void responseNegativeNumber(HttpResponse& httpResponse
-    , size_t i
-    , std::vector<int64_t> numbers
-    , std::vector<int64_t> results
-    , std::vector<int64_t> sums
-    , int &position);
 };
 
 #endif  // FACTWEBAPP_HPP
