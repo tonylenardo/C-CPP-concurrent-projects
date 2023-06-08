@@ -26,9 +26,13 @@ class HttpApp {
   /// ID of apps
   std::string ID;
   /// Constructor
-  HttpApp(std::string ident):ID(ident){};
+  HttpApp(std::string ident):ID(ident){
+    queue = new Queue<reqRes_t>();
+  };
   /// Destructor
-  ~HttpApp() = default;
+  ~HttpApp() {
+    delete queue;
+  };
   /// Called by the web server when the web server is started
   virtual void start();
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()

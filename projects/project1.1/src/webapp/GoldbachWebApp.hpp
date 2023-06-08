@@ -14,9 +14,13 @@
 #include "HttpApp.hpp"
 #include "HttpDispatcher.hpp"
 #include "GoldbachCalculator.hpp"
+#include "GoldbachPacker.hpp"
+#include "GoldbachWebApp.hpp"
+#include "GoldReqAnalizer.hpp"
+#include "Queue.hpp"
 
 /**
-@brief A web application that calculates prime factors
+* @brief A web application that calculates prime factors
 */
 class GoldbachWebApp : public HttpApp {
   /// Objects of this class cannot be copied
@@ -38,9 +42,9 @@ class GoldbachWebApp : public HttpApp {
   /// Object that will take the request of the dispatcher and 
   /// will enqueue in the goldbach application 
   GoldReqAnalizer* goldbachAnalizer;
-  
+  /// Queue of consume of the Goldbach Analizer.
   Queue<reqProcessed_t>* appQueue;
-
+  GoldbachPacker* goldbachPacker;
 
  protected:
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()

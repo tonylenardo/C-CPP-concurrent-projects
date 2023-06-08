@@ -29,15 +29,17 @@ void GoldbachWebApp::start() {
     this->goldbachAnalizer->setConsumingQueue(this->getQueue());
     this->goldbachAnalizer->setProducingQueue(this->appQueue);
     this->calculators.resize(this->calculator_count);
-    for (int64_t i = 0; i < this->calculator_count; i++) {
-      this->calculators[i] = new GoldbachCalculator();
-      this->calculators[i]->setConsumingQueue(this->goldbachAnalizer->getProducingQueue()); 
+    for (int64_t index = 0; index < this->calculator_count; ++index) {
+      this->calculators[index] = new GoldbachCalculator();
+      this->calculators[index]->setConsumingQueue(this->goldbachAnalizer->getProducingQueue()); 
     }
-
+    //this->goldbachAnalizer->setProducingQueue
     this->goldbachAnalizer->startThread();
-    for (int64_t i = 0; i < this->calculator_count; i++) {
-      this->calculators[i]->startThread();
+    for (int64_t index = 0; index < this->calculator_count; ++index) {
+      this->calculators[index]->startThread();
     }
+    
+    //packing?
   } catch (const std::runtime_error& error) {
     std::cerr << "error: " << error.what() << std::endl;
     stop();
@@ -46,12 +48,12 @@ void GoldbachWebApp::start() {
 
 void GoldbachWebApp::stop() {
   this->goldbachAnalizer->waitToFinish();
-  for (int index = 0; index < this->calculator_count; ++index) {
+  for (int64_t index = 0; index < this->calculator_count; ++index) {
     this->calculators[index]->waitToFinish();
   }
   delete this->appQueue;
   delete this->goldbachAnalizer;
-  for (int index = 0; index < this->calculator_count; ++index) {
+  for (int64_t index = 0; index < this->calculator_count; ++index) {
     delete this->calculators[index];
   }
 }

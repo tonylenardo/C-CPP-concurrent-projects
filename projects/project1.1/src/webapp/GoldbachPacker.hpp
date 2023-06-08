@@ -11,7 +11,6 @@
 
 #include "Assembler.hpp"
 #include "Structs.hpp"
-
 /**
 * @brief Class that will receive all numbers and check if package is ready
 * to send it to client.

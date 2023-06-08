@@ -16,12 +16,14 @@ GoldbachCalculator::~GoldbachCalculator() {
 
 int GoldbachCalculator::run() {
   this->consumeForever();
-  // this->produce(reqProcessed());
+  std::cout << "llege a run" << std::endl;
+  this->produce(reqProcessed());
   return EXIT_SUCCESS;
 }
 
 void GoldbachCalculator::consume(reqProcessed_t data) {
   calculateSums(data.number, data.results, data.sums);
+  std::cout << "llege a consume" << std::endl;
   this->produce(data);
 }
 

@@ -4,6 +4,7 @@
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
 #include "GoldReqAnalizer.hpp"
+#include <iostream>
 
 GoldReqAnalizer::GoldReqAnalizer() {}
 
@@ -11,11 +12,10 @@ GoldReqAnalizer::~GoldReqAnalizer() {}
 
 int GoldReqAnalizer::run() {
   this->consumeForever();
-  #if 0
-  for(int i = 0; i < 3; i++) {
+  int64_t calculator_count = std::thread::hardware_concurrency();
+  for(int index = 0; index < calculator_count ; ++index) {
     this->produce(reqProcessed());
   }
-  #endif
   return EXIT_SUCCESS;
 }
 

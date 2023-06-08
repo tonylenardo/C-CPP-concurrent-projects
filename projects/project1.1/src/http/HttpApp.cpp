@@ -4,12 +4,10 @@
 #include "HttpApp.hpp"
 
 void HttpApp::start() {
-  this->queue = new Queue<reqRes_t>();
   // Default base class implementation does nothing
 }
 
 void HttpApp::stop() {
-  delete(this->queue);
   // Default base class implementation does nothing
 }
 

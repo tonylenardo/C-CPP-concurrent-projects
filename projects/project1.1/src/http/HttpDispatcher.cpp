@@ -20,7 +20,8 @@ int HttpDispatcher::run() {
 
 std::string HttpDispatcher::extractKey(const reqRes_t& httpData) const {
   for (size_t i = 0; i < this->applications.size(); i++) {
-    if (httpData.httpRequest->getURI().rfind(this->applications[i]->ID, 0) == 0) {
+    if (httpData.httpRequest->getURI().rfind(this->applications[i]->ID
+      , 0) == 0) {
       return this->applications[i]->ID;
     }
   }

@@ -2,7 +2,6 @@
 // Copyright 2023 Dario Murillo <dario.murillo@ucr.ac.cr>
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
-
 #include "GoldbachPacker.hpp"
 
 GoldbachPacker::GoldbachPacker() {}
@@ -21,8 +20,6 @@ int GoldbachPacker::run() {
 
 
 void GoldbachPacker::consume(reqProcessed_t data) {
-  int64_t cont = 0; // class member?
-  
   std::map<int64_t, std::vector<reqProcessed_t>>::iterator it =
     this->packages.find(data.id);
   if (it != this->packages.end()) {
@@ -34,11 +31,10 @@ void GoldbachPacker::consume(reqProcessed_t data) {
     }
   } else {
     // Vector that packs data received.
-    std::vector<reqProcessed_t>* package;
+    std::vector<reqProcessed_t>* package = new std::vector<reqProcessed_t>();
     package->resize(data.totalNumbers);
-    std::vector<reqProcessed_t>::iterator it = &package.begin();
-    package->insert(it + data.pos, data);
-    this->packages.emplace(data.id, package);
+    package->insert(package->begin() + data.pos, data);
+    this->packages.emplace(data.id, *package);
     this->counters.emplace(data.id, 1);
   }
 }
