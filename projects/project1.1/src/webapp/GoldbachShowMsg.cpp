@@ -3,6 +3,8 @@
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
+#include <iostream>
+
 #include "GoldbachShowMsg.hpp"
 
 GoldbachShowMsg::GoldbachShowMsg() {}
@@ -15,12 +17,12 @@ int GoldbachShowMsg::run() {
 }
 
 void GoldbachShowMsg::consume(resPackage_t data) {
-  // desmenusar struct
+  this->serveGoldbachResponse(data);
 }
 
-void GoldbachShowMsg::printError(HttpResponse& httpResponse) {
+void GoldbachShowMsg::printError(resPackage_t& data) {
   std::string title = "Invalid request";
-    httpResponse.body() << "<!DOCTYPE html>\n"
+    data.response->body() << "<!DOCTYPE html>\n"
       << "<html lang=\"en\">\n"
       << "  <meta charset=\"ascii\"/>\n"
       << "  <title>" << title << "</title>\n"
@@ -31,52 +33,38 @@ void GoldbachShowMsg::printError(HttpResponse& httpResponse) {
       << "</html>\n";
 }
 
-// TODO(tony) cambiar  argumentos y for del metodo.
-void GoldbachShowMsg::serveGoldbachResponse(HttpResponse& httpResponse
-    , std::vector<int64_t> numbers
-    , std::vector<int64_t> results
-    , std::vector<int64_t> sums) {
-  int position = 0;
-  for (size_t i = 0; i < numbers.size(); i++) {
-    httpResponse.body() << "  <h2>" << numbers[i] << "</h2>\n";
-    if (numbers[i] >= -5 && numbers[i] <= 5) {
-      httpResponse.body()<< "  <p>" << "NA\n";
+void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
+
+  for (size_t data_number = 0; data_number < data.processed_number.size()
+    ; ++data_number) {
+    data.response->body() << "  <h2>" 
+      << data.processed_number[data_number].number << "</h2>\n";
+    if (data.processed_number[data_number].number >= -5 
+      && data.processed_number[data_number].number <= 5) {
+      data.response->body() << "  <p>" << "NA\n";
     }
-    if (numbers[i] > 5) {
-      httpResponse.body()<< "  <p>" << "Total Sums: " << sums[i] << "\n";
-      if (numbers[i] %  2 == 0) {
-        position += 2 * sums[i];
-      } else {
-        position += 3 * sums[i];
+    if (data.processed_number[data_number].number > 5) {
+      data.processed_number[data_number].response->body() 
+        << "  <p>" << "Total Sums: " 
+          << data.processed_number[data_number].sums << "\n";
+    }
+    if (data.processed_number[data_number].number < -5) {
+
+      data.response->body() << "  <p>" << "Total Sums: " 
+        << data.processed_number[data_number].sums << "\n";
+
+      for (size_t index = 0
+        ; index < data.processed_number[data_number].results.size(); ++index) {
+        
+        if (index + 1 == data.processed_number[data_number].results.size()) {
+          data.response->body() <<  "  <p>" 
+            << data.processed_number[data_number].results[index];
+        } else {
+          data.response->body() <<  "  <p>" 
+            << data.processed_number[data_number].results[index]<< " + ";    
+        }
       }
-    }
-    if (numbers[i] < -5) {
-      responseNegativeNumber(httpResponse, i, numbers, results, sums, position);
     }
   }
 }
 
-// TODO(tony) cambiar  argumentos y for del metodo.
-void GoldbachShowMsg::responseNegativeNumber(HttpResponse& httpResponse
-    , size_t index
-    , std::vector<int64_t> numbers
-    , std::vector<int64_t> results
-    , std::vector<int64_t> sums
-    , int &position) {
-  httpResponse.body()<< "  <p>" << "Total Sums: " << sums[index] << "\n";
-  int numero = std::abs(numbers[index]);
-  if (numero % 2 == 0) {
-    for (int i = 0; i < sums[index]; i++) {
-      httpResponse.body()<< "  <p>" << results[position]
-      << " + " << results[position + 1];
-      position += 2;
-    }
-  } else {
-    for (int i = 0; i < sums[index]; i++) {
-      httpResponse.body() << "  <p>" << results[position]
-      << " + " << results[position + 1] << " + "
-      << results[position + 2];
-      position += 3;
-    }
-  }
-}

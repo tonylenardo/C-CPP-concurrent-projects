@@ -44,6 +44,7 @@ void GoldbachWebApp::start() {
       this->calculators[index]->startThread();
     }
     this->goldbachPacker->startThread();
+    this->goldbachMsg->startThread();
 
   } catch (const std::runtime_error& error) {
     std::cerr << "error: " << error.what() << std::endl;
@@ -52,12 +53,14 @@ void GoldbachWebApp::start() {
 }
 
 void GoldbachWebApp::stop() {
+  this->goldbachMsg->waitToFinish();
   this->goldbachAnalizer->waitToFinish();
   for (int64_t index = 0; index < this->calculator_count; ++index) {
     this->calculators[index]->waitToFinish();
   }
   this->goldbachPacker->waitToFinish();
 
+  delete this->goldbachMsg;
   delete this->goldbachPacker;
   for (int64_t index = 0; index < this->calculator_count; ++index) {
     delete this->calculators[index];

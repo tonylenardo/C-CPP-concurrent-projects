@@ -40,7 +40,7 @@ typedef struct reqProcessed {
   int64_t pos;
   /// ID of request
   int64_t id;
-  /// NUmber to be calculated
+  /// Number to be calculated
   int64_t number;
   /// Vector of results received from calculator
   std::vector<int64_t> results;
@@ -86,25 +86,16 @@ typedef struct resPackage {
   /// Response
   HttpResponse* response;
   /// Results
-  std::vector<reqProcessed> results;
+  std::vector<reqProcessed> processed_number;
 
  public:
   /// Constructor
   resPackage(HttpResponse* response = nullptr
-      , std::vector<reqProcessed> results = {})
-    :response(response), results(results) {};
+      , std::vector<reqProcessed> processed_number = {})
+    :response(response), processed_number(processed_number) {};
   /// @brief operator overload to check stop condition
   inline bool operator==(const resPackage& other) const {
-    if (this->results.size() == other.results.size()) {
-      return false;
-    }
-    bool is_equal = true;
-    for (size_t i = 0; i < this->results.size(); ++i) {
-      if (this->results[i] != other.results[i]) {
-        is_equal = false;
-      }
-    }
-  return this->response == other.response && is_equal;
+  return this->response == other.response;
   }
 } resPackage_t;
 

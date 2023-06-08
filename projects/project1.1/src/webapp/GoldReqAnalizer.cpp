@@ -37,6 +37,7 @@ void GoldReqAnalizer::consume(reqRes_t data) {
       , i, this->cont, numbers[i]);  // hacer delete
       this->produce(*datos);
     }
+    ++this->cont;
   } else {
     serveHomepage(*data.httpResponse);
   }

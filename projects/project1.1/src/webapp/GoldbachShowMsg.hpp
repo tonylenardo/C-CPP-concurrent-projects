@@ -35,20 +35,10 @@ class GoldbachShowMsg : public Consumer<resPackage_t> {
   int run() override;
 
  private:
-  /// Give response, special case
-  void responseNegativeNumber(HttpResponse& httpResponse
-    , size_t index
-    , std::vector<int64_t> numbers
-    , std::vector<int64_t> results
-    , std::vector<int64_t> sums
-    , int &position);
-  /// shows numbers and results calculated
-  void serveGoldbachResponse(HttpResponse& httpResponse
-    , std::vector<int64_t> numbers
-    , std::vector<int64_t> results
-    , std::vector<int64_t> sums);
+  /// Shows numbers and results calculated
+  void serveGoldbachResponse(resPackage_t& data);
   /// Shows error message in HTML if number was invalid
-  void printError(HttpResponse& httpResponse);
+  void printError(resPackage_t& data);
 };
 
 #endif  // GOLDBACHSHOWMSG_HPP

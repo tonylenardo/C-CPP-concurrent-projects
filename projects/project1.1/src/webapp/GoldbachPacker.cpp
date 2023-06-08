@@ -9,32 +9,38 @@ GoldbachPacker::GoldbachPacker() {}
 GoldbachPacker::~GoldbachPacker() {}
 
 int GoldbachPacker::run() {
-  int counter = 0;
-  while (counter < 3) {
+  size_t counter = 0;
+  while (counter < std::thread::hardware_concurrency()) {
     this->consumeForever();
     counter++;
   }
-  //this->produce(); // mandar condicion de parada 
+  this->produce(resPackage());
   return EXIT_SUCCESS;
 }
-
 
 void GoldbachPacker::consume(reqProcessed_t data) {
   std::map<int64_t, std::vector<reqProcessed_t>>::iterator it =
     this->packages.find(data.id);
   if (it != this->packages.end()) {
+  std::cout << "el mapa esta no vacio" << std::endl;
     this->packages[data.id][data.pos] = data;
     ++this->counters[data.id];
     if (this->counters[data.id] == data.totalNumbers) {
-      resPackage_t resData(data.response, this->packages[data.id]);
-      produce(resData);
+      resPackage_t* resData = new resPackage_t(data.response
+        , this->packages[data.id]);
+      produce(*resData);
     }
   } else {
+    std::cout << "el mapa esta vacio" << std::endl;
     // Vector that packs data received.
     std::vector<reqProcessed_t>* package = new std::vector<reqProcessed_t>();
     package->resize(data.totalNumbers);
     package->insert(package->begin() + data.pos, data);
     this->packages.emplace(data.id, *package);
     this->counters.emplace(data.id, 1);
+
+    resPackage_t* resData = new resPackage_t(data.response
+      , this->packages[data.id]);
+    produce(*resData);
   }
 }
