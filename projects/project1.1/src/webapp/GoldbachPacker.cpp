@@ -38,9 +38,10 @@ void GoldbachPacker::consume(reqProcessed_t data) {
     package->insert(package->begin() + data.pos, data);
     this->packages.emplace(data.id, *package);
     this->counters.emplace(data.id, 1);
-
-    resPackage_t* resData = new resPackage_t(data.response
-      , this->packages[data.id]);
-    produce(*resData);
+   if (this->counters[data.id] == data.totalNumbers) {
+      resPackage_t* resData = new resPackage_t(data.response
+        , this->packages[data.id]);
+      produce(*resData);
+    }
   }
 }

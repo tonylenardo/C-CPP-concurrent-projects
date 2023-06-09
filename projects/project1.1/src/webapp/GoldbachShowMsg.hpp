@@ -33,6 +33,10 @@ class GoldbachShowMsg : public Consumer<resPackage_t> {
   /// of handling the client requests
   /// @return 1 on succesful execution
   int run() override;
+  /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
+  /// @return true If this application handled the request, false otherwise
+  /// Sends the homepage as HTTP response
+  void serveHomepage(resPackage_t& data);
 
  private:
   /// Shows numbers and results calculated

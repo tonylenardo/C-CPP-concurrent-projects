@@ -21,6 +21,7 @@ int GoldbachCalculator::run() {
 }
 
 void GoldbachCalculator::consume(reqProcessed_t data) {
+  std::cout << data.number << std::endl;
   calculateSums(data.number, data.results, data.sums);
   this->produce(data);
 }

@@ -34,7 +34,15 @@ void GoldbachShowMsg::printError(resPackage_t& data) {
 }
 
 void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
+    std::string title = "Goldbach Sums";
 
+  data.response->body() << "<!DOCTYPE html>\n"
+    << "<html lang=\"en\">\n"
+    << "  <meta charset=\"ascii\"/>\n"
+    << "  <title>" << title << "</title>\n"
+    << "  <style>body {font-family: monospace} .err {color: red}</style>\n"
+    << "  <h1>" << title << "</h1>\n";
+    
   for (size_t data_number = 0; data_number < data.processed_number.size()
     ; ++data_number) {
     data.response->body() << "  <h2>" 
@@ -57,14 +65,45 @@ void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
         ; index < data.processed_number[data_number].results.size(); ++index) {
         
         if (index + 1 == data.processed_number[data_number].results.size()) {
-          data.response->body() <<  "  <p>" 
+          data.response->body() << "  <p>"
             << data.processed_number[data_number].results[index];
         } else {
-          data.response->body() <<  "  <p>" 
-            << data.processed_number[data_number].results[index]<< " + ";    
+          data.response->body() 
+            << data.processed_number[data_number].results[index] << " + ";    
         }
       }
     }
   }
+  data.response->body() << "  <hr><p><a href=\"/\">Back</a></p>\n"
+    << "</html>\n";
+
+  data.response->send();
 }
+
+#if 0
+void GoldbachShowMsg::serveHomepage(resPackage_t& data) {
+
+  // Set HTTP response metadata (headers)
+  httpResponse.setHeader("Server", "AttoServer v1.1");
+  httpResponse.setHeader("Content-type", "text/html; charset=ascii");
+
+  // Build the body of the response
+  std::string title = "Goldbach";
+  httpResponse.body() << "<!DOCTYPE html>\n"
+    << "<html lang=\"en\">\n"
+    << "  <meta charset=\"ascii\"/>\n"
+  << "  <title>" << title << "</title>\n"
+  << "  <style>body {font-family: monospace}</style>\n"
+  << "  <h1>" << title << "</h1>\n"
+  << "  <form method=\"get\" action=\"/goldbach\">\n"
+  << "    <label for=\"numbers\">Numbers</label>\n"
+  << "    <input type=\"text\" name=\"numbers\" required/>\n"
+  << "    <button type=\"submit\">Goldbach sums</button>\n"
+  << "  </form>\n"
+  << "</html>\n";
+
+  // Send the response to the client (user agent)
+  httpResponse.send();
+}
+#endif
 
