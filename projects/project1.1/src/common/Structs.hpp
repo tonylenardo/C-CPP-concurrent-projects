@@ -49,15 +49,14 @@ typedef struct reqProcessed {
 
  public:
   /// Constructor
+  /// TODO: Preguntar duda numero extra
   reqProcessed(HttpResponse* response = nullptr, int64_t totalNumbers = 0
-    , int64_t pos = 0, int64_t id = 0, int64_t number = 0
-    , std::vector<int64_t> results = {0}, int64_t sums = 0)
+    , int64_t pos = 0, int64_t id = 0, int64_t number = 1, int64_t sums = 0)
     :response(response),
     totalNumbers(totalNumbers),
     pos(pos),
     id(id),
     number(number),
-    results(results),
     sums(sums) {};
   /// @brief operator overload to check stop condition
   inline bool operator==(const reqProcessed& other) const {
@@ -66,7 +65,6 @@ typedef struct reqProcessed {
       && this->pos == other.pos
       && this->id == other.id
       && this->number == other.number
-      && this->results == other.results
       && this->sums == other.sums;
   }
   /// @brief operator overload to check if struct are differents

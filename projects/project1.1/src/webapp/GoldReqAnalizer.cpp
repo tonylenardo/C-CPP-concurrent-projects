@@ -32,15 +32,15 @@ void GoldReqAnalizer::consume(reqRes_t data) {
     char del = ',';
     this->split(matches[2], del, numbers);
 
-    for (int64_t i = 0; i < (int64_t)numbers.size(); i++) {
-      reqProcessed* datos = new reqProcessed(data.httpResponse, numbers.size()
-      , i, this->cont, numbers[i]);  // hacer delete
-      this->produce(*datos);
+    for (size_t i = 0; i < numbers.size(); i++) {
+      reqProcessed datos(data.httpResponse, numbers.size(), i, cont, numbers[i], 0);
+      this->produce(datos);
     }
     ++this->cont;
   } else {
     serveHomepage(*data.httpResponse);
   }
+  delete data.httpRequest;
 }
 
 void GoldReqAnalizer::split(std::string str, char del

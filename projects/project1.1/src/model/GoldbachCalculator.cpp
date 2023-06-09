@@ -21,9 +21,8 @@ int GoldbachCalculator::run() {
 }
 
 void GoldbachCalculator::consume(reqProcessed_t data) {
-  std::cout << data.number << std::endl;
   calculateSums(data.number, data.results, data.sums);
-  this->produce(data);
+  this->produce(data);  
 }
 
 bool GoldbachCalculator::findNumber(std::vector<int64_t> array,
@@ -39,11 +38,10 @@ bool GoldbachCalculator::findNumber(std::vector<int64_t> array,
 void GoldbachCalculator::calculateSums(int64_t input
   , std::vector<int64_t>& results, int64_t& sums) {
 
-  int aux = input;
-  if (aux >= -5 && aux <= 5) {
+  if (input >= -5 && input <= 5) {
   } else {
     /// Get all primes from < numero.
-    int numero = std::abs(aux);
+    int numero = std::abs(input);
 
     /// Adapted from:
     /// https://www.lawebdelprogramador.com/foros/Dev-C/1534072
@@ -90,4 +88,6 @@ void GoldbachCalculator::calculateSums(int64_t input
       }  // end for size odd numbers.
     }  // end if number odd.
   }  // end if number > 5.
+
+  
 }  // end subrutine.

@@ -50,22 +50,19 @@ void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
     if (data.processed_number[data_number].number >= -5 
       && data.processed_number[data_number].number <= 5) {
       data.response->body() << "  <p>" << "NA\n";
-    }
-    if (data.processed_number[data_number].number > 5) {
+    } if (data.processed_number[data_number].number > 5) {
       data.processed_number[data_number].response->body() 
         << "  <p>" << "Total Sums: " 
-          << data.processed_number[data_number].sums << "\n";
-    }
-    if (data.processed_number[data_number].number < -5) {
-
+          << data.processed_number[data_number].sums << "  <p>";
+    } if (data.processed_number[data_number].number < -5) {
       data.response->body() << "  <p>" << "Total Sums: " 
-        << data.processed_number[data_number].sums << "\n";
+        << data.processed_number[data_number].sums << "  <p>";
 
       for (size_t index = 0
         ; index < data.processed_number[data_number].results.size(); ++index) {
         
         if (index + 1 == data.processed_number[data_number].results.size()) {
-          data.response->body() << "  <p>"
+          data.response->body()
             << data.processed_number[data_number].results[index];
         } else {
           data.response->body() 
@@ -78,6 +75,7 @@ void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
     << "</html>\n";
 
   data.response->send();
+  delete data.response;
 }
 
 #if 0
