@@ -3,8 +3,8 @@
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
-#ifndef FACTWEBAPP_HPP
-#define FACTWEBAPP_HPP
+#ifndef GOLDBACHWEBAPP_HPP
+#define GOLDBACHWEBAPP_HPP
 
 #include <inttypes.h>
 #include <thread>
