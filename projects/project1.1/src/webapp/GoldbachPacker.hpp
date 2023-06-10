@@ -20,7 +20,7 @@ class GoldbachPacker : public Assembler<reqProcessed_t, resPackage_t> {
   DISABLE_COPY(GoldbachPacker);
 
  protected:
-	/// map that stores packages that arent complete.
+  /// map that stores packages that arent complete.
   std::map<int64_t, std::vector<reqProcessed_t>> packages;
   std::map<int64_t, int64_t> counters;
  public:
@@ -28,7 +28,7 @@ class GoldbachPacker : public Assembler<reqProcessed_t, resPackage_t> {
   GoldbachPacker();
   /// Destructor
   ~GoldbachPacker();
-	/// @brief main subrutine that will be done by the threads responsible
+  /// @brief main subrutine that will be done by the threads responsible
   /// of handling the sockets, meaning, client requests
   /// @return 1 on succesful execution
   int run() override;
@@ -40,4 +40,4 @@ class GoldbachPacker : public Assembler<reqProcessed_t, resPackage_t> {
   void consume(reqProcessed_t data) override;
 };
 
-#endif // GOLDBACHPACKER_HPP
+#endif  // GOLDBACHPACKER_HPP

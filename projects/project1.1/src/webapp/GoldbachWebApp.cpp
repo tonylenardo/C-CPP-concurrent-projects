@@ -45,7 +45,6 @@ void GoldbachWebApp::start() {
     }
     this->goldbachPacker->startThread();
     this->goldbachMsg->startThread();
-
   } catch (const std::runtime_error& error) {
     std::cerr << "error: " << error.what() << std::endl;
     stop();
@@ -100,5 +99,6 @@ bool GoldbachWebApp::serveHomepage(HttpRequest& httpRequest
     << "</html>\n";
 
   // Send the response to the client (user agent)
-  return httpResponse.send();
+  httpResponse.send();
+  return true;
 }

@@ -12,6 +12,8 @@
 #include <regex>
 #include <stdexcept>
 #include <string>
+#include <vector>
+
 #include "Assembler.hpp"
 #include "Structs.hpp"
 
@@ -46,8 +48,7 @@ class GoldReqAnalizer:public Assembler<reqRes_t, reqProcessed_t> {
   void split(std::string str, char del, std::vector<int64_t> &numbers);
   /// Replace %2C (URI comma code) with commas
   void replaceString(std::string& uri);
-  /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
-  /// @return true If this application handled the request, false otherwise
+  /// Handle HTTP requests. Shows goldbach home page
   /// Sends the homepage as HTTP response
   void serveHomepage(reqRes_t data);
 };

@@ -31,6 +31,7 @@ void GoldbachShowMsg::printError(resPackage_t& data) {
       << "  <p>Invalid request for goldbach sum</p>\n"
       << "  <hr><p><a href=\"/goldbach\">Back</a></p>\n"
       << "</html>\n";
+  delete data.response;
 }
 
 void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
@@ -42,20 +43,22 @@ void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
     << "  <title>" << title << "</title>\n"
     << "  <style>body {font-family: monospace} .err {color: red}</style>\n"
     << "  <h1>" << title << "</h1>\n";
-    
+
   for (size_t data_number = 0; data_number < data.processed_number.size() -1
     ; ++data_number) {
-    data.response->body() << "  <h2>" 
+    data.response->body() << "  <h2>"
       << data.processed_number[data_number].number << "</h2>\n";
-    if (data.processed_number[data_number].number >= -5 
+    if (data.processed_number[data_number].number >= -5
       && data.processed_number[data_number].number <= 5) {
       data.response->body() << "  <p>" << "NA\n";
-    } if (data.processed_number[data_number].number > 5) {
-      data.processed_number[data_number].response->body() 
-        << "  <p>" << "Total Sums: " 
+    }
+    if (data.processed_number[data_number].number > 5) {
+      data.processed_number[data_number].response->body()
+        << "  <p>" << "Total Sums: "
           << data.processed_number[data_number].sums << "  <p>";
-    } if (data.processed_number[data_number].number < -5) {
-      data.response->body() << "  <p>" << "Total Sums: " 
+    }
+    if (data.processed_number[data_number].number < -5) {
+      data.response->body() << "  <p>" << "Total Sums: "
         << data.processed_number[data_number].sums << "  <p>";
       size_t pos = 0;
       for (size_t index = 0; index < data.processed_number[data_number]
@@ -90,5 +93,3 @@ void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
   data.response->send();
   delete data.response;
 }
-
-

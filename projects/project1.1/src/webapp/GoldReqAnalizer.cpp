@@ -3,8 +3,9 @@
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
-#include "GoldReqAnalizer.hpp"
 #include <iostream>
+
+#include "GoldReqAnalizer.hpp"
 
 GoldReqAnalizer::GoldReqAnalizer() {}
 
@@ -13,7 +14,7 @@ GoldReqAnalizer::~GoldReqAnalizer() {}
 int GoldReqAnalizer::run() {
   this->consumeForever();
   int64_t calculator_count = std::thread::hardware_concurrency();
-  for(int index = 0; index < calculator_count ; ++index) {
+  for (int index = 0; index < calculator_count ; ++index) {
     this->produce(reqProcessed());
   }
   return EXIT_SUCCESS;
@@ -44,7 +45,7 @@ void GoldReqAnalizer::consume(reqRes_t data) {
 }
 
 void GoldReqAnalizer::split(std::string str, char del
-  , std::vector<int64_t> &numbers) {
+    , std::vector<int64_t> &numbers) {
   std::string number;
   for (size_t number_char = 0; number_char < str.size(); ++number_char) {
     // if not found the delimitator, next number is concatenated to number.

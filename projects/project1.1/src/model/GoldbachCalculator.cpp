@@ -38,8 +38,7 @@ bool GoldbachCalculator::findNumber(std::vector<int64_t> array,
 }
 
 void GoldbachCalculator::calculateSums(int64_t input
-  , std::vector<int64_t>& results, int64_t& sums) {
-
+    , std::vector<int64_t>& results, int64_t& sums) {
   if (input >= -5 && input <= 5) {
   } else {
     /// Get all primes from < numero.
@@ -90,6 +89,4 @@ void GoldbachCalculator::calculateSums(int64_t input
       }  // end for size odd numbers.
     }  // end if number odd.
   }  // end if number > 5.
-
-  
 }  // end subrutine.

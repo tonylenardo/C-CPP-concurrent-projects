@@ -24,15 +24,16 @@ class HttpDispatcher : public Dispatcher<std::string, reqRes_t> {
   /// Array of web applications
   std::vector<HttpApp*> applications;
   int thread_count;
-  
+
  public:
   /// @brief constructor recieves vector of web applications
-  explicit HttpDispatcher(std::vector<HttpApp*> applications, int thread_count) {
+  explicit HttpDispatcher(std::vector<HttpApp*> applications
+      , int thread_count) {
     this->applications = applications;
     this->thread_count = thread_count;
   }
   /// @brief destructor
-  ~HttpDispatcher(){};
+  ~HttpDispatcher() {}
   /// @brief main subrutine that will be done by the threads responsible
   /// of handling the reqres data type, meaning, client requests
   /// @return 1 on succesful execution
@@ -44,7 +45,7 @@ class HttpDispatcher : public Dispatcher<std::string, reqRes_t> {
   /// if none of the registered web applications handled the request.
   /// If you want to override this method, create a web app, e.g NotFoundWebApp
   /// that reacts to all URIs, and chain it as the last web app
-  bool serveNotFound(HttpResponse& httpResponse);
+  bool serveNotFound(reqRes_t data);
   /// @brief Subrutine called after a request is consumed from the
   /// main server queue it assembles both the httpRequest and httResponse
   /// and then it delegates the job to handle request, in case of an

@@ -87,10 +87,10 @@ class HttpServer : public TcpServer {
   /// server's queue and do the job requiered to process them
   std::vector <HttpConnectionHandler*> handlers;
 
-
-  /// Object that will dispatch requests and responses to each 
+  /// Object that will dispatch requests and responses to each
   /// application analyzer request
   HttpDispatcher* dispatcher;
+
  public:
   /// Get access to the unique instance of this Singleton class.
   static HttpServer& getInstance();

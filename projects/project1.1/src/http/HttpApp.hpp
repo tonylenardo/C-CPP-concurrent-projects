@@ -19,20 +19,22 @@ class HttpApp {
   /// Web application objects are usually complex. This base class does not
   /// require child classes to allow copying
   DISABLE_COPY(HttpApp);
+
  private:
   /// @brief Queue that connects server and webApp.
   Queue<reqRes_t>* queue;
+
  public:
   /// ID of apps
   std::string ID;
   /// Constructor
-  HttpApp(std::string ident):ID(ident){
+  explicit HttpApp(std::string ident):ID(ident) {
     queue = new Queue<reqRes_t>();
-  };
+  }
   /// Destructor
   ~HttpApp() {
     delete queue;
-  };
+  }
   /// Called by the web server when the web server is started
   virtual void start();
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()

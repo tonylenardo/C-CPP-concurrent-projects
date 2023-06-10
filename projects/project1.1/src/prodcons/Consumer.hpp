@@ -6,10 +6,10 @@
 #define CONSUMER_HPP
 
 #include <cassert>
+#include <iostream>
 
 #include "Queue.hpp"
 #include "Thread.hpp"
-#include <iostream>
 
 /**
  * @brief A template that generates abstract base classes for Consumers

@@ -6,8 +6,9 @@
 #ifndef STRUCTS_HPP
 #define STRUCTS_HPP
 
-#include <vector>
 #include <inttypes.h>
+#include <vector>
+
 #include "HttpRequest.hpp"
 #include "HttpResponse.hpp"
 
@@ -21,7 +22,8 @@ typedef struct reqRes {
   public:
     /// @brief default constructor
     reqRes(HttpRequest* request = nullptr, HttpResponse* response = nullptr):
-    httpRequest(request), httpResponse(response){};
+    httpRequest(request), httpResponse(response) {}
+
     /// @brief operator overload to check stop condition
     inline bool operator==(const reqRes& other) const {
       return this->httpRequest == other.httpRequest
@@ -55,7 +57,7 @@ typedef struct reqProcessed {
     totalNumbers(totalNumbers),
     pos(pos),
     id(id),
-    sums(sums) {};
+    sums(sums) {}
   /// @brief operator overload to check stop condition
   bool operator==(const reqProcessed& other) const {
     return this->response == other.response
@@ -85,7 +87,7 @@ typedef struct resPackage {
   /// Constructor
   resPackage(HttpResponse* response = nullptr
       , std::vector<reqProcessed> processed_number = {})
-    :response(response), processed_number(processed_number) {};
+    :response(response), processed_number(processed_number) {}
   /// @brief operator overload to check stop condition
   bool operator==(const resPackage& other) const {
   return this->response == other.response;

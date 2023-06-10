@@ -2,6 +2,7 @@
 // Copyright 2023 Dario Murillo <dario.murillo@ucr.ac.cr>
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
+
 #include "GoldbachPacker.hpp"
 
 GoldbachPacker::GoldbachPacker() {}
@@ -19,7 +20,6 @@ int GoldbachPacker::run() {
 }
 
 void GoldbachPacker::consume(reqProcessed_t data) {
-
   std::map<int64_t, std::vector<reqProcessed_t>>::iterator it =
     this->packages.find(data.id);
   if (it != this->packages.end()) {

@@ -38,12 +38,10 @@ void HttpConnectionHandler::consume(Socket data) {
     // Give subclass a chance to respond the HTTP request
     const bool handled = this->handleHttpRequest(httpRequest, httpResponse);
 
-
     // If subclass did not handle the request or the client used HTTP/1.0
 
     // "HTTP/1.1 para navegador, preferiblemente Mozilla"
     // "HTTP/1.0 para las pruebas httperf"
-    
     if (!handled || httpRequest->getHttpVersion() == "HTTP/1.0") {
       // The socket will not be more used, close the connection
       delete httpRequest;
@@ -56,12 +54,10 @@ void HttpConnectionHandler::consume(Socket data) {
 
 bool HttpConnectionHandler::handleHttpRequest(HttpRequest* httpRequest,
     HttpResponse* httpResponse) {
-
   /// struct for requests and responses.
   reqRes_t httpData;
   httpData.httpRequest = httpRequest;
   httpData.httpResponse = httpResponse;
-
 
   // Print IP and port from client
   const NetworkAddress& address = httpRequest->getNetworkAddress();

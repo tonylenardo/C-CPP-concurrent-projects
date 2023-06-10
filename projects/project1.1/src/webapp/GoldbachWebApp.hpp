@@ -31,7 +31,7 @@ class GoldbachWebApp : public HttpApp {
 
  public:
   /// Constructor
-  GoldbachWebApp(std::string ID);
+  explicit GoldbachWebApp(std::string ID);
   /// Destructor
   ~GoldbachWebApp();
   /// Called by the web server when the web server is started
@@ -42,8 +42,8 @@ class GoldbachWebApp : public HttpApp {
   /// Thread team of goldbach calculators
   int64_t calculator_count = std::thread::hardware_concurrency();
   std::vector<GoldbachCalculator*> calculators;
-  /// Object that will take the request of the dispatcher and 
-  /// will enqueue in the goldbach application 
+  /// Object that will take the request of the dispatcher and
+  /// will enqueue in the goldbach application
   GoldReqAnalizer* goldbachAnalizer;
   /// Queue of consume of the Goldbach Analizer.
   Queue<reqProcessed_t>* appQueue;
@@ -61,7 +61,7 @@ class GoldbachWebApp : public HttpApp {
   /// @return true if the factorization was handled, false if it must be
   /// handled by another application
   // bool serveGoldbach(HttpRequest& httpRequest, HttpResponse& httpResponse);
-  /// handle request does nothing, it's declared because is a pure virtual method
+  /// handle request does nothing, declared because is a pure virtual method
   bool handleHttpRequest(HttpRequest& httpRequest,
     HttpResponse& httpResponse) override;
 };

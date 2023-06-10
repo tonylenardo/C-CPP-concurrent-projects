@@ -11,8 +11,8 @@ int HttpDispatcher::run() {
     this->consumeForever();
     counter++;
   }
-  
-  for(const auto& pair : this->toQueues) {
+
+  for (const auto& pair : this->toQueues) {
     pair.second->enqueue(this->stopCondition);
   }
   return EXIT_SUCCESS;
@@ -37,30 +37,31 @@ void HttpDispatcher::consume(reqRes_t data)  {
     }
     itr->second->enqueue(data);
   } else {
-    this->serveNotFound(*data.httpResponse);
+    this->serveNotFound(data);
   }
 }
 
-bool HttpDispatcher::serveNotFound(HttpResponse& httpResponse) {
-
+bool HttpDispatcher::serveNotFound(reqRes_t data) {
   // Set HTTP response metadata (headers)
-  httpResponse.setStatusCode(404);
-  httpResponse.setHeader("Server", "AttoServer v1.0");
-  httpResponse.setHeader("Content-type", "text/html; charset=ascii");
+  data.httpResponse->setStatusCode(404);
+  data.httpResponse->setHeader("Server", "AttoServer v1.0");
+  data.httpResponse->setHeader("Content-type", "text/html; charset=ascii");
 
   // Build the body of the response
   std::string title = "Not found";
-  httpResponse.body() << "<!DOCTYPE html>\n"
+  data.httpResponse->body() << "<!DOCTYPE html>\n"
     << "<html lang=\"en\">\n"
     << "  <meta charset=\"ascii\"/>\n"
     << "  <title>" << title << "</title>\n"
     << "  <style>body {font-family: monospace} h1 {color: red}</style>\n"
     << "  <h1>" << title << "</h1>\n"
     << "  <p>The requested resouce was not found on this server.</p>\n"
-    << "  <hr><p><a href=\"/\">Homepage</a></p>\n"
+    << "  <hr><p><a href=\"/goldbach\">Homepage</a></p>\n"
     << "</html>\n";
 
   // Send the response to the client (user agent)
-  return httpResponse.send();
+  data.httpResponse->send();
+  delete data.httpResponse;
+  delete data.httpRequest;
+  return true;
 }
-
