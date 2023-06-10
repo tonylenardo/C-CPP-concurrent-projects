@@ -14,11 +14,13 @@ int GoldbachPacker::run() {
     this->consumeForever();
     counter++;
   }
+  std::cout << "packer" << std::endl;
   this->produce(resPackage());
   return EXIT_SUCCESS;
 }
 
 void GoldbachPacker::consume(reqProcessed_t data) {
+
   std::map<int64_t, std::vector<reqProcessed_t>>::iterator it =
     this->packages.find(data.id);
   if (it != this->packages.end()) {
@@ -36,7 +38,7 @@ void GoldbachPacker::consume(reqProcessed_t data) {
     package.insert(package.begin() + data.pos, data);
     this->packages.emplace(data.id, package);
     this->counters.emplace(data.id, 1);
-   if (this->counters[data.id] == data.totalNumbers) {
+    if (this->counters[data.id] == data.totalNumbers) {
       resPackage_t resData(data.response
         , this->packages[data.id]);
       produce(resData);

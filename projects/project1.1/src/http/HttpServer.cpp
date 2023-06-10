@@ -88,7 +88,7 @@ int HttpServer::run(int argc, char* argv[]) {
   } catch (const std::runtime_error& error) {
     std::cerr << "error: " << error.what() << std::endl;
     // Send stop condition to serverQueue to be read from every handler
-    for (int index = 0; index < this->max_connection; ++index) {
+    for (int index = 0; index < this->max_connection+2; ++index) {
       this->serverQueue->enqueue(Socket());
     }
     // Waits to every handler to finish its job (read stop condition)

@@ -15,7 +15,7 @@
 /// @param signalNum
 void signalHandler(int signalNum) {
   (void)signalNum;
-  std::cout << "\nInterrupt signal from " << getpt() << std::endl;
+  std::cout << "\nInterrupt signal from " << getpid() << std::endl;
   HttpServer::getInstance().stop();
 }
 

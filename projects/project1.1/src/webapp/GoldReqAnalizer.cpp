@@ -14,6 +14,7 @@ int GoldReqAnalizer::run() {
   this->consumeForever();
   int64_t calculator_count = std::thread::hardware_concurrency();
   for(int index = 0; index < calculator_count ; ++index) {
+    std::cout << "reqAnalizer index" << index << std::endl;
     this->produce(reqProcessed());
   }
   return EXIT_SUCCESS;
@@ -31,9 +32,9 @@ void GoldReqAnalizer::consume(reqRes_t data) {
   if (matches.length() >= 3) {
     char del = ',';
     this->split(matches[2], del, numbers);
-
     for (size_t i = 0; i < numbers.size(); i++) {
-      reqProcessed datos(data.httpResponse, numbers.size(), i, cont, numbers[i], 0);
+      reqProcessed datos(data.httpResponse, numbers.size(), i, this->cont);
+      datos.number = numbers[i];
       this->produce(datos);
     }
     ++this->cont;

@@ -13,6 +13,7 @@
 
 int HttpConnectionHandler::run() {
   this->consumeForever();
+  std::cout << "Connection handler" << std::endl;
   this->produce(reqRes());
   return EXIT_SUCCESS;
 }

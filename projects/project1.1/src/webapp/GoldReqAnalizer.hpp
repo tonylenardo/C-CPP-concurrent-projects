@@ -21,7 +21,7 @@ class GoldReqAnalizer:public Assembler<reqRes_t, reqProcessed_t> {
  public:
   /// Counting variable that keeps track of the number of request it has
   /// received
-  int64_t cont;
+  int64_t cont = 0;
 
  public:
   /// @brief constructor

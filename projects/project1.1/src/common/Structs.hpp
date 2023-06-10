@@ -49,32 +49,27 @@ typedef struct reqProcessed {
 
  public:
   /// Constructor
-  /// TODO: Preguntar duda numero extra
   reqProcessed(HttpResponse* response = nullptr, int64_t totalNumbers = 0
-    , int64_t pos = 0, int64_t id = 0, int64_t number = 1, int64_t sums = 0)
+    , int64_t pos = 0, int64_t id = 0, int64_t sums = 0)
     :response(response),
     totalNumbers(totalNumbers),
     pos(pos),
     id(id),
-    number(number),
     sums(sums) {};
   /// @brief operator overload to check stop condition
-  inline bool operator==(const reqProcessed& other) const {
+  bool operator==(const reqProcessed& other) const {
     return this->response == other.response
       && this->totalNumbers == other.totalNumbers
       && this->pos == other.pos
       && this->id == other.id
-      && this->number == other.number
       && this->sums == other.sums;
   }
   /// @brief operator overload to check if struct are differents
-  inline bool operator!=(const reqProcessed& other) const {
+  bool operator!=(const reqProcessed& other) const {
     return this->response != other.response
       || this->totalNumbers != other.totalNumbers
       || this->pos != other.pos
       || this->id != other.id
-      || this->number != other.number
-      || this->results != other.results
       || this->sums != other.sums;
   }
 } reqProcessed_t;
@@ -92,7 +87,7 @@ typedef struct resPackage {
       , std::vector<reqProcessed> processed_number = {})
     :response(response), processed_number(processed_number) {};
   /// @brief operator overload to check stop condition
-  inline bool operator==(const resPackage& other) const {
+  bool operator==(const resPackage& other) const {
   return this->response == other.response;
   }
 } resPackage_t;

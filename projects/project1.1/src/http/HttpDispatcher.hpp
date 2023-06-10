@@ -23,7 +23,7 @@ class HttpDispatcher : public Dispatcher<std::string, reqRes_t> {
  protected:
   /// Array of web applications
   std::vector<HttpApp*> applications;
-  int thread_count = 0;
+  int thread_count;
   
  public:
   /// @brief constructor recieves vector of web applications

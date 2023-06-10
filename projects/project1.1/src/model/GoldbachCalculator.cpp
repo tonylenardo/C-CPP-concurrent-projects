@@ -16,13 +16,16 @@ GoldbachCalculator::~GoldbachCalculator() {
 
 int GoldbachCalculator::run() {
   this->consumeForever();
+  std::cout << "calculator" << std::endl;
   this->produce(reqProcessed());
   return EXIT_SUCCESS;
 }
 
 void GoldbachCalculator::consume(reqProcessed_t data) {
-  calculateSums(data.number, data.results, data.sums);
-  this->produce(data);  
+  if (data != reqProcessed()) {
+    calculateSums(data.number, data.results, data.sums);
+    this->produce(data);
+  }
 }
 
 bool GoldbachCalculator::findNumber(std::vector<int64_t> array,

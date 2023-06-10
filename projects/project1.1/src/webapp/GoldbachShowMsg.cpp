@@ -13,6 +13,7 @@ GoldbachShowMsg::~GoldbachShowMsg() {}
 
 int GoldbachShowMsg::run() {
   this->consumeForever();
+  std::cout << "show message" << std::endl;
   return EXIT_SUCCESS;
 }
 
@@ -43,7 +44,7 @@ void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
     << "  <style>body {font-family: monospace} .err {color: red}</style>\n"
     << "  <h1>" << title << "</h1>\n";
     
-  for (size_t data_number = 0; data_number < data.processed_number.size()
+  for (size_t data_number = 0; data_number < data.processed_number.size() -1
     ; ++data_number) {
     data.response->body() << "  <h2>" 
       << data.processed_number[data_number].number << "</h2>\n";
@@ -57,16 +58,29 @@ void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
     } if (data.processed_number[data_number].number < -5) {
       data.response->body() << "  <p>" << "Total Sums: " 
         << data.processed_number[data_number].sums << "  <p>";
-
-      for (size_t index = 0
-        ; index < data.processed_number[data_number].results.size(); ++index) {
-        
-        if (index + 1 == data.processed_number[data_number].results.size()) {
-          data.response->body()
-            << data.processed_number[data_number].results[index];
+      size_t pos = 0;
+      for (size_t index = 0; index < data.processed_number[data_number]
+          .results.size(); ++index) {
+        if (data.processed_number[data_number].number % 2 == 0) {
+          data.response->body() << " " << data.processed_number[data_number]
+            .results[index];
+          if (pos == 1) {
+            data.response->body() << "<p>";
+            pos = 0;
+          } else {
+            data.response->body() << " + ";
+            ++pos;
+          }
         } else {
-          data.response->body() 
-            << data.processed_number[data_number].results[index] << " + ";    
+          data.response->body() << " " << data.processed_number[data_number]
+            .results[index];
+          if (pos == 2) {
+            data.response->body() << "<p>";
+            pos = 0;
+          } else {
+            data.response->body() << " + ";
+            ++pos;
+          }
         }
       }
     }
