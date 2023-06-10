@@ -13,7 +13,6 @@ GoldbachShowMsg::~GoldbachShowMsg() {}
 
 int GoldbachShowMsg::run() {
   this->consumeForever();
-  std::cout << "show message" << std::endl;
   return EXIT_SUCCESS;
 }
 
@@ -30,7 +29,7 @@ void GoldbachShowMsg::printError(resPackage_t& data) {
       << "  <style>body {font-family: monospace} .err {color: red}</style>\n"
       << "  <h1 class=\"err\">" << title << "</h1>\n"
       << "  <p>Invalid request for goldbach sum</p>\n"
-      << "  <hr><p><a href=\"/\">Back</a></p>\n"
+      << "  <hr><p><a href=\"/goldbach\">Back</a></p>\n"
       << "</html>\n";
 }
 
@@ -85,37 +84,11 @@ void GoldbachShowMsg::serveGoldbachResponse(resPackage_t& data) {
       }
     }
   }
-  data.response->body() << "  <hr><p><a href=\"/\">Back</a></p>\n"
+  data.response->body() << "  <hr><p><a href=\"/goldbach\">Back</a></p>\n"
     << "</html>\n";
 
   data.response->send();
   delete data.response;
 }
 
-#if 0
-void GoldbachShowMsg::serveHomepage(resPackage_t& data) {
-
-  // Set HTTP response metadata (headers)
-  httpResponse.setHeader("Server", "AttoServer v1.1");
-  httpResponse.setHeader("Content-type", "text/html; charset=ascii");
-
-  // Build the body of the response
-  std::string title = "Goldbach";
-  httpResponse.body() << "<!DOCTYPE html>\n"
-    << "<html lang=\"en\">\n"
-    << "  <meta charset=\"ascii\"/>\n"
-  << "  <title>" << title << "</title>\n"
-  << "  <style>body {font-family: monospace}</style>\n"
-  << "  <h1>" << title << "</h1>\n"
-  << "  <form method=\"get\" action=\"/goldbach\">\n"
-  << "    <label for=\"numbers\">Numbers</label>\n"
-  << "    <input type=\"text\" name=\"numbers\" required/>\n"
-  << "    <button type=\"submit\">Goldbach sums</button>\n"
-  << "  </form>\n"
-  << "</html>\n";
-
-  // Send the response to the client (user agent)
-  httpResponse.send();
-}
-#endif
 

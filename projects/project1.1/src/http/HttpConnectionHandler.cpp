@@ -13,7 +13,6 @@
 
 int HttpConnectionHandler::run() {
   this->consumeForever();
-  std::cout << "Connection handler" << std::endl;
   this->produce(reqRes());
   return EXIT_SUCCESS;
 }
@@ -25,6 +24,7 @@ void HttpConnectionHandler::consume(Socket data) {
 
     // If the request is not valid or an error happened
     if (!httpRequest->parse()) {
+      delete httpRequest;
       // Non-valid requests are normal after a previous valid request. Do not
       // close the connection yet, because the valid request may take time to
       // be processed. Just stop waiting for more requests
@@ -38,6 +38,7 @@ void HttpConnectionHandler::consume(Socket data) {
     // Give subclass a chance to respond the HTTP request
     const bool handled = this->handleHttpRequest(httpRequest, httpResponse);
 
+
     // If subclass did not handle the request or the client used HTTP/1.0
 
     // "HTTP/1.1 para navegador, preferiblemente Mozilla"
@@ -45,6 +46,8 @@ void HttpConnectionHandler::consume(Socket data) {
     
     if (!handled || httpRequest->getHttpVersion() == "HTTP/1.0") {
       // The socket will not be more used, close the connection
+      delete httpRequest;
+      delete httpResponse;
       data.close();
       break;
     }

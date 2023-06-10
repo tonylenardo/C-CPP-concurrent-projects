@@ -49,7 +49,7 @@ class GoldReqAnalizer:public Assembler<reqRes_t, reqProcessed_t> {
   /// Handle HTTP requests. @see HttpServer::handleHttpRequest()
   /// @return true If this application handled the request, false otherwise
   /// Sends the homepage as HTTP response
-  void serveHomepage(HttpResponse& httpResponse);
+  void serveHomepage(reqRes_t data);
 };
 
 #endif  // GOLDREQANALIZER_HPP

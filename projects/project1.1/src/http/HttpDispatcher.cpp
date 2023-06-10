@@ -13,7 +13,6 @@ int HttpDispatcher::run() {
   }
   
   for(const auto& pair : this->toQueues) {
-    std::cout << "Dispatcher" << std::endl;
     pair.second->enqueue(this->stopCondition);
   }
   return EXIT_SUCCESS;

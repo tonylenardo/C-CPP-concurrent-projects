@@ -14,7 +14,6 @@ int GoldbachPacker::run() {
     this->consumeForever();
     counter++;
   }
-  std::cout << "packer" << std::endl;
   this->produce(resPackage());
   return EXIT_SUCCESS;
 }

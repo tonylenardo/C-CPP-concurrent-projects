@@ -14,7 +14,6 @@ int GoldReqAnalizer::run() {
   this->consumeForever();
   int64_t calculator_count = std::thread::hardware_concurrency();
   for(int index = 0; index < calculator_count ; ++index) {
-    std::cout << "reqAnalizer index" << index << std::endl;
     this->produce(reqProcessed());
   }
   return EXIT_SUCCESS;
@@ -37,11 +36,11 @@ void GoldReqAnalizer::consume(reqRes_t data) {
       datos.number = numbers[i];
       this->produce(datos);
     }
+    delete data.httpRequest;
     ++this->cont;
   } else {
-    serveHomepage(*data.httpResponse);
+    serveHomepage(data);
   }
-  delete data.httpRequest;
 }
 
 void GoldReqAnalizer::split(std::string str, char del
@@ -67,15 +66,14 @@ void GoldReqAnalizer::replaceString(std::string& uri) {
   }
 }
 
-void GoldReqAnalizer::serveHomepage(HttpResponse& httpResponse) {
-
+void GoldReqAnalizer::serveHomepage(reqRes_t data) {
   // Set HTTP response metadata (headers)
-  httpResponse.setHeader("Server", "AttoServer v1.1");
-  httpResponse.setHeader("Content-type", "text/html; charset=ascii");
+  data.httpResponse->setHeader("Server", "AttoServer v1.1");
+  data.httpResponse->setHeader("Content-type", "text/html; charset=ascii");
 
   // Build the body of the response
   std::string title = "Goldbach";
-  httpResponse.body() << "<!DOCTYPE html>\n"
+  data.httpResponse->body() << "<!DOCTYPE html>\n"
     << "<html lang=\"en\">\n"
     << "  <meta charset=\"ascii\"/>\n"
   << "  <title>" << title << "</title>\n"
@@ -89,5 +87,7 @@ void GoldReqAnalizer::serveHomepage(HttpResponse& httpResponse) {
   << "</html>\n";
 
   // Send the response to the client (user agent)
-  httpResponse.send();
+  data.httpResponse->send();
+  delete data.httpResponse;
+  delete data.httpRequest;
 }
