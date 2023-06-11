@@ -10,7 +10,7 @@ int FactShowMsg::run() {
 }
 
 void FactShowMsg::consume(resPackage_t data) {
-  this->serveGoldbachResponse(data);
+  this->servePrimFactResponse(data);
 }
 
 void FactShowMsg::printError(resPackage_t& data) {
@@ -27,9 +27,38 @@ void FactShowMsg::printError(resPackage_t& data) {
   delete data.response;
 }
 
-void FactShowMsg::serveGoldbachResponse(resPackage_t& data) {
+void FactShowMsg::servePrimFactResponse(resPackage_t& data) {
   std::string title = "Prime Factorization";
 
+  data.response->body() << "<!DOCTYPE html>\n"
+    << "<html lang=\"en\">\n"
+    << "  <meta charset=\"ascii\"/>\n"
+    << "  <title>" << title << "</title>\n"
+    << "  <style>body {font-family: monospace} .err {color: red}</style>\n"
+    << "  <h1>" << title << "</h1>\n";
+      for (size_t data_number = 0; data_number < data.processed_number.size() -1
+    ; ++data_number) {
+      data.response->body() << "  <h2>"
+        << data.processed_number[data_number].number << "</h2>\n";
+        // hay que verificar si el numero no esta compuesto de factores primios
+        // para la salida NA
+      if (data.processed_number[data_number].number < 0) {
+        data.response->body() << "  <p>" << "NA\n";
+      } else {
+        for (size_t index = 0; index < data.processed_number[data_number]
+          .results.size(); ++index) {
+          data.response->body() << " " << data.processed_number[data_number]
+            .results[index];
+          if (index + 1 == data.processed_number[data_number].results.size()) {
+            data.response->body() << "<p>";
+          } else {
+            data.response->body() << " * ";
+          }
+        }
+      }
+    }
+    data.response->body() << "  <hr><p><a href=\"/goldbach\">Back</a></p>\n"
+    << "</html>\n";
   
   data.response->send();
   delete data.response;

@@ -36,7 +36,7 @@ class FactShowMsg : public Consumer<resPackage_t> {
 
  private:
   /// Shows numbers and results calculated
-  void serveGoldbachResponse(resPackage_t& data);
+  void servePrimFactResponse(resPackage_t& data);
   /// Shows error message in HTML if number was invalid
   void printError(resPackage_t& data);
 };
