@@ -9,6 +9,7 @@
 
 #include "HttpServer.hpp"
 #include "GoldbachWebApp.hpp"
+#include "FactWebApp.hpp"
 #include "HttpConnectionHandler.hpp"
 
 /// @brief  Handles signal to kill or interrupt the program
@@ -21,10 +22,13 @@ void signalHandler(int signalNum) {
 
 /// Start the web server
 int main(int argc, char* argv[]) {
-  // Create a factorization web application, and other apps if you want
+  // Create a goldbach web application.
   GoldbachWebApp goldbachWebApp("/goldbach");
+  // Create a factorization web application.
+  FactWebApp fact("/fact");
   // Register the web application(s) with the web server
   HttpServer::getInstance().chainWebApp(&goldbachWebApp);
+  HttpServer::getInstance().chainWebApp(&fact);
   // signal to kill or interrupt program
   signal(SIGINT, signalHandler);
   signal(SIGTERM, signalHandler);
