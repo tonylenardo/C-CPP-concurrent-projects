@@ -1,8 +1,8 @@
 procedure prime_fact(input, results) do
-    while (input % 2 == 0) do 
-      results.push_back(2);
-      input = input / 2;
-  end
+  while (input % 2 == 0) do 
+    results.push_back(2);
+    input = input / 2;
+  end while
    
   // n must be odd at this point. So we can skip
   // one element (Note i = i +2)
@@ -11,13 +11,13 @@ procedure prime_fact(input, results) do
     while (input % i == 0) do
       results.push_back(i);
       input = input / i;
-    end
-  end
+    end while
+  end for
 
   // This condition is to handle the case when n
   // is a prime number greater than 2
   if (input > 2) do
     results.push_back(input);
-  end
+  end if
 
 end procedure
