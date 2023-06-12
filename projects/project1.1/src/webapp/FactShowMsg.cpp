@@ -1,3 +1,8 @@
+// Copyright 2023 Adrián Rivas <adrian.rivas@ucr.ac.cr>
+// Copyright 2023 Dario Murillo <dario.murillo@ucr.ac.cr>
+// Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
+// Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
+
 #include "FactShowMsg.hpp"
 
 FactShowMsg::FactShowMsg() {}
@@ -40,24 +45,25 @@ void FactShowMsg::servePrimFactResponse(resPackage_t& data) {
       ; ++data_number) {
       data.response->body() << "  <h2>"
         << data.processed_number[data_number].number << "</h2>\n";
-      if (data.processed_number[data_number].number == 1) {
+      if ((data.processed_number[data_number].number == 1)
+          || (data.processed_number[data_number].number == 0)) {
         data.response->body() << "  <p>" << "NA\n";
-      } else if(data.processed_number[data_number].number < 0) {
+      } else if (data.processed_number[data_number].number < 0) {
         data.response->body() << "  <p>" << "invalid number\n";
       } else {
         for (size_t index = 0; index < data.processed_number[data_number]
           .results.size(); ++index) {
-          data.response->body() << " " 
+          data.response->body() << " "
             << data.processed_number[data_number].results[index];
           if (index + 1 != data.processed_number[data_number].results.size()) {
-            if (data.processed_number[data_number].results[index] 
+            if (data.processed_number[data_number].results[index]
               == data.processed_number[data_number].results[index + 1]) {
               int64_t exponent = 1;
-              while (data.processed_number[data_number].results[index] 
+              while (data.processed_number[data_number].results[index]
                   == data.processed_number[data_number].results[index + 1]) {
                 index++;
                 exponent++;
-                if (index + 1 >= 
+                if (index + 1 >=
                 data.processed_number[data_number].results.size()) { break;}
               }
               data.response->body() << "^" << exponent;
@@ -68,7 +74,7 @@ void FactShowMsg::servePrimFactResponse(resPackage_t& data) {
     }
     data.response->body() << "  <hr><p><a href=\"/fact\">Back</a></p>\n"
     << "</html>\n";
-  
+
   data.response->send();
   delete data.response;
 }
