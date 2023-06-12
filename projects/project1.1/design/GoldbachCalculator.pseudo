@@ -15,7 +15,7 @@ end procedure
 * an array
 */
 
-procedure calculateSums(input, rseults, sums) do
+procedure calculateSums(input, results, sums) do
   for i = 0 to length(input) do
     aux = input[i]
     totalSums = 0
