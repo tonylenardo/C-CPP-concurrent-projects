@@ -54,9 +54,11 @@ void FactShowMsg::servePrimFactResponse(resPackage_t& data) {
               == data.processed_number[data_number].results[index + 1]) {
               int64_t exponent = 1;
               while (data.processed_number[data_number].results[index] 
-                == data.processed_number[data_number].results[index + 1]) {
+                  == data.processed_number[data_number].results[index + 1]) {
                 index++;
                 exponent++;
+                if (index + 1 >= 
+                data.processed_number[data_number].results.size()) { break;}
               }
               data.response->body() << "^" << exponent;
             }
