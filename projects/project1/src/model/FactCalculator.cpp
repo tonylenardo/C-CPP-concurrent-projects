@@ -8,27 +8,13 @@
 #include <stdlib.h>
 #include <iostream>
 
-#include "FactCalculator.hpp"
+#include "FactModel.hpp"
 
-FactCalculator::FactCalculator() {}
+FactModel::FactModel() {}
 
-FactCalculator::~FactCalculator() {}
+FactModel::~FactModel() {}
 
-
-int FactCalculator::run() {
-  this->consumeForever();
-  this->produce(reqProcessed());
-  return EXIT_SUCCESS;
-}
-
-void FactCalculator::consume(reqProcessed_t data) {
-  if (data != reqProcessed()) {
-    prime_fact(data.number, data.results);
-    this->produce(data);
-  }
-}
-
-void FactCalculator::prime_fact(int64_t input,
+void FactModel::prime_fact(int64_t input,
    std::vector<int64_t>& results) {
   if (input != 0) {
     while (input % 2 == 0) {
