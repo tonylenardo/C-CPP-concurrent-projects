@@ -6,28 +6,15 @@
 #include <stdlib.h>
 #include <iostream>
 
-#include "GoldbachCalculator.hpp"
+#include "GoldbachModel.hpp"
 
-GoldbachCalculator::GoldbachCalculator() {
+GoldbachModel::GoldbachModel() {
 }
 
-GoldbachCalculator::~GoldbachCalculator() {
+GoldbachModel::~GoldbachModel() {
 }
 
-int GoldbachCalculator::run() {
-  this->consumeForever();
-  this->produce(reqProcessed());
-  return EXIT_SUCCESS;
-}
-
-void GoldbachCalculator::consume(reqProcessed_t data) {
-  if (data != reqProcessed()) {
-    calculateSums(data.number, data.results, data.sums);
-    this->produce(data);
-  }
-}
-
-bool GoldbachCalculator::findNumber(std::vector<int64_t> array,
+bool GoldbachModel::findNumber(std::vector<int64_t> array,
   int64_t number) {
   for (size_t i = 0; i < array.size(); i++) {
     if (array[i] == number) {
@@ -37,7 +24,7 @@ bool GoldbachCalculator::findNumber(std::vector<int64_t> array,
   return false;
 }
 
-void GoldbachCalculator::calculateSums(int64_t input
+void GoldbachModel::calculateSums(int64_t input
     , std::vector<int64_t>& results, int64_t& sums) {
   if (input >= -5 && input <= 5) {
   } else {
