@@ -8,21 +8,28 @@ El problema consiste en el desarrollo de un servidor web concurrente, esto para 
 
 A continuación, se mostrara un ejemplo de cómo funciona el servidor web.
 
+## Goldbach
+
 #### Pagina de inicio
 
-![HomePage](./img/HomePage.png)
+![HomePageG](./img/HomePageGold.png)
 
 #### Resultado de entrada de varios números
 
-![results](./img/ResultsGoldbach.png)
-
-#### Ingreso de números por URI
-
-![inputUri](./img/SearchURI.png)
+![resultsG](./img/ResultsGoldbach.png)
 
 #### Entrada invalida
 
 ![invalidRequest](./img/InvalidRequest.png)
+
+## Prime Factorization
+
+![HomePageF](./img/HomePageFact.png)
+
+#### Resultado de entrada de varios números
+
+![resultsF](./img/ResultsFact.png)
+
 
 Enlace al documento de diseño: [Design](design/design.md)
 ## 1.3 Manual de Usuario
