@@ -21,7 +21,7 @@ class HttpServer {
 
         for (i = 0 until applications.size()) do
           dispatcher->registerRedirect(applications[i]->ID,
-              applications[i]->getQueue())
+            applications[i]->getQueue())
         end for
 
         listenForConnections(port)
@@ -57,7 +57,7 @@ class HttpServer {
     end catch
   end procedure 
 
-  bool analyzeArguments(int argc, char* argv[]): do
+  analyzeArguments(int argc, char* argv[]): do
     for (index = 1 until argc) do
       argument = argv[index]
       if (argument.find("help") != -1) do

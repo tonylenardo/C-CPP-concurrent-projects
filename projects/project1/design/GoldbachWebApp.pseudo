@@ -1,50 +1,44 @@
 class GoldbachWebApp {
-  handleRequest(request, response):
-    if (request == "/") do
-      homePage(request, response);
-    end // if request is go to homepage
-    
-    if (request == "/goldbach") do
-      goldbach(request, response);
-    end // if request is to do goldbach sums
-  end // end of procedure
+  start():
+    declare appQueue := Queue();
+    declare := goldbachAnalizer =  GoldbachReqAnalizer()
+    declare := goldbachPacker = GoldbachPacker()
+    declare := goldbachMsg = GoldbachShowMsg()
+    goldbachAnalizer.setConsumingQueue(getQueue())
+    goldbachAnalizer.setProducingQueue(queue)
+    goldbachPacker.createOwnQueue()
+    this.goldbachMsg.createOwnQueue()
+    for index := 0 tocalculator_count do
+      declare := calculators[index] = GoldbachCalculator()
+      calculators[index].setConsumingQueue
+        (goldbachAnalizer.getProducingQueue())
+      calculators[index].setProducingQueue
+        (this->goldbachPacker.getConsumingQueue())
+    end for
+    goldbachPacker.setProducingQueue
+    (this.goldbachMsg.getConsumingQueue())
 
-  homePage(request, response):
-    print response;
-  end // end of procedure
+    goldbachAnalizer.startThread();
+    for index := 0 to calculator_count do 
+      calculators[index].startThread()
+    end for
+    goldbachPacker.startThread()
+    goldbachMsg.startThread()
+  end start
 
-  goldbach(request, response):
-    array of numbers;
-    array of results;
-    array of sums;
+  stop():
+    goldbachAnalizer.waitToFinish()
+    for index := 0 to calculator_count do 
+      calculators[index].waitToFinish()
+    end for
+    goldbachPacker.waitToFinish()
+    goldbachMsg.waitToFinish()
 
-    getURI(request, numbers);
-    calculateSums(numbers, results, sums); // call to goldbach calculator
-    print response;
-    for (index = 0, until numbers.size()) do
-      if (numbers[i] > -5 && numbers[i] < 5) do // if number is invalid
-        print invalidResponse(response);
-      end else do
-        if (numbers[i] < -5) do
-          print negativeResponse(numbers, results, sums, response);
-        end else do
-          print positiveResponse(numbers, sums, response);
-        end
-      end // end if
-    end // end for
-  end // end of procedure
-
-  getURI(request, vector of numbers):
-    uri = request.httpGetURI();
-    replaceString(uri);
-  end // end of procedure
-
-  replaceString(string uri):
-    //search '%' in uri and replace it with ','
-    for (index = 0 until uri.size()) do
-      if (uri[i] == '%') do
-        uri[i] = ',';
-      end
-    end // end for
-  end // end of procedure
+    delete goldbachAnalizer
+    for index := 0 to calculator_count do 
+      delete calculators[index]
+    end for
+    delete goldbachPacker
+    delte goldbachMsg
+  end stop
 } // end of class
