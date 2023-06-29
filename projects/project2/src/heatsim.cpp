@@ -77,7 +77,7 @@ void heatsim::extract_data() {
 void heatsim::fill_matrix() {
   // itera sobre todas las placas
   for (size_t i = 0; i < this->jobs.size(); i++) {
-    std::ifstream file(this->jobs[1].plate, std::ios::binary);
+    std::ifstream file(this->jobs[i].plate, std::ios::binary);
     if (!file.is_open()) {
       throw std::runtime_error("Couldn't open file");
     }
