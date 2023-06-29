@@ -6,7 +6,7 @@ El problema a resolver consiste en una sencilla simulación por computadora que 
 
 Cada celda de la matriz almacena una temperatura, la cual puede cambiar en el tiempo, después de transcurrido un tiempo Δt, la simulación pasará del instante k al instante k+1, y la temperatura en la lámina habrá variado (estado). Para simular esta relacion de cambio de energia se usa una formula que toma en cuenta:
 
-1. La energía que la celda i,j recibe de sus inmediaciones, y se calcula como la suma de las temperaturas de las cuatro vecinas 
+1. La energía que la celda i,j recibe de sus inmediaciones, y se calcula como la suma de las temperaturas de las cuatro vecinas
 2. La energía que la celda pierde y se distribuye a sus cuatro celdas vecinas
 3. La ganancia y pérdida de energía calculada en los dos puntos anteriores, la cual se divide entre el área de la celda
 4. La cantidad de energía intercambiada en el periodo de tiempo depende de la calidad conductora de la lámina
@@ -35,4 +35,3 @@ Antony Leonardo Picado Alvarado <antony.picado@ucr.ac.cr>
 Dario Murillo Chaverri <dario.murillo@ucr.ac.cr>
 
 Sebastián Venegas Brenes  <sebastian.venegas@ucr.ac.cr>
-
