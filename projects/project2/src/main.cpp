@@ -6,11 +6,13 @@
 #include "heatsim.hpp"
 
 int main(int argc, char *argv[]) {
+  int error = EXIT_SUCCESS;
   if (argc == 2) {
     heatsim obj;
     obj.run(argv);   
   } else {
-    std::cerr << "Invalid parameters" << std::endl;
+    error = EXIT_FAILURE;
+    throw std::runtime_error("Must provide a valid file name");
   }
-  return 0;
+  return error;
 }

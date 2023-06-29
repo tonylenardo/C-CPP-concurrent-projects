@@ -11,6 +11,7 @@
 void heatsim::run(char *argv[]) {
   analyze_arguments(argv);
   extract_data();
+  fill_matrix();
 }
 
 void heatsim::analyze_arguments(char *argv[]) {
@@ -26,7 +27,7 @@ void heatsim::analyze_arguments(char *argv[]) {
     file.close();
     this->jobs.resize(this->info.size());
   } else {
-    std::cerr << "Couldn't open file" << std::endl;
+   throw std::runtime_error("Couldn't open file");
   }
 }
 
@@ -70,5 +71,29 @@ void heatsim::extract_data() {
         break;
       }      
     }
+  }
+}
+
+void heatsim::fill_matrix() {
+  // itera sobre todas las placas
+  for (size_t i = 0; i < this->jobs.size(); i++) {
+    std::ifstream file(this->jobs[1].plate, std::ios::binary);
+    if (!file.is_open()) {
+      throw std::runtime_error("Couldn't open file");
+    }
+    size_t rows, cols;
+    file.read((char*)&rows, 8);
+    file.read((char*)&cols, 8);
+    double plate[rows][cols];
+    for (size_t row = 0; row < rows; row++) {
+      for (size_t col = 0; col < cols; col++) {
+        double number = 0.0;
+        file.read((char*)&number, 8);
+        plate[row][col] = number;
+      }
+    }
+    file.close();    
+    // Llamar aqui el metodo que se encarga del trabajo
+    // heattransfer(double &plate[][])
   }
 }
