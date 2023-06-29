@@ -1,0 +1,65 @@
+procedure run:
+  analyze_argumens()
+  extract_data()
+  fill_matrix()
+end procedure
+
+procedure analyze_argumens(argv):
+  declare job := argv[]
+  declare input
+  declare file
+  file.open(job)
+  while getline(file, input) do
+    info.push_back(input)
+  end while
+end procedure
+
+procedure extract_data():
+  for i := 0 to info.size() do
+    declare aux
+    declare tmp as vector of strings
+    for j := 0 to info[i].size()  do
+      if (info[i][j] != ' ') do
+        aux := aux + info[i][j]
+        if j = info[i].size() - 1 do
+          tmp.push_back(aux)
+        end
+      else
+        if aux != "" do
+          tmp.push_back(aux)
+        end if
+        aux := ""
+      end if
+    end for
+  end for
+  for k := to tmp.size() do
+      declare tmp_path;
+      switch (k)
+      case 0:
+        tmp_path = path + tmp[k];
+        jobs[i].plate = tmp_path;
+      case 1:
+        jobs[i].delta_time = tmp[k];
+      case 2:
+        jobs[i].difusion = tmp[k];
+      case 3:
+        jobs[i].dimensions = tmp[k];
+      case 4:
+        jobs[i].sensibility = tmp[k];
+  end for
+end procedure
+
+procedure fill_matrix():
+  for i := 0 to jobs.size() do
+    declare file := jobs[i].plate
+    declare rows := file.read()
+    declare cols := file.read()
+    declare plate as matrix of doubles
+    for row := 0 to rows do 
+      for col := 0 to cols do 
+        declare number := file.read()
+        plate[row][col] := number
+      end for
+    end for
+  end for
+end procedure
