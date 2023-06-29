@@ -38,13 +38,14 @@ void heatsim::extract_data() {
         if (cont == 0) {
           this->jobs[i].plate = this->path + aux;
         } else if (cont == 1) {
-          this->jobs[i].delta_time = strtof(aux.c_str(), nullptr);
+          this->jobs[i].delta_time = std::stof(aux);
+          std::cout << this->jobs[i].delta_time << std::endl;
         } else if (cont == 3) {
-          this->jobs[i].difusion = strtof(aux.c_str(), nullptr);;
+          this->jobs[i].difusion = std::stof(aux);
         } else if (cont == 4) {
-          this->jobs[i].dimensions = strtof(aux.c_str(), nullptr);;
+          this->jobs[i].dimensions = std::stof(aux);
         } else {
-          this->jobs[i].sensibility = strtof(aux.c_str(), nullptr);;
+          this->jobs[i].sensibility = std::stof(aux);
         }
         aux = "";
         ++cont;
