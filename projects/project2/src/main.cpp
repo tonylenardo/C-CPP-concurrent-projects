@@ -3,7 +3,7 @@
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
-#include "HeatSim.hpp"
+#include "Heatsim.hpp"
 
 int main(int argc, char *argv[]) {
   int error = EXIT_SUCCESS;

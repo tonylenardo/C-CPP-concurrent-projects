@@ -35,7 +35,16 @@ class HeatSim {
   void extract_data();
   /// @brief Extracts data from binary file to create and fill a matrix
   void fill_matrix();
+  /// @brief Simulate heat transimition
+  void transfer_heat(int index);
+  /// @brief Simulate the state change of a celd
+  /// @param index index of job we are working with
+  bool state_change(int index);
+  /// @brief Calculates new temperature of a celd
+  /// @param index index of job we are working with
+  double calculate_temp(int index, int row, int col);
   /// @brief Destructor
   ~HeatSim(){};
 };
+
 #endif  // HEADSIM_HPP

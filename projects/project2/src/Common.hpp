@@ -11,12 +11,17 @@
 
 /// @brief Struct to store each parameter of the differente jobs
 typedef struct data {
-  std::vector <std::vector<double> > current_plate;
+  std::vector <std::vector<double>> current_plate;
   std::string plate_name;
   float delta_time;
   float diffusion;
   float dimensions;
   float epsilon;
+  std::vector <std::vector<double>> temp_plate;
+  int k;
+  size_t rows;
+  size_t cols;
+  double time_elapsed;
 } data_t;
 
 #endif  // COMMON_HPP

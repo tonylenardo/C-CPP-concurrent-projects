@@ -6,8 +6,8 @@
 #include <fstream>
 #include <sstream>
 #include <string>
-#include "HeatSim.hpp"
-#include "HeatDistribution.hpp"
+#include <math.h>
+#include "Heatsim.hpp"
 
 void HeatSim::run(char *argv[]) {
   analyze_arguments(argv);
@@ -82,21 +82,66 @@ void HeatSim::fill_matrix() {
     if (!file.is_open()) {
       throw std::runtime_error("Couldn't open file");
     }
-    size_t rows, cols;
+    size_t rows = 0;
+    size_t cols = 0;
     file.read((char*)&rows, 8);
     file.read((char*)&cols, 8);
+    this->jobs[i].rows = rows;
+    this->jobs[i].cols = cols;
+
     double number = 0.0;
-    this->jobs[i].current_plate.resize(rows);
+    this->jobs[i].current_plate = 
+    std::vector<std::vector<double>>(rows, std::vector<double>(cols));
+    this->jobs[i].temp_plate = 
+    std::vector<std::vector<double>>(rows, std::vector<double>(cols));
     for (size_t row = 0; row < rows; row++) {
-      this->jobs[i].current_plate[row].resize(cols);
       for (size_t col = 0; col < cols; col++) {
         number = 0.0;
         file.read((char*)&number, 8);
         this->jobs[i].current_plate[row][col] = number;
+        this->jobs[i].temp_plate[row][col] = number;
       }
     }
     file.close();
-    HeatDistribution heatDistribution(this->jobs[i]);
-    heatDistribution.run(this->jobs[i]);
+    transfer_heat(i);
   }
+}
+
+void HeatSim::transfer_heat(int index) {
+  while(this->state_change(index) == false) {}
+}
+
+bool HeatSim::state_change(int index) {
+  double max_change = -1;
+  for (size_t row = 1; row < this->jobs[index].rows - 1; ++row) {
+    for (size_t col = 1; col < this->jobs[index].cols - 1; ++col) {
+      double change_cell = calculate_temp(index, row, col);
+      if (change_cell > max_change) {
+        max_change = change_cell;
+      }
+    }
+  }
+  this->jobs[index].k++;
+  this->jobs[index].time_elapsed = this->jobs[index].delta_time * this->jobs[index].k;
+  std::swap(this->jobs[index].current_plate, this->jobs[index].temp_plate);
+  if (max_change > this->jobs[index].epsilon) {
+    return false;
+  } else {
+    return true;
+  }
+}
+
+double HeatSim::calculate_temp(int index, int row, int col) {
+  this->jobs[index].temp_plate[row][col] =
+  this->jobs[index].current_plate[row][col]+
+  (((this->jobs[index].delta_time) * (this->jobs[index].diffusion)) /
+  (pow(this->jobs[index].dimensions, 2))) *
+  (this->jobs[index].current_plate[row - 1][col]
+  + this->jobs[index].current_plate[row][col + 1]
+  + this->jobs[index].current_plate[row][col - 1]
+  + this->jobs[index].current_plate[row + 1][col] 
+  - 4 * this->jobs[index].current_plate[row][col]);
+
+  return fabs(this->jobs[index].temp_plate[row][col] 
+  - this->jobs[index].current_plate[row][col]);
 }
