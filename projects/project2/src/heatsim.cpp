@@ -6,15 +6,16 @@
 #include <fstream>
 #include <sstream>
 #include <string>
-#include "heatsim.hpp"
+#include "HeatSim.hpp"
+#include "HeatDistribution.hpp"
 
-void heatsim::run(char *argv[]) {
+void HeatSim::run(char *argv[]) {
   analyze_arguments(argv);
   extract_data();
   fill_matrix();
 }
 
-void heatsim::analyze_arguments(char *argv[]) {
+void HeatSim::analyze_arguments(char *argv[]) {
   std::string job = argv[1];
   this->path = job.substr(0, job.find_last_of("/") + 1);
   std::string input;
@@ -31,7 +32,7 @@ void heatsim::analyze_arguments(char *argv[]) {
   }
 }
 
-void heatsim::extract_data() {
+void HeatSim::extract_data() {
   for (size_t i = 0; i < this->info.size(); i++) {
     std::string aux = "";
     std::vector<std::string> tmp;
@@ -53,19 +54,19 @@ void heatsim::extract_data() {
       switch (k) {
       case 0:
         tmp_path = this->path + tmp[k];
-        this->jobs[i].plate = tmp_path;
+        this->jobs[i].plate_name = tmp_path;
         break;
       case 1:
         this->jobs[i].delta_time = std::stof(tmp[k]);
         break;
       case 2:
-        this->jobs[i].difusion = std::stof(tmp[k]);
+        this->jobs[i].diffusion = std::stof(tmp[k]);
         break;
       case 3:
         this->jobs[i].dimensions = std::stof(tmp[k]);
         break;
       case 4:
-        this->jobs[i].sensibility = std::stof(tmp[k]);
+        this->jobs[i].epsilon = std::stof(tmp[k]);
         break;
       default:
         break;
@@ -74,26 +75,28 @@ void heatsim::extract_data() {
   }
 }
 
-void heatsim::fill_matrix() {
+void HeatSim::fill_matrix() {
   // itera sobre todas las placas
   for (size_t i = 0; i < this->jobs.size(); i++) {
-    std::ifstream file(this->jobs[i].plate, std::ios::binary);
+    std::ifstream file(this->jobs[i].plate_name, std::ios::binary);
     if (!file.is_open()) {
       throw std::runtime_error("Couldn't open file");
     }
     size_t rows, cols;
     file.read((char*)&rows, 8);
     file.read((char*)&cols, 8);
-    double plate[rows][cols];
+    double number = 0.0;
+    this->jobs[i].current_plate.resize(rows);
     for (size_t row = 0; row < rows; row++) {
+      this->jobs[i].current_plate[row].resize(cols);
       for (size_t col = 0; col < cols; col++) {
-        double number = 0.0;
+        number = 0.0;
         file.read((char*)&number, 8);
-        plate[row][col] = number;
+        this->jobs[i].current_plate[row][col] = number;
       }
     }
-    file.close();    
-    // Llamar aqui el metodo que se encarga del trabajo
-    // heattransfer(double &plate[][])
+    file.close();
+    HeatDistribution heatDistribution(this->jobs[i]);
+    heatDistribution.run(this->jobs[i]);
   }
 }

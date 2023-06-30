@@ -3,22 +3,18 @@
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
+#ifndef HEATSIM_HPP
+#define HEATSIM_HPP
+
 #include <iostream>
 #include <string.h>
 #include <vector>
 #include <exception>
 
-/// @brief Struct to store each parameter of the differente jobs
-typedef struct data {
-  std::string plate;
-  float delta_time;
-  float difusion;
-  float dimensions;
-  float sensibility;
-} data_t;
+#include "Common.hpp"
 
 /// Main class to simulate heat transfer
-class heatsim {
+class HeatSim {
  private:
   /// Vector that contains the data from txt file
   std::vector<std::string> info;
@@ -28,7 +24,7 @@ class heatsim {
   std::string path;
  public:
   /// @brief Default constructor
-  heatsim(){};
+  HeatSim(){};
   /// @brief Simulation controler
   /// @param argv arguments
   void run(char *argv[]);
@@ -39,5 +35,7 @@ class heatsim {
   void extract_data();
   /// @brief Extracts data from binary file to create and fill a matrix
   void fill_matrix();
-  ~heatsim(){};
+  /// @brief Destructor
+  ~HeatSim(){};
 };
+#endif  // HEADSIM_HPP

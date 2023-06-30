@@ -3,16 +3,16 @@
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
-#include "heatsim.hpp"
+#include "HeatSim.hpp"
 
 int main(int argc, char *argv[]) {
   int error = EXIT_SUCCESS;
   if (argc == 2) {
-    heatsim obj;
+    HeatSim obj;
     obj.run(argv);   
   } else {
-    error = EXIT_FAILURE;
     throw std::runtime_error("Must provide a valid file name");
+    error = EXIT_FAILURE;
   }
   return error;
 }
