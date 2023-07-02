@@ -3,21 +3,29 @@
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
+#include <ctime>
 #include <fstream>
 #include <sstream>
 #include <string>
 #include <math.h>
+#include <sys/stat.h>
 #include "Heatsim.hpp"
 
 void HeatSim::run(char *argv[]) {
   analyze_arguments(argv);
   extract_data();
   fill_matrix();
+  write_report();
+  write_binary_matrix();
 }
 
 void HeatSim::analyze_arguments(char *argv[]) {
   std::string job = argv[1];
   this->path = job.substr(0, job.find_last_of("/") + 1);
+  std::string report = this->path + "report";
+  const char* aux = report.c_str();
+  mkdir(aux, 0777);
+  this->path_no_extension = job.substr(0, job.find_last_of("."));
   std::string input;
   std::ifstream file;
   file.open(job, std::ifstream::in);
@@ -50,11 +58,9 @@ void HeatSim::extract_data() {
       }
     }
     for (size_t k = 0; k < tmp.size(); k++) {
-      std::string tmp_path;
       switch (k) {
       case 0:
-        tmp_path = this->path + tmp[k];
-        this->jobs[i].plate_name = tmp_path;
+        this->jobs[i].plate_name = tmp[k];
         break;
       case 1:
         this->jobs[i].delta_time = std::stof(tmp[k]);
@@ -78,7 +84,9 @@ void HeatSim::extract_data() {
 void HeatSim::fill_matrix() {
   // itera sobre todas las placas
   for (size_t i = 0; i < this->jobs.size(); i++) {
-    std::ifstream file(this->jobs[i].plate_name, std::ios::binary);
+    std::string tmp_path;
+    tmp_path = this->path + this->jobs[i].plate_name;
+    std::ifstream file(tmp_path, std::ios::binary);
     if (!file.is_open()) {
       throw std::runtime_error("Couldn't open file");
     }
@@ -144,4 +152,72 @@ double HeatSim::calculate_temp(int index, int row, int col) {
 
   return fabs(this->jobs[index].temp_plate[row][col] 
   - this->jobs[index].current_plate[row][col]);
+}
+
+void HeatSim::write_report() {
+  std::vector<std::string> results;
+  for (size_t i = 0; i < this->jobs.size(); i++) {
+    std::stringstream buffer;
+    buffer 
+    << this->jobs[i].plate_name << "\t"
+    << this->jobs[i].delta_time << "\t"
+    << this->jobs[i].diffusion << "\t"
+    << this->jobs[i].dimensions << "\t"
+    << this->jobs[i].epsilon << "\t"
+    << this->jobs[i].k << "\t"
+    << format_time(this->jobs[i].time_elapsed) << "\n";
+    std::string aux = buffer.str();
+    results.push_back(aux);
+  }
+
+  std::ofstream file;
+  file.open(this->path_no_extension + ".tsv", std::ios::out);
+  if (file.is_open()) {
+    for (size_t i = 0; i < results.size(); i++) {
+      file << results[i];
+    }
+    file.close();
+  } else {
+    throw std::runtime_error("Couldn't open file");
+  }
+}
+
+void HeatSim::write_binary_matrix() {
+  for (size_t i = 0; i < this->jobs.size(); i++) {
+    std::string plate_no_extension
+    = this->jobs[i].plate_name.substr
+    (0, this->jobs[i].plate_name.find_last_of("."));
+
+    std::stringstream buffer;
+    buffer << this->path << "report/" << plate_no_extension 
+    << "-" << this->jobs[i].k << ".bin";
+    std::string output =  buffer.str();
+    std::ofstream file;
+    file.open(output, std::ios::out | std::ios::binary);
+    if (file.is_open()) {
+      size_t rows = this->jobs[i].current_plate.size();
+      size_t cols = this->jobs[i].current_plate[0].size();
+      file.write((char*)&rows, 8);
+      file.write((char*)&cols, 8);
+      // Writes it
+      for (size_t row = 0; row < rows; row++) {
+        for (size_t col = 0; col < cols; col++) {
+          file.write
+          (reinterpret_cast<char*>(&this->jobs[i].current_plate[row][col]),
+          sizeof(double));
+        }
+      }
+      file.close();
+    } else {
+      throw std::runtime_error("Couldn't open file");
+    }
+  }
+}
+
+std::string HeatSim::format_time(const time_t seconds) {
+  char text[48];
+  const std::tm& gmt = * std::gmtime(&seconds);
+  snprintf(text, sizeof text, "%04d/%02d/%02d\t%02d:%02d:%02d", gmt.tm_year
+    - 70, gmt.tm_mon, gmt.tm_mday - 1, gmt.tm_hour, gmt.tm_min, gmt.tm_sec);
+  return text;
 }

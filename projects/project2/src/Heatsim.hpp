@@ -22,6 +22,8 @@ class HeatSim {
   std::vector<data_t> jobs;
   /// Path of the file
   std::string path;
+  /// Full extension of the path without file extension
+  std::string path_no_extension;
  public:
   /// @brief Default constructor
   HeatSim(){};
@@ -43,6 +45,14 @@ class HeatSim {
   /// @brief Calculates new temperature of a celd
   /// @param index index of job we are working with
   double calculate_temp(int index, int row, int col);
+  /// @brief Writes report in a tsv file of the results of the simulation
+  void write_report();
+  /// @brief Writes matrix into a binary file
+  void write_binary_matrix();
+  /// @brief Gives elapsed time appropietaded format
+  /// @param seconds elapsed time
+  /// @return time
+  static std::string format_time(const time_t seconds);
   /// @brief Destructor
   ~HeatSim(){};
 };
