@@ -3,12 +3,13 @@
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
+#include <math.h>
+#include <sys/stat.h>
 #include <ctime>
 #include <fstream>
 #include <sstream>
 #include <string>
-#include <math.h>
-#include <sys/stat.h>
+#include <utility>
 #include "Heatsim.hpp"
 
 void HeatSim::run(char *argv[]) {
@@ -36,7 +37,7 @@ void HeatSim::analyze_arguments(char *argv[]) {
     file.close();
     this->jobs.resize(this->info.size());
   } else {
-   throw std::runtime_error("Couldn't open file");
+    throw std::runtime_error("Couldn't open file");
   }
 }
 
@@ -63,20 +64,20 @@ void HeatSim::extract_data() {
         this->jobs[i].plate_name = tmp[k];
         break;
       case 1:
-        this->jobs[i].delta_time = std::stof(tmp[k]);
+        this->jobs[i].delta_time = std::stod(tmp[k]);
         break;
       case 2:
-        this->jobs[i].diffusion = std::stof(tmp[k]);
+        this->jobs[i].diffusion = std::stod(tmp[k]);
         break;
       case 3:
-        this->jobs[i].dimensions = std::stof(tmp[k]);
+        this->jobs[i].dimensions = std::stod(tmp[k]);
         break;
       case 4:
-        this->jobs[i].epsilon = std::stof(tmp[k]);
+        this->jobs[i].epsilon = std::stod(tmp[k]);
         break;
       default:
         break;
-      }      
+      }
     }
   }
 }
@@ -92,20 +93,20 @@ void HeatSim::fill_matrix() {
     }
     size_t rows = 0;
     size_t cols = 0;
-    file.read((char*)&rows, 8);
-    file.read((char*)&cols, 8);
+    file.read(reinterpret_cast<char*>(&rows), 8);
+    file.read(reinterpret_cast<char*>(&cols), 8);
     this->jobs[i].rows = rows;
     this->jobs[i].cols = cols;
 
     double number = 0.0;
-    this->jobs[i].current_plate = 
+    this->jobs[i].current_plate =
     std::vector<std::vector<double>>(rows, std::vector<double>(cols));
-    this->jobs[i].temp_plate = 
+    this->jobs[i].temp_plate =
     std::vector<std::vector<double>>(rows, std::vector<double>(cols));
     for (size_t row = 0; row < rows; row++) {
       for (size_t col = 0; col < cols; col++) {
         number = 0.0;
-        file.read((char*)&number, 8);
+        file.read(reinterpret_cast<char*>(&number), 8);
         this->jobs[i].current_plate[row][col] = number;
         this->jobs[i].temp_plate[row][col] = number;
       }
@@ -116,7 +117,7 @@ void HeatSim::fill_matrix() {
 }
 
 void HeatSim::transfer_heat(int index) {
-  while(this->state_change(index) == false) {}
+  while (this->state_change(index) == false) {}
 }
 
 bool HeatSim::state_change(int index) {
@@ -130,7 +131,8 @@ bool HeatSim::state_change(int index) {
     }
   }
   this->jobs[index].k++;
-  this->jobs[index].time_elapsed = this->jobs[index].delta_time * this->jobs[index].k;
+  this->jobs[index].time_elapsed =
+  this->jobs[index].delta_time * this->jobs[index].k;
   std::swap(this->jobs[index].current_plate, this->jobs[index].temp_plate);
   if (max_change > this->jobs[index].epsilon) {
     return false;
@@ -147,10 +149,10 @@ double HeatSim::calculate_temp(int index, int row, int col) {
   (this->jobs[index].current_plate[row - 1][col]
   + this->jobs[index].current_plate[row][col + 1]
   + this->jobs[index].current_plate[row][col - 1]
-  + this->jobs[index].current_plate[row + 1][col] 
+  + this->jobs[index].current_plate[row + 1][col]
   - 4 * this->jobs[index].current_plate[row][col]);
 
-  return fabs(this->jobs[index].temp_plate[row][col] 
+  return fabs(this->jobs[index].temp_plate[row][col]
   - this->jobs[index].current_plate[row][col]);
 }
 
@@ -158,7 +160,7 @@ void HeatSim::write_report() {
   std::vector<std::string> results;
   for (size_t i = 0; i < this->jobs.size(); i++) {
     std::stringstream buffer;
-    buffer 
+    buffer
     << this->jobs[i].plate_name << "\t"
     << this->jobs[i].delta_time << "\t"
     << this->jobs[i].diffusion << "\t"
@@ -189,7 +191,7 @@ void HeatSim::write_binary_matrix() {
     (0, this->jobs[i].plate_name.find_last_of("."));
 
     std::stringstream buffer;
-    buffer << this->path << "report/" << plate_no_extension 
+    buffer << this->path << "report/" << plate_no_extension
     << "-" << this->jobs[i].k << ".bin";
     std::string output =  buffer.str();
     std::ofstream file;
@@ -197,8 +199,8 @@ void HeatSim::write_binary_matrix() {
     if (file.is_open()) {
       size_t rows = this->jobs[i].current_plate.size();
       size_t cols = this->jobs[i].current_plate[0].size();
-      file.write((char*)&rows, 8);
-      file.write((char*)&cols, 8);
+      file.write(reinterpret_cast<char*>(&rows), 8);
+      file.write(reinterpret_cast<char*>(&cols), 8);
       // Writes it
       for (size_t row = 0; row < rows; row++) {
         for (size_t col = 0; col < cols; col++) {

@@ -13,10 +13,10 @@
 typedef struct data {
   std::vector <std::vector<double>> current_plate;
   std::string plate_name;
-  float delta_time;
-  float diffusion;
-  float dimensions;
-  float epsilon;
+  double delta_time;
+  double diffusion;
+  double dimensions;
+  double epsilon;
   std::vector <std::vector<double>> temp_plate;
   int k;
   size_t rows;

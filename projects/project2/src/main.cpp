@@ -9,7 +9,7 @@ int main(int argc, char *argv[]) {
   int error = EXIT_SUCCESS;
   if (argc == 2) {
     HeatSim obj;
-    obj.run(argv);   
+    obj.run(argv);
   } else {
     throw std::runtime_error("Must provide a valid file name");
     error = EXIT_FAILURE;

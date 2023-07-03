@@ -6,8 +6,9 @@
 #ifndef HEATSIM_HPP
 #define HEATSIM_HPP
 
-#include <iostream>
 #include <string.h>
+#include <iostream>
+#include <string>
 #include <vector>
 #include <exception>
 
@@ -24,9 +25,10 @@ class HeatSim {
   std::string path;
   /// Full extension of the path without file extension
   std::string path_no_extension;
+
  public:
   /// @brief Default constructor
-  HeatSim(){};
+  HeatSim() {}
   /// @brief Simulation controler
   /// @param argv arguments
   void run(char *argv[]);
@@ -54,7 +56,7 @@ class HeatSim {
   /// @return time
   static std::string format_time(const time_t seconds);
   /// @brief Destructor
-  ~HeatSim(){};
+  ~HeatSim(){}
 };
 
 #endif  // HEADSIM_HPP
