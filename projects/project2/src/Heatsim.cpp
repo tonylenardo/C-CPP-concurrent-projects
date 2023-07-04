@@ -10,6 +10,7 @@
 #include <sstream>
 #include <string>
 #include <utility>
+#include <float.h>
 #include "Heatsim.hpp"
 
 void HeatSim::run(char *argv[]) {
@@ -121,7 +122,7 @@ void HeatSim::transfer_heat(int index) {
 }
 
 bool HeatSim::state_change(int index) {
-  double max_change = -1;
+  double max_change = DBL_MIN;
   for (size_t row = 1; row < this->jobs[index].rows - 1; ++row) {
     for (size_t col = 1; col < this->jobs[index].cols - 1; ++col) {
       double change_cell = calculate_temp(index, row, col);
