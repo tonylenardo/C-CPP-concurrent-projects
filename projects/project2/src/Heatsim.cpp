@@ -126,18 +126,16 @@ bool HeatSim::state_change(int index) {
   int64_t threads = this->num_threads;
   size_t rows = this->jobs[index].rows - 1;
   size_t cols = this->jobs[index].cols -1;
-  #pragma omp parallel num_threads(threads) default(none) \
-    shared(rows, cols, max_change, index)
-  {
-    #pragma omp for schedule(static) collapse(2) reduction(max:max_change)
-    for (size_t row = 1; row < rows; ++row) {
-      for (size_t col = 1; col < cols; ++col) {
-        double change_cell = 0.0;
-        // #pragma omp critical
-        change_cell = this->calculate_temp(index, row, col);
-        if (change_cell > max_change) {
-          max_change = change_cell;
-        }
+  #pragma omp parallel for num_threads(threads) schedule(static) \
+    default(none) shared(rows, cols, index) \
+    collapse(2) reduction(max:max_change)
+  for (size_t row = 1; row < rows; ++row) {
+    for (size_t col = 1; col < cols; ++col) {
+      double change_cell = 0.0;
+      // #pragma omp critical
+      change_cell = this->calculate_temp(index, row, col);
+      if (change_cell > max_change) {
+        max_change = change_cell;
       }
     }
   }
