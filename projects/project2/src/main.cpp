@@ -7,8 +7,12 @@
 
 int main(int argc, char *argv[]) {
   int error = EXIT_SUCCESS;
-  if (argc == 2) {
+  if (argc >= 2) {
     HeatSim obj;
+    // Si se especificaron cantidad de hilos
+    if (argc == 3) {
+      obj.num_threads = std::stoi(argv[2]);
+    }
     obj.run(argv);
   } else {
     throw std::runtime_error("Must provide a valid file name");

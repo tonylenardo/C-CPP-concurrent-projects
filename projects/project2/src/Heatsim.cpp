@@ -14,11 +14,11 @@
 #include "Heatsim.hpp"
 
 void HeatSim::run(char *argv[]) {
-  analyze_arguments(argv);
-  extract_data();
-  fill_matrix();
-  write_report();
-  write_binary_matrix();
+  this->analyze_arguments(argv);
+  this->extract_data();
+  this->fill_matrix();
+  this->write_report();
+  this->write_binary_matrix();
 }
 
 void HeatSim::analyze_arguments(char *argv[]) {
@@ -61,23 +61,23 @@ void HeatSim::extract_data() {
     }
     for (size_t k = 0; k < tmp.size(); k++) {
       switch (k) {
-      case 0:
-        this->jobs[i].plate_name = tmp[k];
-        break;
-      case 1:
-        this->jobs[i].delta_time = std::stod(tmp[k]);
-        break;
-      case 2:
-        this->jobs[i].diffusion = std::stod(tmp[k]);
-        break;
-      case 3:
-        this->jobs[i].dimensions = std::stod(tmp[k]);
-        break;
-      case 4:
-        this->jobs[i].epsilon = std::stod(tmp[k]);
-        break;
-      default:
-        break;
+        case 0:
+          this->jobs[i].plate_name = tmp[k];
+          break;
+        case 1:
+          this->jobs[i].delta_time = std::stod(tmp[k]);
+          break;
+        case 2:
+          this->jobs[i].diffusion = std::stod(tmp[k]);
+          break;
+        case 3:
+          this->jobs[i].dimensions = std::stod(tmp[k]);
+          break;
+        case 4:
+          this->jobs[i].epsilon = std::stod(tmp[k]);
+          break;
+        default:
+          break;
       }
     }
   }
@@ -113,7 +113,7 @@ void HeatSim::fill_matrix() {
       }
     }
     file.close();
-    transfer_heat(i);
+    this->transfer_heat(i);
   }
 }
 
@@ -123,17 +123,27 @@ void HeatSim::transfer_heat(int index) {
 
 bool HeatSim::state_change(int index) {
   double max_change = DBL_MIN;
-  for (size_t row = 1; row < this->jobs[index].rows - 1; ++row) {
-    for (size_t col = 1; col < this->jobs[index].cols - 1; ++col) {
-      double change_cell = calculate_temp(index, row, col);
-      if (change_cell > max_change) {
-        max_change = change_cell;
+  int64_t threads = this->num_threads;
+  size_t rows = this->jobs[index].rows - 1;
+  size_t cols = this->jobs[index].cols -1;
+  #pragma omp parallel num_threads(threads) default(none) \
+    shared(rows, cols, max_change, index)
+  {
+    #pragma omp for schedule(static) collapse(2) reduction(max:max_change)
+    for (size_t row = 1; row < rows; ++row) {
+      for (size_t col = 1; col < cols; ++col) {
+        double change_cell = 0.0;
+        // #pragma omp critical
+        change_cell = this->calculate_temp(index, row, col);
+        if (change_cell > max_change) {
+          max_change = change_cell;
+        }
       }
     }
   }
   this->jobs[index].k++;
   this->jobs[index].time_elapsed =
-  this->jobs[index].delta_time * this->jobs[index].k;
+    this->jobs[index].delta_time * this->jobs[index].k;
   std::swap(this->jobs[index].current_plate, this->jobs[index].temp_plate);
   if (max_change > this->jobs[index].epsilon) {
     return false;
@@ -144,17 +154,17 @@ bool HeatSim::state_change(int index) {
 
 double HeatSim::calculate_temp(int index, int row, int col) {
   this->jobs[index].temp_plate[row][col] =
-  this->jobs[index].current_plate[row][col]+
-  (((this->jobs[index].delta_time) * (this->jobs[index].diffusion)) /
-  (pow(this->jobs[index].dimensions, 2))) *
-  (this->jobs[index].current_plate[row - 1][col]
-  + this->jobs[index].current_plate[row][col + 1]
-  + this->jobs[index].current_plate[row][col - 1]
-  + this->jobs[index].current_plate[row + 1][col]
-  - 4 * this->jobs[index].current_plate[row][col]);
+    this->jobs[index].current_plate[row][col]+
+    (((this->jobs[index].delta_time) * (this->jobs[index].diffusion)) /
+    (pow(this->jobs[index].dimensions, 2))) *
+    (this->jobs[index].current_plate[row - 1][col]
+    + this->jobs[index].current_plate[row][col + 1]
+    + this->jobs[index].current_plate[row][col - 1]
+    + this->jobs[index].current_plate[row + 1][col]
+    - 4 * this->jobs[index].current_plate[row][col]);
 
   return fabs(this->jobs[index].temp_plate[row][col]
-  - this->jobs[index].current_plate[row][col]);
+    - this->jobs[index].current_plate[row][col]);
 }
 
 void HeatSim::write_report() {
@@ -162,13 +172,13 @@ void HeatSim::write_report() {
   for (size_t i = 0; i < this->jobs.size(); i++) {
     std::stringstream buffer;
     buffer
-    << this->jobs[i].plate_name << "\t"
-    << this->jobs[i].delta_time << "\t"
-    << this->jobs[i].diffusion << "\t"
-    << this->jobs[i].dimensions << "\t"
-    << this->jobs[i].epsilon << "\t"
-    << this->jobs[i].k << "\t"
-    << format_time(this->jobs[i].time_elapsed) << "\n";
+      << this->jobs[i].plate_name << "\t"
+      << this->jobs[i].delta_time << "\t"
+      << this->jobs[i].diffusion << "\t"
+      << this->jobs[i].dimensions << "\t"
+      << this->jobs[i].epsilon << "\t"
+      << this->jobs[i].k << "\t"
+      << format_time(this->jobs[i].time_elapsed) << "\n";
     std::string aux = buffer.str();
     results.push_back(aux);
   }

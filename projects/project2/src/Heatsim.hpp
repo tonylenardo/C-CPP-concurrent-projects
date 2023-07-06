@@ -9,6 +9,7 @@
 #include <string.h>
 #include <iostream>
 #include <string>
+#include <thread>
 #include <vector>
 #include <exception>
 
@@ -27,6 +28,8 @@ class HeatSim {
   std::string path_no_extension;
 
  public:
+  /// Number of threads
+  int64_t num_threads = std::thread::hardware_concurrency();
   /// @brief Default constructor
   HeatSim() {}
   /// @brief Simulation controler
