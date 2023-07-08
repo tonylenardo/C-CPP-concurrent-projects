@@ -47,7 +47,8 @@ class HeatSim {
   /// @param index index of job we are working with
   double calculate_temp(int index, int row, int col);
   /// @brief Writes report in a tsv file of the results of the simulation
-  void write_report();
+  /// @return string with formated elapsed
+  std::string write_report();
   /// @brief Writes matrix into a binary file
   void write_binary_matrix();
   /// @brief Gives elapsed time appropietaded format
