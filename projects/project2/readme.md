@@ -13,13 +13,7 @@ Cada celda de la matriz almacena una temperatura, la cual puede cambiar en el ti
 
 La simulación continua hasta que se haya alcanzado el punto de equilibrio, lo cual ocurre cuando el calor se ha estabilizado en la lámina. Para esto se debe proveer un parámetro épsilon (ε) a la simulación, que representa el mínimo cambio de temperatura significativo en la lámina. En cada estado k se actualizan todas las celdas internas de la lámina. Si al menos una de las celdas internas tiene un cambio en su temperatura mayor a ε, indica que no se ha alcanzado aún el equilibrio y la simulación continúa con el siguiente estado k+1, de lo contrario se detiene y reporta los resultados de la simulación.
 
-## 1.2 Análisis de rendimiento
-Grafico donde se muestra el incremento de velocidad y la eficiencia del programa al paralelizarlo.
-![img](img/Efficiency_speeddup.png)
-
-Al utilizar callgrind y el programa de visualización kcachegrind se confirmó la conjetura del equipo de que la parte candidata a paralelizar es propiamente el cálculo de la temperatura de las placas, por lo cual se decidió utilizar la tecnología OpenMP para hacer dicha paralelización utilizando un mapeo estático por bloque, al aplicar dicha paralelización se vio reflejado un incremento de velocidad de aproximadamente el 318% (3.18) con respecto a la versión serial, utilizando 8 núcleos de la maquina a la vez, y al utilizar 16 núcleos de la máquina, se vio un incremento del 372% (speeddup del 3.72) casi 4 veces más rápido con respecto a la versión serial, esto utilizando un caso de prueba grande como lo es job003.
-
-## 1.3 Manual de Usuario
+## 1.2 Manual de Usuario
 
 Para correr el programa, hay que crear un ejecutable utilizando la terminal de línea de comandos de Linux siguiendo las siguientes instrucciones:
 

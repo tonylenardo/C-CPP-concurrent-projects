@@ -9,6 +9,7 @@
 #include <string.h>
 #include <iostream>
 #include <string>
+#include <omp.h>
 #include <thread>
 #include <vector>
 #include <exception>
