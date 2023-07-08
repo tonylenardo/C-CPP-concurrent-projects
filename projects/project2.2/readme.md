@@ -19,12 +19,25 @@ Para correr el programa, hay que crear un ejecutable utilizando la terminal de l
 
 Abrir una terminal en la carpeta del proyecto y emitir el comando: `make clean && make`. Esto generar un ejectutable el cual se almacena en la carpeta `bin/`
 
-Ejemplo:`bin/project2`
+Ejemplo:`bin/project2.2`
 
-Una vez que se tiene un ejecutable construido se debe escribir en la terminal `bin/project2`, junto con un agumento obligatorio el cual indica la ubicacion relativa del archivo de texto que contiene la informacion necesaria para simular la distribucion de calor. Es decir las placas, junto la duración de cada etapa Δt en segundos, la difusividad térmica α del material, las dimensiones h de las celdas y la sensitividad del punto de equilibrio ε, en las mismas unidades de temperatura que se usaron en el archivo de la lámina.
+Una vez que se tiene un ejecutable construido se debe escribir en la terminal `bin/project2.2`, junto con un agumento obligatorio el cual indica la ubicacion relativa del archivo de texto que contiene la informacion necesaria para simular la distribucion de calor. Es decir las placas, junto la duración de cada etapa Δt en segundos, la difusividad térmica α del material, las dimensiones h de las celdas y la sensitividad del punto de equilibrio ε, en las mismas unidades de temperatura que se usaron en el archivo de la lámina.
 
-Esto seria `bin/project2 jobs/job###/job###.txt` donde `###` indica el numero del caso de pruebas, por ejemplo:
-`bin/project2 jobs/job001/job001.txt`
+Esto seria `bin/project2.2 jobs/job###/job###.txt` donde `###` indica el numero del caso de pruebas, por ejemplo:
+`bin/project2.2 jobs/job001/job001.txt`
+
+De igual manera, se puede indicar la cantidad de hilos que se quieren usar al correr el programa, al poner un numero como segundo argumento.
+
+Ejemplo: `bin/project2.2 jobs/job001/job001.txt 8`
+
+El comando anterior correria la simulacion con el trabajo de prueba 001, y con 8 hilos de ejecuccion.
+Este argumento es opcional, en caso de que no se provea por el usuario se asumira la cantidad de nucleos del sistema ejecutando el programa, como la cantidad de hilos a usar.
+
+Por otro lado, al ser una version distribuida, se puede especificar la cantidad de procesos a usar en una ejecuccion del programa mediante el comando:
+
+`mpiexec -np X bin/project2.2 jobs/job001/job001.txt 8`
+
+Donde `X` indica la cantidad de procesos a utilizar. Si se omite esto, se utilizara un proceso en la ejecucion.
 
 ## Créditos
 
