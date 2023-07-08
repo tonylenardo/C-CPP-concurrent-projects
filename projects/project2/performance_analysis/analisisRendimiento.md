@@ -1,6 +1,7 @@
 # Análisis de rendimiento
 Grafico donde se muestra el incremento de velocidad y la eficiencia del programa al paralelizarlo.
-![img](img/../../img/Efficiency_speeddup.png)
+![grafico](img/../../img/Grafico.png)
+![img](img/../../img/data_efficiency_speedup.png)
 
 Datos reportados por callgrind al correr la simulación con un solo hilo de ejecución, en donde se muestra el consumo de la subrutina calculate_temp.
 ![callgrind](img/../../img/callgrind.png)
