@@ -153,8 +153,8 @@ bool HeatSim::state_change(int index) {
 double HeatSim::calculate_temp(int index, int row, int col) {
   this->jobs[index].temp_plate[row][col] =
     this->jobs[index].current_plate[row][col]+
-    (((this->jobs[index].delta_time) * (this->jobs[index].diffusion)) /
-    (pow(this->jobs[index].dimensions, 2))) *
+    ((this->jobs[index].delta_time * this->jobs[index].diffusion) /
+    pow(this->jobs[index].dimensions, 2)) *
     (this->jobs[index].current_plate[row - 1][col]
     + this->jobs[index].current_plate[row][col + 1]
     + this->jobs[index].current_plate[row][col - 1]

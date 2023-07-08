@@ -2,9 +2,9 @@
 
 ## 1.1 Descripción del problema y requerimientos
 
-El problema a resolver consiste en una sencilla simulación por computadora que ayude a encontrar el momento de equilibro térmico de una lámina rectangular a la que se le inyecta calor constante por su borde. Para efectos de la simulación, se usara una matriz dividad en R filas y C columnas en donde las celdas son todas cuadradas, de ancho y alto h.
+El problema por resolver consiste en una sencilla simulación por computadora que ayude a encontrar el momento de equilibro térmico de una lámina rectangular a la que se le inyecta calor constante por su borde. Para efectos de la simulación, se usará una matriz dividida en R filas y C columnas en donde las celdas son todas cuadradas, de ancho y alto h.
 
-Cada celda de la matriz almacena una temperatura, la cual puede cambiar en el tiempo, después de transcurrido un tiempo Δt, la simulación pasará del instante k al instante k+1, y la temperatura en la lámina habrá variado (estado). Para simular esta relacion de cambio de energia se usa una formula que toma en cuenta:
+Cada celda de la matriz almacena una temperatura, la cual puede cambiar en el tiempo, después de transcurrido un tiempo Δt, la simulación pasará del instante k al instante k+1, y la temperatura en la lámina habrá variado (estado). Para simular esta relación de cambio de energía se usa una fórmula que toma en cuenta:
 
 1. La energía que la celda i,j recibe de sus inmediaciones, y se calcula como la suma de las temperaturas de las cuatro vecinas
 2. La energía que la celda pierde y se distribuye a sus cuatro celdas vecinas
@@ -13,18 +13,23 @@ Cada celda de la matriz almacena una temperatura, la cual puede cambiar en el ti
 
 La simulación continua hasta que se haya alcanzado el punto de equilibrio, lo cual ocurre cuando el calor se ha estabilizado en la lámina. Para esto se debe proveer un parámetro épsilon (ε) a la simulación, que representa el mínimo cambio de temperatura significativo en la lámina. En cada estado k se actualizan todas las celdas internas de la lámina. Si al menos una de las celdas internas tiene un cambio en su temperatura mayor a ε, indica que no se ha alcanzado aún el equilibrio y la simulación continúa con el siguiente estado k+1, de lo contrario se detiene y reporta los resultados de la simulación.
 
-## 1.2 Manual de Usuario
+## 1.2 Análisis de rendimiento
+Grafico donde se muestra el incremento de velocidad y la eficiencia del programa al paralelizarlo.
+![img](img/Efficiency_speeddup.png)
+
+Al utilizar callgrind y el programa de visualización kcachegrind se confirmó la conjetura del equipo de que la parte candidata a paralelizar es propiamente el cálculo de la temperatura de las placas, por lo cual se decidió utilizar la tecnología OpenMP para hacer dicha paralelización utilizando un mapeo estático por bloque, al aplicar dicha paralelización se vio reflejado un incremento de velocidad de aproximadamente el 318% (3.18) con respecto a la versión serial, utilizando 8 núcleos de la maquina a la vez, y al utilizar 16 núcleos de la máquina, se vio un incremento del 372% (speeddup del 3.72) casi 4 veces más rápido con respecto a la versión serial, esto utilizando un caso de prueba grande como lo es job003.
+
+## 1.3 Manual de Usuario
 
 Para correr el programa, hay que crear un ejecutable utilizando la terminal de línea de comandos de Linux siguiendo las siguientes instrucciones:
 
-Abrir una terminal en la carpeta del proyecto y emitir el comando: `make clean && make`. Esto generar un ejectutable el cual se almacena en la carpeta `bin/`
+Abrir una terminal en la carpeta del proyecto y emitir el comando: `make clean && make`. Esto generar un ejecutable el cual se almacena en la carpeta `bin/`
 
 Ejemplo:`bin/project2`
 
-Una vez que se tiene un ejecutable construido se debe escribir en la terminal `bin/project2`, junto con un agumento obligatorio el cual indica la ubicacion relativa del archivo de texto que contiene la informacion necesaria para simular la distribucion de calor. Es decir las placas, junto la duración de cada etapa Δt en segundos, la difusividad térmica α del material, las dimensiones h de las celdas y la sensitividad del punto de equilibrio ε, en las mismas unidades de temperatura que se usaron en el archivo de la lámina.
+Una vez que se tiene un ejecutable construido se debe escribir en la terminal `bin/project2`, junto con un argumento obligatorio el cual indica la ubicación relativa del archivo de texto que contiene la información necesaria para simular la distribución de calor. Es decir, las placas, junto la duración de cada etapa Δt en segundos, la difusividad térmica α del material, las dimensiones h de las celdas y la sensibilidad del punto de equilibrio ε, en las mismas unidades de temperatura que se usaron en el archivo de la lámina, por último se recibe el número de hilos con los cuales se va a ejecutar la simulación, en el caso de no agregar un segundo argumento, se toma el número de núcleos que contiene la máquina.
 
-Esto seria `bin/project2 jobs/job###/job###.txt` donde `###` indica el numero del caso de pruebas, por ejemplo:
-`bin/project2 jobs/job001/job001.txt`
+Esto sería `bin/project2 jobs/job###/job###.txt $$` donde `###` indica el número del caso de pruebas y `$$` indica el número de hilos, por ejemplo: `bin/project2 jobs/job001/job001.txt 8`
 
 ## Créditos
 
