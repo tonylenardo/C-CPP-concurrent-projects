@@ -70,7 +70,6 @@ std::vector<std::vector<double>> fill_matrix(std::string filename) {
       number = 0.0;
       file.read((char*)&number, 8);
       matriz[row][col] = number;
-      matriz[row][col] = number;
     }
   }
   file.close();
