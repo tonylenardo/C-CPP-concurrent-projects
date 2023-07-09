@@ -1,9 +1,31 @@
 procedure run:
-  analyze_argumens(argv)
-  extract_data()
-  fill_matrix()
-  write_report()
-  write_binary_matrix()
+  declare constant message_capacity = 500
+  if (process_number == 0) do
+    declare results as an array of strings
+    analyze_argumens(argv)
+    for i := 1 to process_count do
+      declare jobs as start - finish;
+      send(jobs, 1, i)
+      for j := start to finish do
+        send(obj.info[j], length(obj.info[j]), i)
+      end for
+
+      for k := start to finish do
+        declare message as an array of message_capacity of char
+        receive(&message, message_capacity, any_process)
+        results.push(&message)
+      end for
+    end for
+    create report with results
+  end else do
+    jobs := 0
+    receive(&jobs, 1, 0)
+    for i := start to finish do
+      receive(&message, message_capacity, 0)
+      extract_data(&message)
+      write report
+    end for
+  end if
 end procedure
 
 procedure analyze_argumens(argv):

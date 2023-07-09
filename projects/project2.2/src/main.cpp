@@ -88,7 +88,7 @@ int main(int argc, char *argv[]) {
         std::vector<char> message(500);
         if (MPI_Recv(&message[0], 500, MPI_CHAR, 0
         , /*tag*/ 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE) != MPI_SUCCESS ) {
-        throw std::runtime_error("could not receive message");
+          throw std::runtime_error("could not receive message");
         }
         std::string job = argv[1];
         HeatSim aux;
