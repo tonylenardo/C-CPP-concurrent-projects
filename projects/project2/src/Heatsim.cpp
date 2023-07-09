@@ -3,6 +3,7 @@
 // Copyright 2023 Antony Picado <antony.picado@ucr.ac.cr>
 // Copyright 2023 Sebastian Venegas <sebastian.venegas@ucr.ac.cr>
 
+#include <float.h>
 #include <math.h>
 #include <sys/stat.h>
 #include <ctime>
@@ -10,7 +11,7 @@
 #include <sstream>
 #include <string>
 #include <utility>
-#include <float.h>
+
 #include "Heatsim.hpp"
 
 void HeatSim::run(char *argv[]) {
