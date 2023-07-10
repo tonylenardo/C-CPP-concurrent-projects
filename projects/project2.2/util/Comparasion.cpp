@@ -23,7 +23,7 @@ int main(int argc, char* argv[]) {
   }
   std::string primer_dirr = argv[1];
   std::string segunda_dirr = argv[2];
-  double epsilon = std::stof(argv[3]);
+  double epsilon = std::stod(argv[3]);
   std::vector<std::vector<double>> primer_matriz = fill_matrix(primer_dirr);
   std::vector<std::vector<double>> segunda_matriz = fill_matrix(segunda_dirr);
   // Revisa si tienen las mismas dimensiones
@@ -35,7 +35,7 @@ int main(int argc, char* argv[]) {
         double valor2 = segunda_matriz[row][col];
         if (fabs(valor1 - valor2) > epsilon) {
           std::cout << 
-          "Value difference in row " << row << "col " << col <<
+          "Value difference in row " << row << " col " << col <<
           " is higher than epsylon provided" << std::endl;
           error = EXIT_FAILURE;
           return error;
