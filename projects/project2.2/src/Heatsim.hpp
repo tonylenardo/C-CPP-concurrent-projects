@@ -6,6 +6,7 @@
 #ifndef HEATSIM_HPP
 #define HEATSIM_HPP
 
+#include <omp.h>
 #include <string.h>
 #include <iostream>
 #include <string>
@@ -45,6 +46,8 @@ class HeatSim {
   bool state_change(int index);
   /// @brief Calculates new temperature of a celd
   /// @param index index of job we are working with
+  /// @param row
+  /// @param col
   double calculate_temp(int index, int row, int col);
   /// @brief Writes report in a tsv file of the results of the simulation
   /// @return string with formated elapsed
